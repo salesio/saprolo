@@ -1,93 +1,95 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Get a Quote | SAPROLO Procurement & Logistics</title>
-<meta name="description" content="Calculate your instant road freight estimate between South Africa and Mozambique.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="SAPROLO Procurement & Logistics">
-<meta property="og:title" content="Instant Freight Calculator | SAPROLO Procurement & Logistics">
-<meta property="og:description" content="Calculate indicative cross-border road freight rates between South Africa and Mozambique in seconds.">
-<meta property="og:url" content="https://salesio.github.io/saprolo/quote.html">
-<meta property="og:image" content="https://salesio.github.io/saprolo/assets/og-hero.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://salesio.github.io/saprolo/assets/og-hero.jpg">
+<title>Freight Quote & Booking | SAPROLO</title>
+<meta name="description" content="Request a freight quote from Johannesburg to Maputo. Choose warehouse drop-off or customer collection.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="SAPROLO Procurement & Logistics">
+<meta property="og:title" content="Freight Quote & Booking | SAPROLO"><meta property="og:description" content="Request a freight quote from Johannesburg to Maputo.">
+<meta property="og:url" content="https://salesio.github.io/saprolo/quote.html"><meta property="og:image" content="https://salesio.github.io/saprolo/assets/og-hero.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://salesio.github.io/saprolo/assets/og-hero.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" type="image/png" href="assets/favicon.png"><link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="quote">
 <div id="header"></div>
-<section class="page-hero"><div class="container"><span class="tag" style="color:var(--lime)" data-i18n="qt_tag">Quote</span><h1 data-i18n="qt_h1">Instant freight estimate</h1><p data-i18n="qt_bc">Home › Get a Quote</p></div></section>
-<section class="pad bg-soft"><div class="container split" style="align-items:start">
-<div><span class="tag" data-i18n="qt_how_tag">How pricing works</span><h2 style="font-size:2.2rem;margin-bottom:1rem" data-i18n="qt_how_h2">Transparent, fair rates</h2>
-<p style="color:var(--muted)" data-i18n="qt_how_p">Your rate is based on road distance and chargeable weight, which is the higher of the actual weight and the volumetric weight (L × W × H ÷ 5000).</p>
-<ul class="checks"><li data-i18n="qt_c1">Free drop-off at our warehouse</li><li data-i18n="qt_c2">Door collection available</li><li data-i18n="qt_c3">Border & customs handling included for cross-border routes</li><li data-i18n="qt_c4">Optional express, fragile handling and insurance</li></ul>
-<p style="color:var(--muted);font-size:.9rem" data-i18n="qt_note">Estimates exclude VAT and import duties. Our team will confirm the final quote.</p></div>
-<form class="calc">
-    <h3 data-i18n="calc_title">Instant Freight Estimate</h3>
-    <p class="sub" data-i18n="calc_sub">Get an indicative rate in seconds.</p>
-    <input type="hidden" name="ctype" value="parcel">
-    <div class="calc-tabs" role="tablist">
-      <button type="button" class="active" data-ctype="parcel" data-i18n="tab_parcel">Parcel / Pallet (kg)</button>
-      <button type="button" data-ctype="bulk" data-i18n="tab_bulk">Bulk / 34t Truck (Tons)</button>
-    </div>
-    <div class="row r2">
-      <div class="f"><label for="c-from" data-i18n="calc_from">From</label><select id="c-from" name="from"></select></div>
-      <div class="f"><label for="c-to" data-i18n="calc_to">To</label><select id="c-to" name="to"></select></div>
-    </div>
-    <div class="parcel-fields">
-      <div class="seg">
-        <input type="radio" name="mode" id="m1" value="dropoff" checked><label for="m1"><svg class="ic-inl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg><span data-i18n="calc_drop">I'll drop at warehouse</span></label>
-        <input type="radio" name="mode" id="m2" value="collect"><label for="m2"><svg class="ic-inl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><span data-i18n="calc_collect">Collect from me</span></label>
-      </div>
-      <div class="row r4">
-        <div class="f"><label for="c-l" data-i18n="calc_l">L (cm)</label><input id="c-l" name="l" type="number" min="1" value="50" required></div>
-        <div class="f"><label for="c-w" data-i18n="calc_w">W (cm)</label><input id="c-w" name="w" type="number" min="1" value="40" required></div>
-        <div class="f"><label for="c-h" data-i18n="calc_h">H (cm)</label><input id="c-h" name="h" type="number" min="1" value="40" required></div>
-        <div class="f"><label for="c-qty" data-i18n="calc_qty">Qty</label><input id="c-qty" name="qty" type="number" min="1" value="1" required></div>
-      </div>
-      <div class="row r2">
-        <div class="f"><label for="c-kg" data-i18n="calc_kg">Weight per item (kg)</label><input id="c-kg" name="kg" type="number" min="0.1" step="0.1" value="20" required></div>
-        <div class="f"><label for="c-val" data-i18n="calc_val">Goods value (R)</label><input id="c-val" name="value" type="number" min="0" value="5000"></div>
-      </div>
-      <div class="chips">
-        <label class="chip"><input type="checkbox" name="express"><svg class="ic-inl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span data-i18n="calc_exp">Express</span></label>
-        <label class="chip"><input type="checkbox" name="fragile"><svg class="ic-inl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h8"/><path d="M12 15v7"/><path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z"/></svg><span data-i18n="calc_frag">Fragile</span></label>
-        <label class="chip"><input type="checkbox" name="insure" checked><svg class="ic-inl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span data-i18n="calc_ins">Insurance</span></label>
-      </div>
-    </div>
-    <div class="bulk-fields" style="display:none">
-      <div class="row r2">
-        <div class="f">
-          <label for="c-tons" data-i18n="calc_tons">Quantity (Tons)</label>
-          <input id="c-tons" name="tons" type="number" min="1" step="1" value="34">
-          <div class="presets">
-            <button type="button" data-tons="34">34t (1 Truck)</button>
-            <button type="button" data-tons="68">68t (2 Trucks)</button>
-            <button type="button" data-tons="60000">60,000t (Monthly)</button>
-          </div>
+<section class="page-hero"><div class="container"><span class="tag" style="color:var(--lime)" data-i18n="qt_tag">Freight booking</span><h1 data-i18n="qt_h1">Freight quote and booking</h1><p data-i18n="qt_bc">Tell us about your shipment</p></div></section>
+<section class="pad bg-soft booking-section"><div class="container booking-container">
+  <div class="booking-intro"><span class="tag" data-i18n="bk_tag">Johannesburg → Maputo</span><h2 data-i18n="bk_heading">Plan your shipment in a few steps</h2><p data-i18n="bk_intro">Choose how your goods reach our Johannesburg warehouse, add shipment details and send a quote request. SAPROLO will confirm availability and final charges.</p>
+    <div class="booking-route"><span><b data-i18n="bk_warehouse">SAPROLO receiving warehouse</b><small data-i18n="bk_warehouse_location">Johannesburg, South Africa</small></span><i>→</i><span><b data-i18n="bk_destination">Destination</b><small data-i18n="city_maputo">Maputo, Mozambique</small></span></div>
+    <p class="booking-assurance" data-i18n="bk_assurance">Any estimate shown is indicative. Collection zones, delivery method and final pricing are confirmed by SAPROLO.</p>
+  </div>
+  <div class="booking-card">
+    <ol class="booking-progress" aria-label="Booking progress">
+      <li class="active" data-step-indicator="1"><span>1</span><b data-i18n="bk_step1">Shipment</b></li><li data-step-indicator="2"><span>2</span><b data-i18n="bk_step2">Service</b></li><li data-step-indicator="3"><span>3</span><b data-i18n="bk_step3">Cargo</b></li><li data-step-indicator="4"><span>4</span><b data-i18n="bk_step4">Extras</b></li><li data-step-indicator="5"><span>5</span><b data-i18n="bk_step5">Review</b></li>
+    </ol>
+    <form id="bookingWizard" novalidate>
+      <input type="hidden" name="ctype" value="parcel"><input type="hidden" name="mode" value="dropoff">
+      <input type="hidden" name="warehouse" value="SAPROLO Johannesburg, South Africa"><input type="hidden" name="destination" value="Maputo, Mozambique"><input type="hidden" name="destination_delivery_method" value="To be confirmed by SAPROLO">
+      <section class="wizard-step" data-step="1">
+        <p class="step-kicker" data-i18n="bk_step_count1">Step 1 of 5</p><h2 data-i18n="bk_ship_title">What are you shipping?</h2><p class="step-help" data-i18n="bk_ship_help">Choose the option that best describes your shipment.</p>
+        <div class="booking-choice-grid">
+          <label class="booking-choice active"><input type="radio" name="shipment_type" value="parcel" checked><span class="choice-icon">▣</span><b data-i18n="tab_parcel">Parcel / Pallet (kg)</b><small data-i18n="bk_parcel_help">Price by dimensions and chargeable weight</small></label>
+          <label class="booking-choice"><input type="radio" name="shipment_type" value="bulk"><span class="choice-icon">▰</span><b data-i18n="tab_bulk">Bulk / 34t Truck (Tons)</b><small data-i18n="bk_bulk_help">Price by tonnes, load and vehicle requirements</small></label>
         </div>
-        <div class="f">
-          <label for="c-cargo" data-i18n="calc_cargo">Commodity</label>
-          <select id="c-cargo" name="cargo">
-            <option value="coal" data-i18n="cg_coal">Coal / Chrome / Minerals</option>
-            <option value="agri" data-i18n="cg_agri">Beans / Grain / Agri (Backhaul)</option>
-            <option value="const" data-i18n="cg_const">Construction / Steel / Cement</option>
-          </select>
+        <div class="wizard-actions"><span></span><button type="button" class="btn btn-primary wizard-next" data-i18n="bk_continue">Continue →</button></div>
+      </section>
+      <section class="wizard-step" data-step="2" hidden>
+        <p class="step-kicker" data-i18n="bk_step_count2">Step 2 of 5</p><h2 data-i18n="bk_service_title">How will your goods reach us?</h2><p class="step-help" data-i18n="bk_service_help">Both options continue from the Johannesburg warehouse to Maputo.</p>
+        <div class="booking-choice-grid service-choice-grid">
+          <label class="booking-choice active"><input type="radio" name="service_option" value="dropoff" checked><span class="choice-icon">▣</span><b data-i18n="calc_drop">I’ll deliver to SAPROLO warehouse</b><small data-i18n="bk_drop_summary">Johannesburg warehouse → Maputo</small></label>
+          <label class="booking-choice"><input type="radio" name="service_option" value="collect"><span class="choice-icon">▱</span><b data-i18n="bk_collect_label">Please collect from my address</b><small data-i18n="bk_collect_summary">Your address → warehouse → Maputo</small></label>
         </div>
-      </div>
-      <div class="chips">
-        <label class="chip"><input type="checkbox" name="client_diesel" checked><span data-i18n="calc_diesel">Client supplies diesel (Net)</span></label>
-        <label class="chip"><input type="checkbox" name="backhaul"><span data-i18n="calc_backhaul">Backhaul rate</span></label>
-      </div>
-    </div>
-    <button class="btn btn-primary" style="width:100%;justify-content:center" data-i18n="calc_btn">Calculate Rate</button>
-    <div class="result"></div>
-  </form>
+        <div class="collection-details" hidden>
+          <h3 data-i18n="bk_collection_title">Collection details</h3>
+          <div class="row r2"><div class="f"><label for="company-name" data-i18n="bk_company">Company (optional)</label><input id="company-name" name="company" autocomplete="organization"></div><div class="f"><label for="collection-contact" data-i18n="bk_contact_person">Collection contact name</label><input id="collection-contact" name="collection_contact" autocomplete="name"></div></div>
+          <div class="row r2"><div class="f"><label for="collection-phone" data-i18n="cf_phone">Phone</label><input id="collection-phone" name="collection_phone" type="tel" autocomplete="tel"></div><div class="f"><label for="collection-date" data-i18n="bk_collection_date">Preferred collection date</label><input id="collection-date" name="collection_date" type="date"></div></div>
+          <div class="row"><div class="f"><label for="pickup-address" data-i18n="bk_pickup_address">Full pickup address</label><input id="pickup-address" name="pickup_address" autocomplete="street-address" data-i18n-placeholder="calc_collection_placeholder"></div></div>
+          <div class="row r2"><div class="f"><label for="pickup-city" data-i18n="bk_suburb_city">Suburb / city</label><input id="pickup-city" name="pickup_city" autocomplete="address-level2"></div><div class="f"><label for="pickup-zone" data-i18n="bk_pickup_zone">Collection city for estimate</label><select id="pickup-zone" name="pickup_zone"></select></div></div>
+          <div class="row"><div class="f"><label for="pickup-access" data-i18n="bk_access">Access instructions</label><textarea id="pickup-access" name="pickup_access" rows="2"></textarea></div></div>
+          <p class="field-note" data-i18n="bk_zone_note">Collection coverage is checked by SAPROLO. The city-level distance is an estimate only.</p>
+        </div>
+        <div class="route-confirmation"><b data-i18n="bk_route_label">Your route</b><span data-i18n="bk_route_display">SAPROLO Johannesburg, South Africa → Maputo, Mozambique</span><small data-i18n="bk_delivery_confirm">Delivery method at destination will be confirmed by SAPROLO.</small></div>
+        <div class="wizard-actions"><button type="button" class="btn btn-ghost-dark wizard-back" data-i18n="bk_back">← Back</button><button type="button" class="btn btn-primary wizard-next" data-i18n="bk_continue">Continue →</button></div>
+      </section>
+      <section class="wizard-step" data-step="3" hidden>
+        <p class="step-kicker" data-i18n="bk_step_count3">Step 3 of 5</p><h2 data-i18n="bk_cargo_title">Tell us about the cargo</h2><p class="step-help" data-i18n="bk_cargo_help">Accurate details help SAPROLO review the shipment and prepare a formal quote.</p>
+        <div class="row"><div class="f"><label for="goods-description" data-i18n="bk_goods">Goods description</label><textarea id="goods-description" name="goods_description" rows="3" required></textarea></div></div>
+        <div class="parcel-details">
+          <div class="row r4"><div class="f"><label for="cargo-qty" data-i18n="calc_qty">Qty</label><input id="cargo-qty" name="qty" type="number" min="1" value="1"></div><div class="f"><label for="cargo-l" data-i18n="calc_l">L (cm)</label><input id="cargo-l" name="l" type="number" min="1" value="50"></div><div class="f"><label for="cargo-w" data-i18n="calc_w">W (cm)</label><input id="cargo-w" name="w" type="number" min="1" value="40"></div><div class="f"><label for="cargo-h" data-i18n="calc_h">H (cm)</label><input id="cargo-h" name="h" type="number" min="1" value="40"></div></div>
+          <div class="row r2"><div class="f"><label for="cargo-kg" data-i18n="calc_kg">Weight per item (kg)</label><input id="cargo-kg" name="kg" type="number" min="0.1" step="0.1" value="20"></div><div class="f"><label for="cargo-value" data-i18n="calc_val">Goods value (R)</label><input id="cargo-value" name="value" type="number" min="0" value="5000"></div></div>
+          <p class="field-note"><span data-i18n="bk_total_weight">Calculated total actual weight</span>: <b id="totalWeight">20 kg</b></p>
+        </div>
+        <div class="bulk-details" hidden>
+          <div class="row r2"><div class="f"><label for="cargo-tons" data-i18n="calc_tons">Quantity (Tons)</label><input id="cargo-tons" name="tons" type="number" min="1" step="0.1" value="34"></div><div class="f"><label for="load-type" data-i18n="bk_load_type">Load / vehicle type</label><select id="load-type" name="load_type"><option value="">Select for review</option><option>Side tipper</option><option>Flatbed</option><option>Other / advise</option></select></div></div>
+          <div class="row r2"><label class="check-card"><input type="checkbox" name="loading_required"><span data-i18n="bk_loading">Loading assistance required</span></label><label class="check-card"><input type="checkbox" name="offloading_required"><span data-i18n="bk_offloading">Offloading assistance required</span></label></div>
+          <div class="row"><div class="f"><label for="bulk-special" data-i18n="bk_special_handling">Special handling or vehicle requirements</label><textarea id="bulk-special" name="special_handling" rows="2"></textarea></div></div>
+          <div class="row"><div class="f"><label for="bulk-value" data-i18n="calc_val">Goods value (R)</label><input id="bulk-value" name="value_bulk" type="number" min="0"></div></div>
+        </div>
+        <div class="wizard-actions"><button type="button" class="btn btn-ghost-dark wizard-back" data-i18n="bk_back">← Back</button><button type="button" class="btn btn-primary wizard-next" data-i18n="bk_continue">Continue →</button></div>
+      </section>
+      <section class="wizard-step" data-step="4" hidden>
+        <p class="step-kicker" data-i18n="bk_step_count4">Step 4 of 5</p><h2 data-i18n="bk_extras_title">Additional services and estimate</h2><p class="step-help" data-i18n="bk_extras_help">Optional services and related fees are subject to availability and SAPROLO confirmation.</p>
+        <div class="booking-extras">
+          <label class="check-card"><input type="checkbox" name="express"><span><b data-i18n="calc_exp">Express</b><small data-i18n="bk_subject_confirm">Price and availability subject to confirmation</small></span></label>
+          <label class="check-card"><input type="checkbox" name="fragile"><span><b data-i18n="calc_frag">Fragile</b><small data-i18n="bk_subject_confirm">Price and availability subject to confirmation</small></span></label>
+          <label class="check-card"><input type="checkbox" name="insure"><span><b data-i18n="calc_ins">Insurance</b><small data-i18n="bk_subject_confirm">Coverage, price and availability subject to confirmation</small></span></label>
+        </div>
+        <div class="estimate-card" id="estimateCard"></div>
+        <p class="field-note" data-i18n="bk_estimate_caveat">This estimate uses indicative tariffs that SAPROLO must confirm. VAT and import duties are excluded.</p><p class="field-note" data-i18n="bk_customs_review">SAPROLO will manually review commercial invoices, permits and customs documents. This estimate does not clear goods through customs.</p>
+        <div class="wizard-actions"><button type="button" class="btn btn-ghost-dark wizard-back" data-i18n="bk_back">← Back</button><button type="button" class="btn btn-primary wizard-next" data-i18n="bk_review">Review request →</button></div>
+      </section>
+      <section class="wizard-step" data-step="5" hidden>
+        <p class="step-kicker" data-i18n="bk_step_count5">Step 5 of 5</p><h2 data-i18n="bk_review_title">Review and send your request</h2><p class="step-help" data-i18n="bk_review_help">Check your route, cargo and estimate. SAPROLO will review the request and confirm a formal quote.</p>
+        <div id="bookingReview" class="booking-review"></div>
+        <div class="row r2"><div class="f"><label for="customer-name" data-i18n="bk_customer_name">Your name</label><input id="customer-name" name="customer_name" autocomplete="name" required></div><div class="f"><label for="customer-phone" data-i18n="cf_phone">Phone</label><input id="customer-phone" name="customer_phone" type="tel" autocomplete="tel" required></div></div>
+        <div class="row"><div class="f"><label for="customer-email" data-i18n="cf_email">Email</label><input id="customer-email" name="customer_email" type="email" autocomplete="email" required></div></div>
+        <label class="check-card declaration"><input type="checkbox" name="cargo_declaration" required><span data-i18n="bk_declaration">I have described the goods accurately and understand restricted goods may need review.</span></label>
+        <p class="field-note" data-i18n="bk_email_notice">Continue opens a prepared email to SAPROLO. Your request is sent only after you press Send in your email app; this static website does not yet save requests to an operations dashboard.</p>
+        <div class="wizard-actions"><button type="button" class="btn btn-ghost-dark wizard-back" data-i18n="bk_back">← Back</button><button type="submit" class="btn btn-primary" data-i18n="bk_submit">Prepare quote request email →</button></div>
+      </section>
+      <section class="booking-confirmation" id="bookingConfirmation" hidden aria-live="polite"></section>
+    </form>
+  </div>
 </div></section>
-<div id="footer"></div>
-<script src="assets/main.js"></script>
+<div id="footer"></div><script src="assets/main.js"></script>
 </body></html>

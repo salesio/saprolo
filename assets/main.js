@@ -13,6 +13,7 @@ const flagMZ = `<svg class="flag-sm" viewBox="0 0 36 24"><rect width="36" height
 const I18N = {
   en: {
     rotWords: ["Sourcing", "Supply", "Logistics", "Delivery"],
+    bk_estimate_caveat_short:"Indicative only; pending line items are excluded from this subtotal, and SAPROLO must approve actual tariffs before launch.",bk_estimated_subtotal:"Indicative freight subtotal",bk_bulk_pending_note:"Collection, warehouse handling, border/customs charges, selected extras and destination delivery are not included in this bulk subtotal. These planning tariffs require SAPROLO approval. VAT and import duties are excluded.",bk_yes:"Yes",bk_warehouse_handling:"Warehouse handling (if applicable)",bk_destination_delivery:"Destination delivery / handling",bk_contact_details:"Customer contact",bk_chargeable_weight:"Estimated chargeable weight",bk_route_display:"SAPROLO Johannesburg, South Africa → Maputo, Mozambique",bk_warehouse_location:"Johannesburg, South Africa",bk_delivery_method:"Destination delivery method",
     nav_home: "Home", nav_about: "About", nav_services: "Services", nav_quote: "Get a Quote", nav_contact: "Contact",
     nav_cta: "Request a Quote →", top_hours: "Mon–Sat 07:00–18:00",
     country_za: "South Africa", country_mz: "Mozambique", city_maputo: "Maputo, Mozambique",
@@ -26,9 +27,13 @@ const I18N = {
     hero_btn1: "Our Services →", hero_btn2: "Talk to us",
     stat_countries: "Countries", stat_services: "Connected services", stat_account: "Point of accountability",
     // Calculator
-    calc_title: "Instant Freight Estimate", calc_sub: "Get an indicative rate in seconds.",
+    calc_title: "Freight Quote & Booking", calc_sub: "Get your logistics quote and book collection.",
     tab_parcel: "Parcel / Pallet (kg)", tab_bulk: "Bulk / 34t Truck (Tons)",
-    calc_drop: "I'll drop at warehouse", calc_collect: "Collect from me",
+    bk_tag:"Johannesburg → Maputo",bk_heading:"Plan your shipment in a few steps",bk_intro:"Choose how your goods reach our Johannesburg warehouse, add shipment details and send a quote request. SAPROLO will confirm availability and final charges.",bk_warehouse:"SAPROLO receiving warehouse",bk_destination:"Destination",bk_assurance:"Any estimate shown is indicative. Collection zones, delivery method and final pricing are confirmed by SAPROLO.",bk_step1:"Shipment",bk_step2:"Service",bk_step3:"Cargo",bk_step4:"Extras",bk_step5:"Review",bk_step_count1:"Step 1 of 5",bk_step_count2:"Step 2 of 5",bk_step_count3:"Step 3 of 5",bk_step_count4:"Step 4 of 5",bk_step_count5:"Step 5 of 5",bk_ship_title:"What are you shipping?",bk_ship_help:"Choose the option that best describes your shipment.",bk_parcel_help:"Price by dimensions and chargeable weight",bk_bulk_help:"Price by tonnes, load and vehicle requirements",bk_continue:"Continue →",bk_service_title:"How will your goods reach us?",bk_service_help:"Both options continue from the Johannesburg warehouse to Maputo.",bk_drop_summary:"Johannesburg warehouse → Maputo",bk_collect_label:"Please collect from my address",bk_collect_summary:"Your address → warehouse → Maputo",bk_collection_title:"Collection details",bk_company:"Company (optional)",bk_contact_person:"Collection contact name",bk_collection_date:"Preferred collection date",bk_pickup_address:"Full pickup address",bk_suburb_city:"Suburb / city",bk_pickup_zone:"Collection city for estimate",bk_access:"Access instructions",bk_zone_note:"Collection coverage is checked by SAPROLO. The city-level distance is an estimate only.",bk_route_label:"Your route",bk_delivery_confirm:"Delivery method at destination will be confirmed by SAPROLO.",bk_back:"← Back",bk_cargo_title:"Tell us about the cargo",bk_cargo_help:"Accurate details help SAPROLO review the shipment and prepare a formal quote.",bk_goods:"Goods description",bk_total_weight:"Calculated total actual weight",bk_load_type:"Load / vehicle type",bk_loading:"Loading assistance required",bk_offloading:"Offloading assistance required",bk_special_handling:"Special handling or vehicle requirements",bk_extras_title:"Additional services and estimate",bk_extras_help:"Optional services and related fees are subject to availability and SAPROLO confirmation.",bk_subject_confirm:"Price and availability subject to confirmation",bk_estimate_caveat:"This estimate uses the website’s current indicative tariff logic. Lines marked subject to confirmation are excluded from the subtotal. SAPROLO must confirm rates, collection coverage, insurance and destination charges before acceptance. VAT and import duties are excluded.",bk_customs_review:"SAPROLO will manually review commercial invoices, permits and customs documents. This estimate does not clear goods through customs.",bk_review:"Review request →",bk_review_title:"Review and send your request",bk_review_help:"Check your route, cargo and estimate. SAPROLO will review the request and confirm a formal quote.",bk_customer_name:"Your name",bk_declaration:"I have described the goods accurately and understand restricted goods may need review.",bk_email_notice:"Continue opens a prepared email to SAPROLO. Your request is sent only after you press Send in your email app; this static website does not yet save requests to an operations dashboard.",bk_submit:"Prepare quote request email →",bk_review_route:"Route",bk_review_service:"Service option",bk_review_collection:"Collection details",bk_review_cargo:"Cargo",bk_review_extras:"Additional services",bk_review_estimate:"Indicative estimate",bk_review_pending:"Subject to confirmation",bk_request_prepared:"Your request email is ready",bk_reference:"Request reference",bk_send_reminder:"Your email app should open with the request details. Press Send there to submit it to SAPROLO.",bk_email_fallback:"If no email app opened, use this link to prepare the request email.",bk_email_link:"Open request email",bk_continue_booking:"Continue booking →",bk_estimated_freight:"Cross-border freight",bk_estimated_collection:"Collection leg to Johannesburg warehouse",bk_estimated_border:"Border and customs allowance",bk_estimated_extras:"Selected extras",bk_estimated_insurance:"Indicative insurance allowance",bk_estimated_transit:"Estimated road distance",bk_estimated_days:"Indicative transit time",bk_pickup_other:"Other / confirm with SAPROLO",bk_route_phase1:"Phase 1 destination: Maputo, Mozambique",bk_email_subject:"SAPROLO quote request",
+    calc_service: "Select service option", calc_drop: "I’ll deliver to SAPROLO warehouse", calc_collect: "Collect from my premises",
+    calc_drop_route: "Johannesburg warehouse → final destination", calc_collect_route: "Your address → SAPROLO warehouse → final destination",
+    calc_collection_address: "Collection address", calc_collection_placeholder: "Enter collection address", calc_collection_city: "Collection city", calc_warehouse: "SAPROLO warehouse", calc_destination: "Final delivery destination",
+    res_pickup_leg: "Collection leg to warehouse",
     calc_from: "From", calc_to: "To", calc_l: "L (cm)", calc_w: "W (cm)", calc_h: "H (cm)", calc_qty: "Qty",
     calc_kg: "Weight per item (kg)", calc_val: "Goods value (R)",
     calc_tons: "Quantity (Tons)", calc_cargo: "Commodity",
@@ -103,10 +108,10 @@ const I18N = {
     sv4_p: "Drop your goods at our warehouse or let us collect. We deliver to homes, shops and project sites.",
     sv4_c1: "Door-to-door collection", sv4_c2: "Express options", sv4_c3: "Proof of delivery", sv4_btn: "Get a quote →",
     // Quote
-    qt_tag: "Quote", qt_h1: "Instant freight estimate", qt_bc: "Home › Get a Quote",
+    qt_tag: "Freight booking", qt_h1: "Freight quote and booking", qt_bc: "Tell us about your shipment",
     qt_how_tag: "How pricing works", qt_how_h2: "Transparent, fair rates",
     qt_how_p: "Your rate is based on road distance and chargeable weight, which is the higher of the actual weight and the volumetric weight (L × W × H ÷ 5000).",
-    qt_c1: "Free drop-off at our warehouse", qt_c2: "Door collection available", qt_c3: "Border & customs handling included for cross-border routes", qt_c4: "Optional express, fragile handling and insurance",
+    qt_c1: "Free drop-off at our warehouse", qt_c2: "Door collection is priced separately by collection distance", qt_c3: "Border & customs handling included for cross-border routes", qt_c4: "Optional express, fragile handling and insurance",
     qt_note: "Estimates exclude VAT and import duties. Our team will confirm the final quote.",
     // Contact
     ct_tag: "Contact", ct_h1: "Let's talk logistics", ct_bc: "Home › Contact",
@@ -120,6 +125,7 @@ const I18N = {
   },
   pt: {
     rotWords: ["Procura", "Fornecimento", "Logística", "Entrega"],
+    bk_estimate_caveat_short:"Apenas indicativo; os itens pendentes não estão incluídos neste subtotal e a SAPROLO deve aprovar as tarifas reais antes do lançamento.",bk_estimated_subtotal:"Subtotal indicativo do frete",bk_bulk_pending_note:"Recolha, manuseamento no armazém, encargos de fronteira/alfândega, extras e entrega no destino não estão incluídos. As tarifas indicativas precisam de aprovação da SAPROLO. IVA e direitos de importação não estão incluídos.",bk_yes:"Sim",bk_warehouse_handling:"Manuseamento no armazém (se aplicável)",bk_destination_delivery:"Entrega / manuseamento no destino",bk_contact_details:"Contacto do cliente",bk_chargeable_weight:"Peso taxável estimado",bk_route_display:"Armazém SAPROLO em Joanesburgo, África do Sul → Maputo, Moçambique",bk_warehouse_location:"Joanesburgo, África do Sul",bk_delivery_method:"Método de entrega no destino",
     nav_home: "Início", nav_about: "Sobre", nav_services: "Serviços", nav_quote: "Cotação", nav_contact: "Contacto",
     nav_cta: "Pedir Cotação →", top_hours: "Seg–Sáb 07:00–18:00",
     country_za: "África do Sul", country_mz: "Moçambique", city_maputo: "Maputo, Moçambique",
@@ -133,9 +139,13 @@ const I18N = {
     hero_btn1: "Nossos Serviços →", hero_btn2: "Fale connosco",
     stat_countries: "Países", stat_services: "Serviços integrados", stat_account: "Ponto de responsabilidade",
     // Calculator
-    calc_title: "Cálculo Imediato de Frete", calc_sub: "Obtenha uma estimativa em segundos.",
+    calc_title: "Cotação e Reserva de Frete", calc_sub: "Obtenha a sua cotação e solicite a recolha.",
     tab_parcel: "Encomenda / Palete (kg)", tab_bulk: "Granel / Camião 34t (Ton)",
-    calc_drop: "Entrego no armazém", calc_collect: "Recolher no meu local",
+    bk_tag:"Joanesburgo → Maputo",bk_heading:"Prepare o seu envio em poucos passos",bk_intro:"Escolha como a mercadoria chegará ao nosso armazém em Joanesburgo, adicione os detalhes e envie um pedido de cotação. A SAPROLO confirmará a disponibilidade e os custos finais.",bk_warehouse:"Armazém de receção SAPROLO",bk_destination:"Destino",bk_assurance:"Qualquer estimativa é indicativa. A SAPROLO confirmará as zonas de recolha, o método de entrega e o preço final.",bk_step1:"Envio",bk_step2:"Serviço",bk_step3:"Carga",bk_step4:"Extras",bk_step5:"Revisão",bk_step_count1:"Passo 1 de 5",bk_step_count2:"Passo 2 de 5",bk_step_count3:"Passo 3 de 5",bk_step_count4:"Passo 4 de 5",bk_step_count5:"Passo 5 de 5",bk_ship_title:"O que pretende enviar?",bk_ship_help:"Escolha a opção que melhor descreve o envio.",bk_parcel_help:"Preço por dimensões e peso taxável",bk_bulk_help:"Preço por toneladas, carga e veículo",bk_continue:"Continuar →",bk_service_title:"Como chegará a mercadoria até nós?",bk_service_help:"As duas opções seguem do armazém de Joanesburgo para Maputo.",bk_drop_summary:"Armazém de Joanesburgo → Maputo",bk_collect_label:"Por favor, recolham na minha morada",bk_collect_summary:"A sua morada → armazém → Maputo",bk_collection_title:"Detalhes da recolha",bk_company:"Empresa (opcional)",bk_contact_person:"Nome do contacto para recolha",bk_collection_date:"Data preferida para recolha",bk_pickup_address:"Morada completa de recolha",bk_suburb_city:"Bairro / cidade",bk_pickup_zone:"Cidade de recolha para estimativa",bk_access:"Instruções de acesso",bk_zone_note:"A SAPROLO confirmará a cobertura da recolha. A distância por cidade é apenas uma estimativa.",bk_route_label:"A sua rota",bk_delivery_confirm:"A SAPROLO confirmará o método de entrega no destino.",bk_back:"← Voltar",bk_cargo_title:"Conte-nos sobre a carga",bk_cargo_help:"Detalhes corretos ajudam a SAPROLO a rever o envio e preparar uma cotação formal.",bk_goods:"Descrição da mercadoria",bk_total_weight:"Peso total real calculado",bk_load_type:"Tipo de carga / veículo",bk_loading:"Necessita de assistência para carga",bk_offloading:"Necessita de assistência para descarga",bk_special_handling:"Requisitos especiais de manuseamento ou veículo",bk_extras_title:"Serviços adicionais e estimativa",bk_extras_help:"Serviços opcionais e respetivos custos dependem da disponibilidade e confirmação da SAPROLO.",bk_subject_confirm:"Preço e disponibilidade sujeitos a confirmação",bk_estimate_caveat:"Esta estimativa usa a lógica tarifária indicativa atual do site. Os itens sujeitos a confirmação não estão incluídos no subtotal. A SAPROLO deve confirmar tarifas, cobertura de recolha, seguro e encargos no destino. IVA e direitos de importação não estão incluídos.",bk_customs_review:"A SAPROLO irá rever manualmente faturas comerciais, licenças e documentos aduaneiros. Esta estimativa não efetua o desembaraço aduaneiro.",bk_review:"Rever pedido →",bk_review_title:"Reveja e envie o pedido",bk_review_help:"Confirme a rota, a carga e a estimativa. A SAPROLO irá rever o pedido e confirmar uma cotação formal.",bk_customer_name:"O seu nome",bk_declaration:"Descrevi a mercadoria corretamente e compreendo que produtos restritos podem exigir revisão.",bk_email_notice:"O botão prepara um email para a SAPROLO. O pedido só é enviado quando premir Enviar na sua aplicação de email; este site ainda não guarda pedidos num painel operacional.",bk_submit:"Preparar email de cotação →",bk_review_route:"Rota",bk_review_service:"Opção de serviço",bk_review_collection:"Detalhes da recolha",bk_review_cargo:"Carga",bk_review_extras:"Serviços adicionais",bk_review_estimate:"Estimativa indicativa",bk_review_pending:"Sujeito a confirmação",bk_request_prepared:"O email do pedido está pronto",bk_reference:"Referência do pedido",bk_send_reminder:"A aplicação de email deverá abrir com os detalhes do pedido. Prima Enviar para o submeter à SAPROLO.",bk_email_fallback:"Se a aplicação de email não abriu, use este link para preparar o pedido.",bk_email_link:"Abrir email do pedido",bk_continue_booking:"Continuar reserva →",bk_estimated_freight:"Frete transfronteiriço",bk_estimated_collection:"Percurso de recolha até ao armazém de Joanesburgo",bk_estimated_border:"Estimativa de fronteira e alfândega",bk_estimated_extras:"Extras selecionados",bk_estimated_insurance:"Estimativa indicativa de seguro",bk_estimated_transit:"Distância rodoviária estimada",bk_estimated_days:"Prazo indicativo de trânsito",bk_pickup_other:"Outro / confirmar com a SAPROLO",bk_route_phase1:"Destino da fase 1: Maputo, Moçambique",bk_email_subject:"Pedido de cotação SAPROLO",
+    calc_service: "Selecione o serviço", calc_drop: "Entrego no armazém SAPROLO", calc_collect: "Recolha no meu local",
+    calc_drop_route: "Armazém de Joanesburgo → destino final", calc_collect_route: "A sua morada → armazém SAPROLO → destino final",
+    calc_collection_address: "Morada de recolha", calc_collection_placeholder: "Introduza a morada de recolha", calc_collection_city: "Cidade de recolha", calc_warehouse: "Armazém SAPROLO", calc_destination: "Destino final",
+    res_pickup_leg: "Percurso de recolha até ao armazém",
     calc_from: "Origem", calc_to: "Destino", calc_l: "C (cm)", calc_w: "L (cm)", calc_h: "A (cm)", calc_qty: "Qtd",
     calc_kg: "Peso por item (kg)", calc_val: "Valor da carga (R)",
     calc_tons: "Quantidade (Toneladas)", calc_cargo: "Mercadoria",
@@ -210,10 +220,10 @@ const I18N = {
     sv4_p: "Deixe a mercadoria no nosso armazém ou nós recolhemos. Entregamos em residências, lojas e estaleiros de obra.",
     sv4_c1: "Recolha porta-a-porta", sv4_c2: "Opções expresso", sv4_c3: "Comprovativo de entrega", sv4_btn: "Pedir cotação →",
     // Quote
-    qt_tag: "Cotação", qt_h1: "Cálculo imediato de frete", qt_bc: "Início › Cotação",
+    qt_tag: "Reserva de frete", qt_h1: "Cotação e reserva de frete", qt_bc: "Conte-nos sobre o envio",
     qt_how_tag: "Como funcionam os preços", qt_how_h2: "Tarifas justas e transparentes",
     qt_how_p: "A tarifa baseia-se na distância rodoviária e no peso taxável, sendo considerado o maior valor entre o peso real e o peso volumétrico (C × L × A ÷ 5000).",
-    qt_c1: "Entrega gratuita no nosso armazém", qt_c2: "Recolha ao domicílio disponível", qt_c3: "Fronteira e alfândega incluídas nas rotas internacionais", qt_c4: "Opções de envio expresso, carga frágil e seguro",
+    qt_c1: "Entrega gratuita no nosso armazém", qt_c2: "A recolha é calculada separadamente conforme a distância", qt_c3: "Fronteira e alfândega incluídas nas rotas internacionais", qt_c4: "Opções de envio expresso, carga frágil e seguro",
     qt_note: "As estimativas excluem IVA e direitos de importação. A nossa equipa confirmará a cotação final.",
     // Contact
     ct_tag: "Contacto", ct_h1: "Vamos falar de logística", ct_bc: "Início › Contacto",
@@ -227,6 +237,7 @@ const I18N = {
   },
   af: {
     rotWords: ["Verkryging", "Voorsiening", "Logistiek", "Aflewering"],
+    bk_estimate_caveat_short:"Slegs aanduidend; hangende reëls is nie by hierdie subtotaal ingesluit nie. SAPROLO moet die tariewe goedkeur.",bk_estimated_subtotal:"Aanduidende vragsubtotaal",bk_bulk_pending_note:"Afhaal, pakhuis-hantering, grens-/doeanekoste, ekstras en aflewering by bestemming is nie ingesluit nie. SAPROLO moet die beplanningstariewe goedkeur. BTW en invoerbelasting is uitgesluit.",bk_yes:"Ja",bk_warehouse_handling:"Pakhuis-hantering (indien van toepassing)",bk_destination_delivery:"Aflewering / hantering by bestemming",bk_contact_details:"Kliëntkontak",bk_chargeable_weight:"Geskatte belasbare gewig",bk_route_display:"SAPROLO-pakhuis in Johannesburg, Suid-Afrika → Maputo, Mosambiek",bk_warehouse_location:"Johannesburg, Suid-Afrika",bk_delivery_method:"Afleweringsmetode by bestemming",
     nav_home: "Tuis", nav_about: "Oor Ons", nav_services: "Dienste", nav_quote: "Kwotasie", nav_contact: "Kontak",
     nav_cta: "Kry 'n Kwotasie →", top_hours: "Maan–Sat 07:00–18:00",
     country_za: "Suid-Afrika", country_mz: "Mosambiek", city_maputo: "Maputo, Mosambiek",
@@ -240,9 +251,13 @@ const I18N = {
     hero_btn1: "Ons Dienste →", hero_btn2: "Praat met ons",
     stat_countries: "Lande", stat_services: "Geïntegreerde dienste", stat_account: "Punt van verantwoordelikheid",
     // Calculator
-    calc_title: "Direkte Vragskatting", calc_sub: "Kry 'n beraamde tarief binne sekondes.",
+    calc_title: "Vragkwotasie en Bespreking", calc_sub: "Kry jou kwotasie en versoek afhaal.",
     tab_parcel: "Pakket / Palet (kg)", tab_bulk: "Grootmaat / 34t Trok (Ton)",
-    calc_drop: "Ek laai by pakhuis af", calc_collect: "Tel by my op",
+    bk_tag:"Johannesburg → Maputo",bk_heading:"Beplan jou versending in ’n paar stappe",bk_intro:"Kies hoe jou goedere ons Johannesburg-pakhuis bereik, voeg versendingbesonderhede by en stuur ’n kwotasieversoek. SAPROLO bevestig beskikbaarheid en finale koste.",bk_warehouse:"SAPROLO-ontvangspakhuis",bk_destination:"Bestemming",bk_assurance:"Enige skatting is aanduidend. SAPROLO bevestig afhaalgebiede, afleweringsmetode en finale pryse.",bk_step1:"Versending",bk_step2:"Diens",bk_step3:"Vrag",bk_step4:"Ekstras",bk_step5:"Hersien",bk_step_count1:"Stap 1 van 5",bk_step_count2:"Stap 2 van 5",bk_step_count3:"Stap 3 van 5",bk_step_count4:"Stap 4 van 5",bk_step_count5:"Stap 5 van 5",bk_ship_title:"Wat stuur jy?",bk_ship_help:"Kies die opsie wat jou versending die beste beskryf.",bk_parcel_help:"Prys volgens afmetings en belasbare gewig",bk_bulk_help:"Prys volgens ton, vrag en voertuigvereistes",bk_continue:"Gaan voort →",bk_service_title:"Hoe bereik jou goedere ons?",bk_service_help:"Albei opsies vertrek vanaf die Johannesburg-pakhuis na Maputo.",bk_drop_summary:"Johannesburg-pakhuis → Maputo",bk_collect_label:"Haal asseblief by my adres af",bk_collect_summary:"Jou adres → pakhuis → Maputo",bk_collection_title:"Afhaalbesonderhede",bk_company:"Maatskappy (opsioneel)",bk_contact_person:"Naam van afhaalkontak",bk_collection_date:"Voorkeur-afhaaldatum",bk_pickup_address:"Volledige afhaaladres",bk_suburb_city:"Voorstad / stad",bk_pickup_zone:"Afhaalstad vir skatting",bk_access:"Toegangsinstruksies",bk_zone_note:"SAPROLO bevestig afhaaldekking. Stadsvlakafstand is slegs ’n skatting.",bk_route_label:"Jou roete",bk_delivery_confirm:"SAPROLO bevestig die afleweringsmetode by bestemming.",bk_back:"← Terug",bk_cargo_title:"Vertel ons van die vrag",bk_cargo_help:"Akkurate besonderhede help SAPROLO om die versending te beoordeel en ’n formele kwotasie op te stel.",bk_goods:"Goederebeskrywing",bk_total_weight:"Berekende totale werklike gewig",bk_load_type:"Vrag- / voertuigtipe",bk_loading:"Laaihulp benodig",bk_offloading:"Aflaaihulp benodig",bk_special_handling:"Spesiale hantering- of voertuigvereistes",bk_extras_title:"Bykomende dienste en skatting",bk_extras_help:"Opsionele dienste en fooie hang van beskikbaarheid en SAPROLO-bevestiging af.",bk_subject_confirm:"Prys en beskikbaarheid onderhewig aan bevestiging",bk_estimate_caveat:"Hierdie skatting gebruik die webwerf se huidige aanduidende tarieflogika. Reëls wat bevestig moet word, is nie by die subtotaal ingesluit nie. SAPROLO moet tariewe, afhaaldekking, versekering en bestemmingskoste bevestig. BTW en invoerbelasting is uitgesluit.",bk_customs_review:"SAPROLO sal kommersiële fakture, permitte en doeanedokumente handmatig nagaan. Hierdie skatting klar die goedere nie deur doeane nie.",bk_review:"Hersien versoek →",bk_review_title:"Hersien en stuur jou versoek",bk_review_help:"Gaan jou roete, vrag en skatting na. SAPROLO beoordeel die versoek en bevestig ’n formele kwotasie.",bk_customer_name:"Jou naam",bk_declaration:"Ek het die goedere akkuraat beskryf en verstaan dat beperkte goedere hersien moet word.",bk_email_notice:"Gaan voort om ’n voorbereide e-pos aan SAPROLO oop te maak. Die versoek word eers gestuur wanneer jy Send in jou e-posprogram druk; hierdie statiese webwerf stoor nog nie versoeke in ’n bedryfsdashboard nie.",bk_submit:"Berei kwotasieversoek-e-pos voor →",bk_review_route:"Roete",bk_review_service:"Dienskeuse",bk_review_collection:"Afhaalbesonderhede",bk_review_cargo:"Vrag",bk_review_extras:"Bykomende dienste",bk_review_estimate:"Aanduidende skatting",bk_review_pending:"Onderhewig aan bevestiging",bk_request_prepared:"Jou versoek-e-pos is gereed",bk_reference:"Versoekverwysing",bk_send_reminder:"Jou e-posprogram behoort met die versoekbesonderhede oop te maak. Druk Send om dit aan SAPROLO te stuur.",bk_email_fallback:"As geen e-posprogram oopgemaak het nie, gebruik hierdie skakel om die versoek-e-pos voor te berei.",bk_email_link:"Maak versoek-e-pos oop",bk_continue_booking:"Gaan voort met bespreking →",bk_estimated_freight:"Oorgrensvrag",bk_estimated_collection:"Afhaalrit na Johannesburg-pakhuis",bk_estimated_border:"Grens- en doeaneberaming",bk_estimated_extras:"Geselekteerde ekstras",bk_estimated_insurance:"Aanduidende versekeringsberaming",bk_estimated_transit:"Geskatte padafstand",bk_estimated_days:"Aanduidende vervoertyd",bk_pickup_other:"Ander / bevestig by SAPROLO",bk_route_phase1:"Fase 1-bestemming: Maputo, Mosambiek",bk_email_subject:"SAPROLO-kwotasieversoek",
+    calc_service: "Kies diensopsie", calc_drop: "Ek lewer by SAPROLO-pakhuis af", calc_collect: "Tel by my perseel op",
+    calc_drop_route: "Johannesburg-pakhuis → eindbestemming", calc_collect_route: "Jou adres → SAPROLO-pakhuis → eindbestemming",
+    calc_collection_address: "Afhaaladres", calc_collection_placeholder: "Voer afhaaladres in", calc_collection_city: "Afhaalstad", calc_warehouse: "SAPROLO-pakhuis", calc_destination: "Eindbestemming",
+    res_pickup_leg: "Afhaalrit na pakhuis",
     calc_from: "Van", calc_to: "Na", calc_l: "L (cm)", calc_w: "B (cm)", calc_h: "H (cm)", calc_qty: "Aantal",
     calc_kg: "Gewig per item (kg)", calc_val: "Goederewaarde (R)",
     calc_tons: "Hoeveelheid (Ton)", calc_cargo: "Kommoditeit",
@@ -317,10 +332,10 @@ const I18N = {
     sv4_p: "Laai jou goedere by ons pakhuis af of laat ons dit optel. Ons lewer af by huise, winkels en projekterreine.",
     sv4_c1: "Deur-tot-deur opteldiens", sv4_c2: "Spoedopsies", sv4_c3: "Afleweringsbewys", sv4_btn: "Kry 'n kwotasie →",
     // Quote
-    qt_tag: "Kwotasie", qt_h1: "Direkte vragskatting", qt_bc: "Tuis › Kwotasie",
+    qt_tag: "Vragbespreking", qt_h1: "Vragkwotasie en bespreking", qt_bc: "Vertel ons van jou versending",
     qt_how_tag: "Hoe pryse werk", qt_how_h2: "Deursigtige, billike tariewe",
     qt_how_p: "Jou tarief is gebaseer op padafstand en belasbare gewig, wat die hoogste is van die werklike gewig en die volumetriese gewig (L × B × H ÷ 5000).",
-    qt_c1: "Gratis aflaai by ons pakhuis", qt_c2: "Deur-opteldiens beskikbaar", qt_c3: "Grens- en doeanehantering ingesluit vir oorgrensroetes", qt_c4: "Opsionele spoeddiens, breekbare hantering en versekering",
+    qt_c1: "Gratis aflaai by ons pakhuis", qt_c2: "Optel word afsonderlik volgens afstand bereken", qt_c3: "Grens- en doeanehantering ingesluit vir oorgrensroetes", qt_c4: "Opsionele spoeddiens, breekbare hantering en versekering",
     qt_note: "Skattings sluit BTW en invoerbelasting uit. Ons span sal die finale kwotasie bevestig.",
     // Contact
     ct_tag: "Kontak", ct_h1: "Kom ons praat logistiek", ct_bc: "Tuis › Kontak",
@@ -419,6 +434,16 @@ function km(a,b){
 const zar = n => "R " + n.toLocaleString("en-ZA",{minimumFractionDigits:2,maximumFractionDigits:2});
 const usd = n => "USD " + n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 
+function attachBookingContinue(form, out){
+  const link = out.querySelector("[data-booking-continue]");
+  link?.addEventListener("click", () => {
+    const data = Object.fromEntries(new FormData(form));
+    ["express", "fragile", "insure", "client_diesel", "backhaul"].forEach(name => { data[name] = Boolean(form.elements[name]?.checked); });
+    if (form.elements.cargo) data.cargo_label = form.elements.cargo.selectedOptions[0].textContent;
+    sessionStorage.setItem("saprolo_booking_prefill", JSON.stringify(data));
+  });
+}
+
 function renderCalcResult(form){
   const f = Object.fromEntries(new FormData(form));
   const out = form.querySelector(".result");
@@ -455,7 +480,8 @@ function renderCalcResult(form){
         <dt>${t("res_inc")}</dt><dd>${t("res_inc_val")}</dd>
       </dl>
       <p class="note">${t("res_note_bulk")}</p>
-      <a class="btn" href="contact.html?route=${encodeURIComponent(f.from+" → "+f.to+" ("+tons+"t bulk)")}&est=${Math.round(totalZar)}">${t("res_book")}</a>`;
+      <a class="btn" href="quote.html" data-booking-continue>${t("bk_continue_booking")}</a>`;
+    attachBookingContinue(form, out);
     out.classList.add("show");
     return;
   }
@@ -468,7 +494,8 @@ function renderCalcResult(form){
   // Base LTL/parcel rate anchored on corridor haulage (R 1.27/ton-km bulk floor + LTL consolidation handling)
   const backhaulMult = fromMZ ? (900 / 1050) : 1;
   let base = (160 + dist * 1.45 + charge * (2.6 + (dist / 825) * 3.8)) * backhaulMult;
-  const pickup = f.mode === "collect" ? 250 + charge * 0.75 : 0;
+  const pickupDistance = f.mode === "collect" ? km(f.collection_city || f.from, f.from) : 0;
+  const pickup = f.mode === "collect" ? 250 + pickupDistance * 1.1 + charge * 0.75 : 0;
   const border = cross ? 650 : 0;
   let extras = 0;
   if (form.express?.checked) extras += base * 0.35;
@@ -484,21 +511,41 @@ function renderCalcResult(form){
       <dt>${t("res_dist")}</dt><dd>${dist.toLocaleString()} km</dd>
       <dt>${t("res_cw")}</dt><dd>${charge.toFixed(1)} kg</dd>
       <dt>${t("res_freight")}</dt><dd>${zar(base)}</dd>
-      <dt>${f.mode==="collect"?t("res_collect"):t("res_drop")}</dt><dd>${pickup?zar(pickup):t("res_free")}</dd>
+      <dt>${t("res_drop")}</dt><dd>${t("res_free")}</dd>
+      ${f.mode==="collect"?`<dt>${t("res_pickup_leg")} (${f.collection_city} → ${f.from}, ${pickupDistance.toLocaleString()} km)</dt><dd>${zar(pickup)}</dd>`:""}
       ${cross?`<dt>${t("res_border")}</dt><dd>${zar(border)}</dd>`:""}
       ${extras?`<dt>${t("res_extras")}</dt><dd>${zar(extras)}</dd>`:""}
       ${insurance?`<dt>${t("res_ins")}</dt><dd>${zar(insurance)}</dd>`:""}
     </dl>
     <p class="note">${t("res_note")}</p>
-    <a class="btn" href="contact.html?route=${encodeURIComponent(f.from+" → "+f.to)}&est=${Math.round(total)}">${t("res_book")}</a>`;
+    <a class="btn" href="quote.html" data-booking-continue>${t("bk_continue_booking")}</a>`;
+  attachBookingContinue(form, out);
   out.classList.add("show");
 }
 
 function initCalc(form){
-  const opts = Object.keys(CITIES).map(c=>`<option>${c}</option>`).join("");
-  form.querySelector("[name=from]").innerHTML = opts;
-  form.querySelector("[name=to]").innerHTML = opts;
+  const origin = form.querySelector("[name=from]");
+  origin.innerHTML = `<option>Johannesburg, SA</option>`;
+  form.querySelector("[name=to]").innerHTML = `<option>Maputo, MZ</option>`;
+  form.querySelector("[name=collection_city]").innerHTML = Object.keys(CITIES).filter(city => city.endsWith(", SA")).map(city=>`<option>${city}</option>`).join("");
   form.from.value = "Johannesburg, SA"; form.to.value = "Maputo, MZ";
+  form.collection_city.value = "Johannesburg, SA";
+  const serviceOptions = form.querySelectorAll(".service-option");
+  const collectionFields = form.querySelector(".collection-fields");
+  const collectionAddress = form.querySelector("[name=collection_address]");
+  const updateService = () => {
+    const collecting = form.querySelector("[name=mode]:checked")?.value === "collect";
+    const parcel = form.ctype.value === "parcel";
+    serviceOptions.forEach(option => option.classList.toggle("active", option.querySelector("input").checked));
+    collectionFields.hidden = !(collecting && parcel);
+    collectionAddress.required = collecting && parcel;
+    form.querySelectorAll(".parcel-fields input[required]").forEach(input => {
+      if (input !== collectionAddress) input.required = parcel;
+    });
+    if (form.querySelector(".result.show")) renderCalcResult(form);
+  };
+  form.querySelectorAll("[name=mode]").forEach(input => input.addEventListener("change", updateService));
+  updateService();
 
   // Mode tabs: Parcel/Pallet vs Bulk/34t Truck
   const tabs = form.querySelectorAll(".calc-tabs button");
@@ -511,10 +558,7 @@ function initCalc(form){
       form.ctype.value = mode;
       pFields.style.display = mode === "parcel" ? "" : "none";
       bFields.style.display = mode === "bulk" ? "" : "none";
-      if (mode === "bulk" && form.from.value === "Johannesburg, SA" && form.to.value === "Maputo, MZ") {
-        form.from.value = "Morupule (Palapye), BW";
-        form.to.value = "Matola, MZ";
-      }
+      updateService();
       if (form.querySelector(".result.show")) renderCalcResult(form);
     });
   });
@@ -540,6 +584,199 @@ function initCalc(form){
 }
 document.querySelectorAll("form.calc").forEach(initCalc);
 
+function initBookingWizard(form){
+  if (!form) return;
+  const steps = [...form.querySelectorAll(".wizard-step")];
+  const indicators = [...document.querySelectorAll("[data-step-indicator]")];
+  const collectionDetails = form.querySelector(".collection-details");
+  const parcelDetails = form.querySelector(".parcel-details");
+  const bulkDetails = form.querySelector(".bulk-details");
+  const estimateCard = form.querySelector("#estimateCard");
+  const review = form.querySelector("#bookingReview");
+  const confirmation = form.querySelector("#bookingConfirmation");
+  const pickupZone = form.elements.pickup_zone;
+  const zaCities = Object.keys(CITIES).filter(city => city.endsWith(", SA"));
+  pickupZone.innerHTML = `<option value="" data-i18n="bk_pickup_zone">${t("bk_pickup_zone")}</option>` +
+    zaCities.map(city => `<option value="${city}">${city.replace(", SA", "")}</option>`).join("") +
+    `<option value="other" data-i18n="bk_pickup_other">${t("bk_pickup_other")}</option>`;
+  const today = new Date();
+  form.elements.collection_date.min = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
+
+  let current = 1;
+  const showStep = (n, scroll = true) => {
+    current = n;
+    steps.forEach(section => { section.hidden = Number(section.dataset.step) !== n; });
+    indicators.forEach(item => {
+      const step = Number(item.dataset.stepIndicator);
+      item.classList.toggle("active", step === n);
+      item.classList.toggle("done", step < n);
+      if (step === n) item.setAttribute("aria-current", "step"); else item.removeAttribute("aria-current");
+    });
+    if (n === 4) renderEstimate();
+    if (n === 5) renderReview();
+    if (scroll) form.scrollIntoView({behavior:"smooth", block:"start"});
+  };
+  const updateCards = group => {
+    form.querySelectorAll(`input[name="${group}"]`).forEach(input => {
+      input.closest(".booking-choice")?.classList.toggle("active", input.checked);
+    });
+  };
+  const setShipmentType = type => {
+    form.elements.ctype.value = type;
+    parcelDetails.hidden = type !== "parcel";
+    bulkDetails.hidden = type !== "bulk";
+    ["qty","l","w","h","kg","value"].forEach(name => { form.elements[name].required = type === "parcel"; });
+    form.elements.goods_description.required = true;
+    form.elements.tons.required = type === "bulk";
+    form.elements.load_type.required = type === "bulk";
+    form.elements.value_bulk.required = type === "bulk";
+    updateWeight();
+    if (current === 4) renderEstimate();
+  };
+  const setServiceOption = mode => {
+    form.elements.mode.value = mode;
+    collectionDetails.hidden = mode !== "collect";
+    ["collection_contact","collection_phone","collection_date","pickup_address","pickup_city","pickup_zone"].forEach(name => { form.elements[name].required = mode === "collect"; });
+    if (current === 4) renderEstimate();
+  };
+  const updateWeight = () => {
+    const qty = Math.max(0, Number(form.elements.qty.value) || 0);
+    const each = Math.max(0, Number(form.elements.kg.value) || 0);
+    form.querySelector("#totalWeight").textContent = `${(qty * each).toLocaleString()} kg`;
+  };
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  const values = () => Object.fromEntries(new FormData(form));
+  const getEstimate = () => {
+    const f = values();
+    const routeDistance = km("Johannesburg, SA", "Maputo, MZ");
+    const border = 650;
+    const lines = [];
+    let subtotal = 0;
+    if (f.ctype === "bulk") {
+      const tons = Math.max(1, Number(f.tons) || 1);
+      const ratePerTon = Math.round(1050 * (0.12 + 0.88 * (routeDistance / 825)));
+      const freight = ratePerTon * tons;
+      lines.push([t("bk_estimated_freight"), zar(freight)]);
+      lines.push([t("bk_estimated_border"), t("bk_review_pending")]);
+      lines.push([t("bk_warehouse_handling"), t("bk_review_pending")]);
+      lines.push([t("bk_destination_delivery"), t("bk_review_pending")]);
+      subtotal += freight;
+      if (f.mode === "collect") lines.push([t("bk_estimated_collection"), t("bk_review_pending")]);
+      if (form.elements.express.checked || form.elements.fragile.checked || form.elements.insure.checked) lines.push([t("bk_estimated_extras"), t("bk_review_pending")]);
+      return {lines, subtotal, distance:routeDistance, weight:null, note:t("bk_bulk_pending_note")};
+    }
+    const qty = Math.max(1, Number(f.qty) || 1);
+    const volumeEach = (Number(f.l || 0) * Number(f.w || 0) * Number(f.h || 0)) / 5000;
+    const actualTotal = (Number(f.kg) || 0) * qty;
+    const chargeable = Math.max(actualTotal, volumeEach * qty);
+    const freight = 160 + routeDistance * 1.45 + chargeable * (2.6 + (routeDistance / 825) * 3.8);
+    const pickupCity = f.pickup_zone;
+    const pickupDistance = pickupCity && pickupCity !== "other" ? km(pickupCity, "Johannesburg, SA") : null;
+    const collection = f.mode === "collect" && pickupDistance !== null ? 250 + pickupDistance * 1.1 + chargeable * .75 : 0;
+    const extras = (form.elements.express.checked ? freight * .35 : 0) + (form.elements.fragile.checked ? freight * .12 : 0);
+    const insurance = form.elements.insure.checked ? Math.max(80, (Number(f.value) || 0) * .015) : 0;
+    lines.push([t("bk_estimated_freight"), zar(freight)]); subtotal += freight;
+    lines.push([t("bk_chargeable_weight"), `${chargeable.toFixed(1)} kg`]);
+    if (f.mode === "collect") {
+      lines.push([t("bk_estimated_collection"), pickupDistance === null ? t("bk_review_pending") : zar(collection)]);
+      subtotal += collection;
+    }
+    lines.push([t("bk_warehouse_handling"), t("bk_review_pending")]);
+    lines.push([t("bk_estimated_border"), zar(border)]); subtotal += border;
+    lines.push([t("bk_destination_delivery"), t("bk_review_pending")]);
+    if (extras) { lines.push([t("bk_estimated_extras"), zar(extras)]); subtotal += extras; }
+    if (insurance) { lines.push([t("bk_estimated_insurance"), zar(insurance)]); subtotal += insurance; }
+    lines.push([t("bk_estimated_transit"), `${routeDistance.toLocaleString()} km`]);
+    return {lines, subtotal, distance:routeDistance, weight:chargeable, note:t("bk_estimate_caveat_short")};
+  };
+  const renderEstimate = () => {
+    const estimate = getEstimate();
+    estimateCard.innerHTML = `<h3>${t("bk_review_estimate")}</h3><dl>${estimate.lines.map(([label,value]) => `<dt>${esc(label)}</dt><dd>${esc(value)}</dd>`).join("")}<dt class="estimate-total">${esc(t("bk_estimated_subtotal"))}</dt><dd class="estimate-total">${zar(estimate.subtotal)}</dd></dl><p class="note">${esc(estimate.note)}</p>`;
+  };
+  const reviewSection = (title, items) => `<h3>${esc(title)}</h3><dl>${items.filter(([,value]) => value).map(([label,value]) => `<dt>${esc(label)}</dt><dd>${esc(value)}</dd>`).join("")}</dl>`;
+  const renderReview = () => {
+    const f = values();
+    const estimate = getEstimate();
+    const service = f.mode === "collect" ? t("bk_collect_label") : t("calc_drop");
+    const routeItems = [[t("bk_review_route"),t("bk_route_display")],[t("bk_review_service"),service],[t("bk_delivery_method"),t("bk_review_pending")]];
+    const collectionItems = f.mode === "collect" ? [[t("bk_company"),f.company],[t("bk_contact_person"),f.collection_contact],[t("cf_phone"),f.collection_phone],[t("bk_collection_date"),f.collection_date],[t("bk_pickup_address"),f.pickup_address],[t("bk_suburb_city"),f.pickup_city],[t("bk_pickup_zone"),f.pickup_zone],[t("bk_access"),f.pickup_access]] : [];
+    const cargoItems = f.ctype === "parcel" ? [[t("bk_goods"),f.goods_description],[t("calc_qty"),f.qty],["Dimensions",`${f.l} × ${f.w} × ${f.h} cm`],[t("bk_total_weight"),`${(Number(f.qty)*Number(f.kg)).toLocaleString()} kg`],[t("calc_val"),`R ${Number(f.value||0).toLocaleString()}`]] : [[t("bk_goods"),f.goods_description],[t("calc_tons"),`${f.tons} t`],[t("bk_load_type"),f.load_type],[t("bk_loading"),form.elements.loading_required.checked?t("bk_yes"):""],[t("bk_offloading"),form.elements.offloading_required.checked?t("bk_yes"):""],[t("bk_special_handling"),f.special_handling],[t("calc_val"),`R ${Number(f.value_bulk||0).toLocaleString()}`]];
+    const extras = [form.elements.express.checked?t("calc_exp"):"",form.elements.fragile.checked?t("calc_frag"):"",form.elements.insure.checked?t("calc_ins"):""].filter(Boolean).join(", ");
+    const customerItems = [[t("bk_customer_name"),f.customer_name],[t("cf_phone"),f.customer_phone],[t("cf_email"),f.customer_email]];
+    review.innerHTML = reviewSection(t("bk_review_route"),routeItems) + reviewSection(t("bk_review_collection"),collectionItems) + reviewSection(t("bk_review_cargo"),cargoItems) + reviewSection(t("bk_review_extras"),[[t("bk_review_extras"),extras]]) + reviewSection(t("bk_review_estimate"),[[t("bk_estimated_subtotal"),zar(estimate.subtotal)],[t("bk_estimated_transit"),`${estimate.distance.toLocaleString()} km`],[t("bk_review_pending"),t("bk_assurance")]]) + reviewSection(t("bk_contact_details"),customerItems);
+  };
+  const validateStep = n => {
+    const section = steps.find(item => Number(item.dataset.step) === n);
+    const fields = [...section.querySelectorAll("input,select,textarea")].filter(field => field.required && !field.disabled);
+    const bad = fields.find(field => !field.checkValidity());
+    if (!bad) return true;
+    showStep(n);
+    bad.reportValidity();
+    bad.focus();
+    return false;
+  };
+  form.addEventListener("change", event => {
+    const target = event.target;
+    if (target.name === "shipment_type") { updateCards("shipment_type"); setShipmentType(target.value); }
+    if (target.name === "service_option") { updateCards("service_option"); setServiceOption(target.value); }
+    if (["qty","kg"].includes(target.name)) updateWeight();
+    if (["express","fragile","insure"].includes(target.name) && current === 4) renderEstimate();
+    if (current === 4 && ["l","w","h","kg","qty","value","tons","pickup_zone"].includes(target.name)) renderEstimate();
+  });
+  form.addEventListener("input", event => {
+    if (["qty","kg"].includes(event.target.name)) updateWeight();
+    if (current === 4 && ["l","w","h","kg","qty","value","tons","pickup_zone"].includes(event.target.name)) renderEstimate();
+    if (current === 5 && ["customer_name","customer_phone","customer_email"].includes(event.target.name)) renderReview();
+  });
+  form.querySelectorAll(".wizard-next").forEach(button => button.addEventListener("click", () => {
+    if (validateStep(current)) showStep(Math.min(5,current+1));
+  }));
+  form.querySelectorAll(".wizard-back").forEach(button => button.addEventListener("click", () => showStep(Math.max(1,current-1))));
+
+  const prefill = () => {
+    let data;
+    try { data = JSON.parse(sessionStorage.getItem("saprolo_booking_prefill") || "null"); } catch { data = null; }
+    if (!data) return;
+    sessionStorage.removeItem("saprolo_booking_prefill");
+    const type = data.ctype === "bulk" ? "bulk" : "parcel";
+    form.querySelector(`[name="shipment_type"][value="${type}"]`).checked = true;
+    updateCards("shipment_type"); setShipmentType(type);
+    const service = data.mode === "collect" ? "collect" : "dropoff";
+    form.querySelector(`[name="service_option"][value="${service}"]`).checked = true;
+    updateCards("service_option"); setServiceOption(service);
+    const mapping = {collection_address:"pickup_address",collection_city:"pickup_city",l:"l",w:"w",h:"h",qty:"qty",kg:"kg",value:"value",tons:"tons"};
+    Object.entries(mapping).forEach(([source,name]) => { if (data[source] && form.elements[name]) form.elements[name].value = data[source]; });
+    if (data.cargo_label && form.elements.goods_description) form.elements.goods_description.value = data.cargo_label;
+    if (data.collection_city && [...pickupZone.options].some(option => option.value === data.collection_city)) pickupZone.value = data.collection_city;
+    ["express","fragile","insure"].forEach(name => { form.elements[name].checked = Boolean(data[name]); });
+    updateWeight();
+  };
+  setShipmentType("parcel");
+  setServiceOption("dropoff");
+  prefill();
+  window.refreshBookingWizard = () => { if (current === 4) renderEstimate(); if (current === 5) renderReview(); };
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    for (let n=1;n<=5;n++) if (!validateStep(n)) return;
+    const f = values();
+    const estimate = getEstimate();
+    const date = new Date();
+    const reference = `SAP-${date.getFullYear()}${String(date.getMonth()+1).padStart(2,"0")}${String(date.getDate()).padStart(2,"0")}-${Math.random().toString(36).slice(2,7).toUpperCase()}`;
+    const lines = Object.entries(f).map(([key,value]) => `${key.replaceAll("_"," ")}: ${value}`).join("\n");
+    const chargeLines = estimate.lines.map(([label,value]) => `${label}: ${value}`).join("\n");
+    const body = `Request reference: ${reference}\nIndicative freight subtotal: ${zar(estimate.subtotal)} (subject to confirmation)\n\nEstimate breakdown\n${chargeLines}\n\nShipment request details\n${lines}`;
+    const mailto = `mailto:info@saprolo.co.za?subject=${encodeURIComponent(`${t("bk_email_subject")} ${reference}`)}&body=${encodeURIComponent(body)}`;
+    steps.forEach(section => { section.hidden = true; });
+    confirmation.innerHTML = `<h2>${esc(t("bk_request_prepared"))}</h2><p><b>${esc(t("bk_reference"))}: ${esc(reference)}</b></p><p>${esc(t("bk_send_reminder"))}</p><p>${esc(t("bk_email_fallback"))}</p><a class="btn btn-primary" href="${mailto}">${esc(t("bk_email_link"))}</a>`;
+    confirmation.hidden = false;
+    window.location.href = mailto;
+  });
+
+  showStep(1, false);
+}
+initBookingWizard(document.querySelector("#bookingWizard"));
+
 // Contact form & prefill
 const qs = new URLSearchParams(location.search);
 const msg = document.querySelector("#msg");
@@ -560,10 +797,15 @@ function applyLang(newLang){
     const k = el.getAttribute("data-i18n");
     if (I18N[lang][k]) el.textContent = I18N[lang][k];
   });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+    const k = el.getAttribute("data-i18n-placeholder");
+    if (I18N[lang][k]) el.placeholder = I18N[lang][k];
+  });
   document.querySelectorAll(".lang-switch button").forEach(b => {
     b.classList.toggle("active", b.dataset.lang === lang);
   });
   if (rot) rot.textContent = t("rotWords")[rotIdx % t("rotWords").length];
+  window.refreshBookingWizard?.();
   document.querySelectorAll("form.calc").forEach(f => {
     if (f.querySelector(".result.show")) renderCalcResult(f);
   });

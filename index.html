@@ -43,13 +43,30 @@
       <button type="button" data-ctype="bulk" data-i18n="tab_bulk">Bulk / 34t Truck (Tons)</button>
     </div>
     <div class="row r2">
-      <div class="f"><label for="c-from" data-i18n="calc_from">From</label><select id="c-from" name="from"></select></div>
-      <div class="f"><label for="c-to" data-i18n="calc_to">To</label><select id="c-to" name="to"></select></div>
+      <div class="f"><label for="c-from" data-i18n="calc_warehouse">SAPROLO warehouse</label><select id="c-from" name="from"></select></div>
+      <div class="f"><label for="c-to" data-i18n="calc_destination">Final delivery destination</label><select id="c-to" name="to"></select></div>
     </div>
     <div class="parcel-fields">
-      <div class="seg">
-        <input type="radio" name="mode" id="m1" value="dropoff" checked><label for="m1"><svg class="ic-inl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg><span data-i18n="calc_drop">I'll drop at warehouse</span></label>
-        <input type="radio" name="mode" id="m2" value="collect"><label for="m2"><svg class="ic-inl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><span data-i18n="calc_collect">Collect from me</span></label>
+      <fieldset class="service-options">
+        <legend data-i18n="calc_service">Select service option</legend>
+        <label class="service-option active" data-service="dropoff">
+          <input type="radio" name="mode" value="dropoff" checked>
+          <span class="service-option-title" data-i18n="calc_drop">I’ll deliver to SAPROLO warehouse</span>
+          <span class="service-option-route" data-i18n="calc_drop_route">Johannesburg warehouse → final destination</span>
+        </label>
+        <label class="service-option" data-service="collect">
+          <input type="radio" name="mode" value="collect">
+          <span class="service-option-title" data-i18n="calc_collect">Collect from my premises</span>
+          <span class="service-option-route" data-i18n="calc_collect_route">Your address → SAPROLO warehouse → final destination</span>
+        </label>
+      </fieldset>
+      <div class="collection-fields row r2" hidden>
+        <div class="f"><label for="collection-address" data-i18n="calc_collection_address">Collection address</label><input id="collection-address" name="collection_address" type="text" autocomplete="street-address" data-i18n-placeholder="calc_collection_placeholder"></div>
+        <div class="f"><label for="collection-city" data-i18n="calc_collection_city">Collection city</label><select id="collection-city" name="collection_city"></select></div>
+      </div>
+      <div class="row r2 final-destination-row">
+        <div class="f"><label for="c-from" data-i18n="calc_warehouse">SAPROLO warehouse</label><select id="c-from" name="from"></select></div>
+        <div class="f"><label for="c-to" data-i18n="calc_destination">Final delivery destination</label><select id="c-to" name="to"></select></div>
       </div>
       <div class="row r4">
         <div class="f"><label for="c-l" data-i18n="calc_l">L (cm)</label><input id="c-l" name="l" type="number" min="1" value="50" required></div>
