@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Track Shipment | SAPROLO</title>
+<meta name="description" content="Track your SAPROLO freight request or shipment with your reference number and email.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/tailwind.css">
+</head>
+<body data-page="tracking" class="bg-soft">
+<div id="header"></div>
+<section class="bg-gradient-to-r from-navy to-brand py-12 text-white">
+  <div class="mx-auto w-[92%] max-w-7xl">
+    <span class="mb-2 inline-flex items-center gap-2 rounded-full bg-lime/15 px-3 py-1 text-[11px] font-bold uppercase tracking-[.14em] text-lime">Shipment tracking</span>
+    <h1 class="font-head text-3xl font-extrabold text-white md:text-4xl">Where is my shipment?</h1>
+    <p class="mt-2 max-w-2xl text-blue-100">Enter your reference number and the email used on the request.</p>
+  </div>
+</section>
+
+<main class="mx-auto w-[92%] max-w-3xl py-10">
+  <form id="trackForm" class="card p-5 shadow-card md:p-7">
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div><label class="field-label" for="reference">Reference number</label><input id="reference" name="reference" class="field font-mono uppercase" placeholder="SAP-20261209-ABC123" autocomplete="off"></div>
+      <div><label class="field-label" for="email">Email on the request</label><input id="email" name="email" type="email" class="field" placeholder="you@company.com" autocomplete="email"></div>
+    </div>
+    <button class="btn-primary mt-5 w-full" type="submit">Track shipment →</button>
+    <p id="trackError" class="mt-3 hidden rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700"></p>
+  </form>
+
+  <section id="trackResult" class="mt-6 hidden">
+    <div class="card overflow-hidden shadow-card">
+      <div class="flex flex-wrap items-start justify-between gap-3 border-b border-line bg-white px-5 py-4">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wide text-muted">Reference</p>
+          <h2 id="resultRef" class="font-mono text-lg font-bold text-navy"></h2>
+        </div>
+        <span id="resultStatus" class="rounded-full bg-green/10 px-3 py-1 text-xs font-bold text-green"></span>
+      </div>
+      <div class="grid gap-4 px-5 py-4 sm:grid-cols-2">
+        <div><p class="text-[11px] font-bold uppercase tracking-wide text-muted">Route</p><p id="resultRoute" class="text-sm font-semibold text-navy"></p></div>
+        <div><p class="text-[11px] font-bold uppercase tracking-wide text-muted">Goods</p><p id="resultGoods" class="text-sm"></p></div>
+        <div><p class="text-[11px] font-bold uppercase tracking-wide text-muted">Amount</p><p id="resultAmount" class="text-sm font-semibold"></p></div>
+        <div><p class="text-[11px] font-bold uppercase tracking-wide text-muted">Last update</p><p id="resultUpdated" class="text-sm"></p></div>
+      </div>
+      <div class="border-t border-line px-5 py-5">
+        <h3 class="mb-4 font-head text-base font-bold text-navy">Progress</h3>
+        <ol id="timeline" class="relative ml-2 space-y-5 border-l-2 border-line pl-5"></ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="footer"></div>
+<script src="assets/main.js"></script>
+<script src="assets/tracking.js"></script>
+</body>
+</html>

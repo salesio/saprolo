@@ -4,6 +4,7 @@ const links = [
   ["about.html", "nav_about"],
   ["services.html", "nav_services"],
   ["quote.html", "nav_quote"],
+  ["tracking.html", "nav_track"],
   ["contact.html", "nav_contact"]
 ];
 
@@ -14,7 +15,7 @@ const I18N = {
   en: {
     rotWords: ["Sourcing", "Supply", "Logistics", "Delivery"],
     bk_estimate_caveat_short:"Indicative only; pending line items are excluded from this subtotal, and SAPROLO must approve actual tariffs before launch.",bk_estimated_subtotal:"Indicative freight subtotal",bk_bulk_pending_note:"Collection, warehouse handling, border/customs charges, selected extras and destination delivery are not included in this bulk subtotal. These planning tariffs require SAPROLO approval. VAT and import duties are excluded.",bk_yes:"Yes",bk_warehouse_handling:"Warehouse handling (if applicable)",bk_destination_delivery:"Destination delivery / handling",bk_contact_details:"Customer contact",bk_chargeable_weight:"Estimated chargeable weight",bk_route_display:"SAPROLO Johannesburg, South Africa → Maputo, Mozambique",bk_warehouse_location:"Johannesburg, South Africa",bk_delivery_method:"Destination delivery method",
-    nav_home: "Home", nav_about: "About", nav_services: "Services", nav_quote: "Get a Quote", nav_contact: "Contact",
+    nav_home: "Home", nav_about: "About", nav_services: "Services", nav_quote: "Get a Quote", nav_track: "Track", nav_contact: "Contact",
     nav_cta: "Request a Quote →", top_hours: "Mon–Sat 07:00–18:00",
     country_za: "South Africa", country_mz: "Mozambique", city_maputo: "Maputo, Mozambique",
     ft_desc: "Sourcing, supply, logistics and delivery between South Africa and Mozambique. On time, every time.",
@@ -126,7 +127,7 @@ const I18N = {
   pt: {
     rotWords: ["Procura", "Fornecimento", "Logística", "Entrega"],
     bk_estimate_caveat_short:"Apenas indicativo; os itens pendentes não estão incluídos neste subtotal e a SAPROLO deve aprovar as tarifas reais antes do lançamento.",bk_estimated_subtotal:"Subtotal indicativo do frete",bk_bulk_pending_note:"Recolha, manuseamento no armazém, encargos de fronteira/alfândega, extras e entrega no destino não estão incluídos. As tarifas indicativas precisam de aprovação da SAPROLO. IVA e direitos de importação não estão incluídos.",bk_yes:"Sim",bk_warehouse_handling:"Manuseamento no armazém (se aplicável)",bk_destination_delivery:"Entrega / manuseamento no destino",bk_contact_details:"Contacto do cliente",bk_chargeable_weight:"Peso taxável estimado",bk_route_display:"Armazém SAPROLO em Joanesburgo, África do Sul → Maputo, Moçambique",bk_warehouse_location:"Joanesburgo, África do Sul",bk_delivery_method:"Método de entrega no destino",
-    nav_home: "Início", nav_about: "Sobre", nav_services: "Serviços", nav_quote: "Cotação", nav_contact: "Contacto",
+    nav_home: "Início", nav_about: "Sobre", nav_services: "Serviços", nav_quote: "Cotação", nav_track: "Rastrear", nav_contact: "Contacto",
     nav_cta: "Pedir Cotação →", top_hours: "Seg–Sáb 07:00–18:00",
     country_za: "África do Sul", country_mz: "Moçambique", city_maputo: "Maputo, Moçambique",
     ft_desc: "Procura, fornecimento, logística e entrega entre a África do Sul e Moçambique. A tempo, sempre.",
@@ -238,7 +239,7 @@ const I18N = {
   af: {
     rotWords: ["Verkryging", "Voorsiening", "Logistiek", "Aflewering"],
     bk_estimate_caveat_short:"Slegs aanduidend; hangende reëls is nie by hierdie subtotaal ingesluit nie. SAPROLO moet die tariewe goedkeur.",bk_estimated_subtotal:"Aanduidende vragsubtotaal",bk_bulk_pending_note:"Afhaal, pakhuis-hantering, grens-/doeanekoste, ekstras en aflewering by bestemming is nie ingesluit nie. SAPROLO moet die beplanningstariewe goedkeur. BTW en invoerbelasting is uitgesluit.",bk_yes:"Ja",bk_warehouse_handling:"Pakhuis-hantering (indien van toepassing)",bk_destination_delivery:"Aflewering / hantering by bestemming",bk_contact_details:"Kliëntkontak",bk_chargeable_weight:"Geskatte belasbare gewig",bk_route_display:"SAPROLO-pakhuis in Johannesburg, Suid-Afrika → Maputo, Mosambiek",bk_warehouse_location:"Johannesburg, Suid-Afrika",bk_delivery_method:"Afleweringsmetode by bestemming",
-    nav_home: "Tuis", nav_about: "Oor Ons", nav_services: "Dienste", nav_quote: "Kwotasie", nav_contact: "Kontak",
+    nav_home: "Tuis", nav_about: "Oor Ons", nav_services: "Dienste", nav_quote: "Kwotasie", nav_track: "Volg", nav_contact: "Kontak",
     nav_cta: "Kry 'n Kwotasie →", top_hours: "Maan–Sat 07:00–18:00",
     country_za: "Suid-Afrika", country_mz: "Mosambiek", city_maputo: "Maputo, Mosambiek",
     ft_desc: "Verkryging, voorsiening, logistiek en aflewering tussen Suid-Afrika en Mosambiek. Betyds, elke keer.",
@@ -782,9 +783,24 @@ const qs = new URLSearchParams(location.search);
 const msg = document.querySelector("#msg");
 const contactForm = document.getElementById("contactForm");
 if (contactForm) {
-  contactForm.addEventListener("submit", e => {
+  contactForm.addEventListener("submit", async e => {
     e.preventDefault();
-    contactForm.innerHTML = `<h3 data-i18n="cf_thanks_h3">${t("cf_thanks_h3")}</h3><p style="color:var(--muted)" data-i18n="cf_thanks_p">${t("cf_thanks_p")}</p>`;
+    const button = contactForm.querySelector("button");
+    if (button) { button.disabled = true; button.dataset.label = button.textContent; button.textContent = "Sending…"; }
+    const data = Object.fromEntries(new FormData(contactForm));
+    try {
+      const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        throw new Error(body.error || "Could not send the message.");
+      }
+      contactForm.innerHTML = `<h3 data-i18n="cf_thanks_h3">${t("cf_thanks_h3")}</h3><p style="color:var(--muted)" data-i18n="cf_thanks_p">${t("cf_thanks_p")}</p>`;
+    } catch (err) {
+      if (button) { button.disabled = false; button.textContent = button.dataset.label || "Send Message"; }
+      let note = contactForm.querySelector(".form-error");
+      if (!note) { note = document.createElement("p"); note.className = "form-error"; note.style.cssText = "color:#b42318;font-size:.85rem;margin-top:.6rem"; contactForm.appendChild(note); }
+      note.textContent = `${err.message} You can also email us at info@saprolo.co.za.`;
+    }
   });
 }
 

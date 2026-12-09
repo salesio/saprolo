@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans text-ink antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-head text-navy;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-brand to-green text-white shadow-lg shadow-brand/20 hover:-translate-y-0.5 hover:brightness-105;
+  }
+  .btn-outline {
+    @apply btn border-2 border-line bg-white text-navy hover:border-brand hover:text-brand;
+  }
+  .btn-ghost {
+    @apply btn border border-white/40 text-white hover:bg-white hover:text-navy;
+  }
+  .field-label {
+    @apply mb-1 block text-[11px] font-bold uppercase tracking-wide text-muted;
+  }
+  .field {
+    @apply w-full rounded-xl border-2 border-line bg-white px-3.5 py-2.5 text-sm text-ink transition placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-white;
+  }
+  .chip {
+    @apply inline-flex cursor-pointer select-none items-center gap-2 rounded-full border-2 border-line px-4 py-2 text-sm font-semibold text-muted transition hover:border-green/60;
+  }
+  .chip input {
+    @apply sr-only;
+  }
+  .chip:has(input:checked) {
+    @apply border-green bg-green/10 text-green;
+  }
+
+  /* Booking wizard */
+  .indicator span {
+    @apply mx-auto grid h-8 w-8 place-items-center rounded-full border-2 border-line bg-white font-bold text-muted;
+  }
+  .indicator.active,
+  .indicator.done {
+    @apply text-navy;
+  }
+  .indicator.active span,
+  .indicator.done span {
+    @apply border-transparent bg-gradient-to-r from-brand to-green text-white;
+  }
+  .choice-card {
+    @apply relative grid cursor-pointer gap-1 rounded-2xl border-2 border-line bg-white p-5 transition hover:border-green/60;
+  }
+  .choice-card input,
+  .service-card input {
+    @apply absolute h-0 w-0 opacity-0;
+  }
+  .choice-card b,
+  .service-card b {
+    @apply font-head text-[15px] leading-snug text-navy;
+  }
+  .choice-card small,
+  .service-card small {
+    @apply text-xs leading-snug;
+  }
+  .choice-card:has(input:checked),
+  .service-card:has(input:checked) {
+    @apply border-green bg-green/5 shadow-[0_0_0_1px_theme(colors.green)];
+  }
+  .choice-card:has(input:disabled) {
+    @apply cursor-not-allowed;
+  }
+  .service-card {
+    @apply relative grid cursor-pointer gap-2 rounded-2xl border-2 border-line bg-white p-5 transition hover:border-green/60;
+  }
+  .tick {
+    @apply hidden h-5 w-5 place-items-center rounded-full bg-green text-[11px] text-white;
+  }
+  .service-card:has(input:checked) .tick {
+    @apply grid;
+  }
+  .route-mini {
+    @apply mt-2 flex flex-wrap items-center gap-1 text-[11px] font-semibold text-muted;
+  }
+  .route-mini i {
+    @apply rounded-md bg-soft px-2 py-1 not-italic;
+  }
+  .route-mini em {
+    @apply not-italic text-green;
+  }
+  .admin-nav {
+    @apply whitespace-nowrap rounded-xl px-4 py-2.5 text-sm font-semibold text-muted transition hover:bg-white hover:text-navy;
+  }
+  .admin-nav.active {
+    @apply bg-white text-navy shadow-sm;
+  }
+  .stat-card {
+    @apply card p-4;
+  }
+  .stat-card small {
+    @apply text-[11px] font-bold uppercase tracking-wide text-muted;
+  }
+  .stat-card b {
+    @apply mt-1 block font-head text-2xl font-extrabold text-navy;
+  }
+  .table-wrap {
+    @apply card overflow-x-auto;
+  }
+  .data-table {
+    @apply w-full min-w-[640px] text-left text-sm;
+  }
+  .data-table th {
+    @apply border-b border-line bg-soft px-4 py-3 text-[11px] font-bold uppercase tracking-wide text-muted;
+  }
+  .data-table td {
+    @apply border-b border-line px-4 py-3 align-top;
+  }
+  .data-table tbody tr {
+    @apply cursor-pointer transition hover:bg-soft;
+  }
+  .badge {
+    @apply inline-block rounded-full bg-brand/10 px-2.5 py-1 text-[11px] font-bold text-brand;
+  }
+}

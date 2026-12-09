@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAPROLO Admin</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tailwind.css">
+</head>
+<body class="min-h-screen bg-soft">
+  <div id="loginView" class="grid min-h-screen place-items-center p-4">
+    <form id="loginForm" class="card w-full max-w-sm p-7 shadow-card">
+      <img src="/assets/logo.jpg" alt="SAPROLO" class="mb-5 h-14 w-auto">
+      <h1 class="font-head text-xl font-bold text-navy">Operations login</h1>
+      <p class="mt-1 text-sm text-muted">Staff access to quote requests and shipments.</p>
+      <div class="mt-5"><label class="field-label" for="loginEmail">Email</label><input id="loginEmail" type="email" class="field" autocomplete="username" required></div>
+      <div class="mt-3"><label class="field-label" for="loginPassword">Password</label><input id="loginPassword" type="password" class="field" autocomplete="current-password" required></div>
+      <p id="loginError" class="mt-3 hidden rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700"></p>
+      <button class="btn-primary mt-5 w-full">Sign in</button>
+    </form>
+  </div>
+
+  <div id="appView" class="hidden">
+    <header class="sticky top-0 z-30 border-b border-line bg-white/95 backdrop-blur">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
+        <a href="#/dashboard" class="flex items-center gap-3"><img src="/assets/logo.jpg" alt="SAPROLO" class="h-10 w-auto"><span class="hidden text-sm font-bold text-navy sm:block">Operations</span></a>
+        <div class="flex items-center gap-3 text-sm">
+          <span id="userLabel" class="hidden text-muted sm:block"></span>
+          <button id="logoutBtn" class="btn-outline !px-4 !py-2 text-xs">Sign out</button>
+        </div>
+      </div>
+    </header>
+    <div class="mx-auto grid max-w-7xl gap-6 p-4 lg:grid-cols-[210px_minmax(0,1fr)]">
+      <nav class="flex gap-2 overflow-x-auto lg:flex-col">
+        <a class="admin-nav" href="#/dashboard">Dashboard</a>
+        <a class="admin-nav" href="#/quotes">Quote requests</a>
+        <a class="admin-nav" href="#/settings">Rates &amp; settings</a>
+      </nav>
+      <main id="view" class="min-w-0"></main>
+    </div>
+  </div>
+
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-50 hidden -translate-x-1/2 rounded-full bg-navy px-5 py-2.5 text-sm font-semibold text-white shadow-card"></div>
+<script src="admin.js"></script>
+</body>
+</html>
