@@ -30,11 +30,11 @@ const I18N = {
     // Calculator
     calc_title: "Freight Quote & Booking", calc_sub: "Get your logistics quote and book collection.",
     tab_parcel: "Parcel / Pallet (kg)", tab_bulk: "Bulk / 34t Truck (Tons)",
-    bk_tag:"Johannesburg → Maputo",bk_heading:"Plan your shipment in a few steps",bk_intro:"Choose how your goods reach our Johannesburg warehouse, add shipment details and send a quote request. SAPROLO will confirm availability and final charges.",bk_warehouse:"SAPROLO receiving warehouse",bk_destination:"Destination",bk_assurance:"Any estimate shown is indicative. Collection zones, delivery method and final pricing are confirmed by SAPROLO.",bk_step1:"Shipment",bk_step2:"Service",bk_step3:"Cargo",bk_step4:"Extras",bk_step5:"Review",bk_step_count1:"Step 1 of 5",bk_step_count2:"Step 2 of 5",bk_step_count3:"Step 3 of 5",bk_step_count4:"Step 4 of 5",bk_step_count5:"Step 5 of 5",bk_ship_title:"What are you shipping?",bk_ship_help:"Choose the option that best describes your shipment.",bk_parcel_help:"Price by dimensions and chargeable weight",bk_bulk_help:"Price by tonnes, load and vehicle requirements",bk_continue:"Continue →",bk_service_title:"How will your goods reach us?",bk_service_help:"Both options continue from the Johannesburg warehouse to Maputo.",bk_drop_summary:"Johannesburg warehouse → Maputo",bk_collect_label:"Please collect from my address",bk_collect_summary:"Your address → warehouse → Maputo",bk_collection_title:"Collection details",bk_company:"Company (optional)",bk_contact_person:"Collection contact name",bk_collection_date:"Preferred collection date",bk_pickup_address:"Full pickup address",bk_suburb_city:"Suburb / city",bk_pickup_zone:"Collection city for estimate",bk_access:"Access instructions",bk_zone_note:"Collection coverage is checked by SAPROLO. The city-level distance is an estimate only.",bk_route_label:"Your route",bk_delivery_confirm:"Delivery method at destination will be confirmed by SAPROLO.",bk_back:"← Back",bk_cargo_title:"Tell us about the cargo",bk_cargo_help:"Accurate details help SAPROLO review the shipment and prepare a formal quote.",bk_goods:"Goods description",bk_total_weight:"Calculated total actual weight",bk_load_type:"Load / vehicle type",bk_loading:"Loading assistance required",bk_offloading:"Offloading assistance required",bk_special_handling:"Special handling or vehicle requirements",bk_extras_title:"Additional services and estimate",bk_extras_help:"Optional services and related fees are subject to availability and SAPROLO confirmation.",bk_subject_confirm:"Price and availability subject to confirmation",bk_estimate_caveat:"This estimate uses the website’s current indicative tariff logic. Lines marked subject to confirmation are excluded from the subtotal. SAPROLO must confirm rates, collection coverage, insurance and destination charges before acceptance. VAT and import duties are excluded.",bk_customs_review:"SAPROLO will manually review commercial invoices, permits and customs documents. This estimate does not clear goods through customs.",bk_review:"Review request →",bk_review_title:"Review and send your request",bk_review_help:"Check your route, cargo and estimate. SAPROLO will review the request and confirm a formal quote.",bk_customer_name:"Your name",bk_declaration:"I have described the goods accurately and understand restricted goods may need review.",bk_email_notice:"Continue opens a prepared email to SAPROLO. Your request is sent only after you press Send in your email app; this static website does not yet save requests to an operations dashboard.",bk_submit:"Prepare quote request email →",bk_review_route:"Route",bk_review_service:"Service option",bk_review_collection:"Collection details",bk_review_cargo:"Cargo",bk_review_extras:"Additional services",bk_review_estimate:"Indicative estimate",bk_review_pending:"Subject to confirmation",bk_request_prepared:"Your request email is ready",bk_reference:"Request reference",bk_send_reminder:"Your email app should open with the request details. Press Send there to submit it to SAPROLO.",bk_email_fallback:"If no email app opened, use this link to prepare the request email.",bk_email_link:"Open request email",bk_continue_booking:"Continue booking →",bk_estimated_freight:"Cross-border freight",bk_estimated_collection:"Collection leg to Johannesburg warehouse",bk_estimated_border:"Border and customs allowance",bk_estimated_extras:"Selected extras",bk_estimated_insurance:"Indicative insurance allowance",bk_estimated_transit:"Estimated road distance",bk_estimated_days:"Indicative transit time",bk_pickup_other:"Other / confirm with SAPROLO",bk_route_phase1:"Phase 1 destination: Maputo, Mozambique",bk_email_subject:"SAPROLO quote request",
+    bk_tag:"Johannesburg → Maputo",bk_heading:"Plan your shipment in a few steps",bk_intro:"Choose how your goods reach our Johannesburg warehouse, add shipment details and send a quote request. SAPROLO will confirm availability and final charges.",bk_warehouse:"SAPROLO receiving warehouse",bk_destination:"Destination",bk_assurance:"Any estimate shown is indicative. Collection zones, delivery method and final pricing are confirmed by SAPROLO.",bk_step1:"Shipment",bk_step2:"Service",bk_step3:"Cargo",bk_step4:"Extras",bk_step5:"Review",bk_step_count1:"Step 1 of 5",bk_step_count2:"Step 2 of 5",bk_step_count3:"Step 3 of 5",bk_step_count4:"Step 4 of 5",bk_step_count5:"Step 5 of 5",bk_ship_title:"What are you shipping?",bk_ship_help:"Choose the option that best describes your shipment.",bk_parcel_help:"Price by dimensions and chargeable weight",bk_bulk_help:"Price by tonnes, load and vehicle requirements",bk_continue:"Continue →",bk_service_title:"How will your goods reach us?",bk_service_help:"Both options continue from the Johannesburg warehouse to Maputo.",bk_drop_summary:"Johannesburg warehouse → Maputo",bk_collect_label:"Please collect from my address",bk_collect_summary:"Your address → warehouse → Maputo",bk_collection_title:"Collection details",bk_company:"Company (optional)",bk_contact_person:"Collection contact name",bk_collection_date:"Preferred collection date",bk_pickup_address:"Full pickup address",bk_suburb_city:"Suburb / city",bk_pickup_zone:"Collection city for estimate",bk_access:"Access instructions",bk_zone_note:"Collection coverage is checked by SAPROLO. The city-level distance is an estimate only.",bk_route_label:"Your route",bk_delivery_confirm:"Delivery method at destination will be confirmed by SAPROLO.",bk_back:"← Back",bk_cargo_title:"Tell us about the cargo",bk_cargo_help:"Accurate details help SAPROLO review the shipment and prepare a formal quote.",bk_goods:"Goods description",bk_total_weight:"Calculated total actual weight",bk_load_type:"Load / vehicle type",bk_loading:"Loading assistance required",bk_offloading:"Offloading assistance required",bk_special_handling:"Special handling or vehicle requirements",bk_extras_title:"Additional services and estimate",bk_extras_help:"Optional services and related fees are subject to availability and SAPROLO confirmation.",bk_subject_confirm:"Price and availability subject to confirmation",bk_estimate_caveat:"This estimate uses the website’s current indicative tariff logic. Lines marked subject to confirmation are excluded from the subtotal. SAPROLO must confirm rates, collection coverage, insurance and destination charges before acceptance. VAT and import duties are excluded.",bk_customs_review:"SAPROLO will manually review commercial invoices, permits and customs documents. This estimate does not clear goods through customs.",bk_review:"Review request →",bk_review_title:"Review and send your request",bk_review_help:"Check your route, cargo and estimate. SAPROLO will review the request and confirm a formal quote.",bk_customer_name:"Your name",bk_declaration:"I have described the goods accurately and understand restricted goods may need review.",bk_email_notice:"Continue opens a prepared email to SAPROLO. Your request is sent only after you press Send in your email app; this static website does not yet save requests to an operations dashboard.",bk_submit:"Prepare quote request email →",bk_review_route:"Route",bk_review_service:"Service option",bk_review_collection:"Collection details",bk_review_cargo:"Cargo",bk_review_extras:"Additional services",bk_review_estimate:"Indicative estimate",bk_review_pending:"Subject to confirmation",bk_request_prepared:"Your request email is ready",bk_reference:"Request reference",bk_send_reminder:"Your email app should open with the request details. Press Send there to submit it to SAPROLO.",bk_email_fallback:"If no email app opened, use this link to prepare the request email.",bk_email_link:"Open request email",bk_continue_booking:"Continue booking →",bk_estimated_freight:"Cross-border freight",bk_estimated_collection:"Collection to Johannesburg warehouse",bk_estimated_border:"Border and customs allowance",bk_estimated_extras:"Selected extras",bk_estimated_insurance:"Indicative insurance allowance",bk_estimated_transit:"Estimated road distance",bk_estimated_days:"Indicative transit time",bk_pickup_other:"Other / confirm with SAPROLO",bk_route_phase1:"Phase 1 destination: Maputo, Mozambique",bk_email_subject:"SAPROLO quote request",
     calc_service: "Select service option", calc_drop: "I’ll deliver to SAPROLO warehouse", calc_collect: "Collect from my premises",
     calc_drop_route: "Johannesburg warehouse → final destination", calc_collect_route: "Your address → SAPROLO warehouse → final destination",
     calc_collection_address: "Collection address", calc_collection_placeholder: "Enter collection address", calc_collection_city: "Collection city", calc_warehouse: "SAPROLO warehouse", calc_destination: "Final delivery destination",
-    res_pickup_leg: "Collection leg to warehouse",
+    res_pickup_leg: "Collection to warehouse",
     calc_from: "From", calc_to: "To", calc_l: "L (cm)", calc_w: "W (cm)", calc_h: "H (cm)", calc_qty: "Qty",
     calc_kg: "Weight per item (kg)", calc_val: "Goods value (R)",
     calc_tons: "Quantity (Tons)", calc_cargo: "Commodity",
@@ -45,7 +45,7 @@ const I18N = {
     res_dist: "Distance (road est.)", res_cw: "Chargeable weight", res_freight: "Freight",
     res_rate_ton: "Rate per ton", res_loads: "34t Side-tipper loads", res_inc: "Included", res_inc_val: "Trucks, drivers, tolls & maintenance",
     res_diesel_lbl: "Diesel", res_diesel_net: "Supplied by client (Net)", res_route_type: "Tariff basis",
-    res_outbound: "Standard outbound", res_back_leg: "Backhaul / return leg",
+    res_outbound: "Standard outbound", res_back_leg: "Backhaul / return trip",
     res_collect: "Door collection", res_drop: "Warehouse drop-off", res_free: "Free",
     res_border: "Border & customs handling", res_extras: "Express / fragile", res_ins: "Insurance",
     res_note: "Indicative estimate excl. VAT & duties. Final quote confirmed by our team.",
@@ -350,6 +350,411 @@ const I18N = {
   }
 };
 
+// Additional strings for the booking app, tracking page and platform home page.
+Object.assign(I18N.en, {
+  book_container: "Container (FCL/LCL)", book_container_help: "Coming soon: contact us for container pricing",
+  book_drop_help: "You bring the goods to us in Johannesburg.", book_collect_help: "We pick up from your premises first.",
+  book_route_warehouse: "Johannesburg warehouse", book_route_maputo: "Maputo", book_route_your_address: "Your address", book_route_warehouse_short: "Warehouse",
+  book_route_title: "Route and collection", book_route_help: "Tell us where the goods are and where they should go.",
+  book_warehouse_value: "Johannesburg, South Africa",
+  city_johannesburg: "Johannesburg", city_pretoria: "Pretoria", city_mbombela_nelspruit: "Mbombela (Nelspruit)", city_polokwane: "Polokwane",
+  city_durban: "Durban", city_bloemfontein: "Bloemfontein", city_gqeberha: "Gqeberha", city_cape_town: "Cape Town",
+  book_delivery_title: "Delivery details", book_delivery_address: "Delivery address", book_delivery_city: "Delivery city / area",
+  book_delivery_contact: "Recipient name (optional)", book_delivery_phone: "Recipient phone (optional)", book_delivery_notes: "Delivery notes",
+  book_ph_address: "Street, building, suburb", book_ph_city: "e.g. Maputo, Matola", book_ph_notes: "Landmark, access instructions…", book_ph_access: "Gate code, contact at gate…",
+  book_goods_ph: "e.g. 10 pallets of construction cement",
+  book_items: "Number of items / boxes", book_weight_box: "Weight per box (kg)",
+  book_actual_total: "Actual total:", book_volumetric_total: "Volumetric total:",
+  book_select_review: "Select for review", book_side_tipper: "Side tipper", book_flatbed: "Flatbed", book_tautliner: "Tautliner", book_other_advise: "Other / advise",
+  book_your_request: "Your request", book_route: "Route", book_service: "Service", book_delivery: "Delivery method", book_cargo: "Cargo",
+  book_goods_short: "Goods", book_extras: "Extras", book_collection: "Collection", book_delivery_address_label: "Delivery address",
+  book_estimate_label: "Indicative estimate", book_subject_confirm: "(subject to confirmation)",
+  book_notice: "Submitting sends your request to SAPROLO. You will receive an email acknowledgement with your reference number. The estimate is indicative until SAPROLO reviews the shipment.",
+  book_send: "Send quote request →", book_sending: "Sending…",
+  book_received_title: "Request received", book_received_text: "Thank you. SAPROLO will review your shipment and send a formal quotation.",
+  book_keep_reference: "Keep your reference. You can check progress on the tracking page with your email address.",
+  book_track_request: "Track this request →",
+  book_declaration_alert: "Please confirm the goods declaration before sending.",
+  book_network_error: "Network error. Please check your connection and try again.",
+  est_title: "Indicative estimate", est_sub: "Updates as you fill in the form", est_subtotal: "Estimated subtotal",
+  est_note: "Indicative only. Pending line items are excluded. VAT, import duties and customs charges are excluded. SAPROLO must confirm the final price.",
+  est_transit: "{min}–{max} days transit", est_distance: "{km} km road",
+  est_option_title: "Two service options",
+  est_option_a: "Option A: Johannesburg warehouse → Maputo.",
+  est_option_b: "Option B: Your address → Johannesburg warehouse → Maputo. Collection is priced separately.",
+  line_freight: "Cross-border freight", line_chargeable: "Chargeable weight", line_collection: "Collection from {city}",
+  line_border: "Border & customs allowance", line_extras: "Express / fragile handling", line_insurance: "Insurance allowance",
+  line_handling: "Warehouse handling", line_destination: "Destination delivery / handling", line_pending: "Subject to confirmation",
+  line_rate_per_ton: "Rate per ton", line_loads: "{truck}t truck loads", line_diesel: "Diesel (client does not supply)",
+  line_km: "{km} km to warehouse", line_weight: "{chargeable} kg (actual {actual} kg · volumetric {volumetric} kg)",
+  line_rate: "R {rate} / t", line_loads_detail: "{loads} load(s) for {tons} t",
+  delivery_door: "Door delivery", delivery_point: "Collection at SAPROLO point",
+  trk_tag: "Shipment tracking", trk_h1: "Where is my shipment?", trk_p: "Enter your reference number and the email used on the request.",
+  trk_reference: "Reference number", trk_email: "Email on the request", trk_btn: "Track shipment →",
+  trk_required: "Please enter both your reference number and email.", trk_notfound: "No shipment found for that reference and email.",
+  trk_route: "Route", trk_goods: "Goods", trk_amount: "Amount", trk_updated: "Last update", trk_progress: "Progress",
+  trk_indicative: "(indicative estimate)", trk_quoted: "(quoted)",
+  platform_tag: "The SAPROLO platform", platform_title: "Book, track and manage in one place",
+  platform_book: "Book freight", platform_book_sub: "Parcel, pallet or bulk · instant estimate",
+  platform_track: "Track a shipment", platform_track_sub: "Reference number and email",
+  platform_admin: "Operations portal", platform_admin_sub: "Quotes, rates and shipment status",
+  platform_route: "Johannesburg warehouse → Maputo", platform_route_sub: "Option A: you deliver to us · Option B: we collect from you",
+  home_booking_tag: "Freight booking", home_booking_h2: "Plan, price and book your shipment",
+  home_booking_p: "The full booking wizard: choose warehouse drop-off or collection, get a live estimate and send the request to SAPROLO.",
+  home_tracking_tag: "Shipment tracking", home_tracking_h2: "Where is my shipment?",
+  home_tracking_p: "Check progress with your reference number and the email used on the request.",
+  home_ops_tag: "Operations", home_ops_h2: "The staff side of the platform",
+  home_ops_p: "Review quote requests, issue formal quotations, update shipment statuses and manage the rates used by the pricing engine.",
+  home_ops_btn: "Open operations dashboard →"
+});
+
+Object.assign(I18N.pt, {
+  book_container: "Contentor (FCL/LCL)", book_container_help: "Em breve: contacte-nos para preços de contentores",
+  book_drop_help: "Traz a mercadoria até nós em Joanesburgo.", book_collect_help: "Primeiro recolhemos nas suas instalações.",
+  book_route_warehouse: "Armazém de Joanesburgo", book_route_maputo: "Maputo", book_route_your_address: "A sua morada", book_route_warehouse_short: "Armazém",
+  book_route_title: "Rota e recolha", book_route_help: "Diga-nos onde está a mercadoria e para onde deve ir.",
+  book_warehouse_value: "Joanesburgo, África do Sul",
+  city_johannesburg: "Joanesburgo", city_pretoria: "Pretória", city_mbombela_nelspruit: "Mbombela (Nelspruit)", city_polokwane: "Polokwane",
+  city_durban: "Durban", city_bloemfontein: "Bloemfontein", city_gqeberha: "Gqeberha", city_cape_town: "Cidade do Cabo",
+  book_delivery_title: "Detalhes da entrega", book_delivery_address: "Morada de entrega", book_delivery_city: "Cidade / zona de entrega",
+  book_delivery_contact: "Nome do destinatário (opcional)", book_delivery_phone: "Telefone do destinatário (opcional)", book_delivery_notes: "Notas de entrega",
+  book_ph_address: "Rua, edifício, bairro", book_ph_city: "ex.: Maputo, Matola", book_ph_notes: "Ponto de referência, instruções de acesso…", book_ph_access: "Código do portão, contacto à entrada…",
+  book_goods_ph: "ex.: 10 paletes de cimento",
+  book_items: "Número de itens / caixas", book_weight_box: "Peso por caixa (kg)",
+  book_actual_total: "Total real:", book_volumetric_total: "Total volumétrico:",
+  book_select_review: "Selecionar para revisão", book_side_tipper: "Basculante lateral", book_flatbed: "Plataforma", book_tautliner: "Lona", book_other_advise: "Outro / a indicar",
+  book_your_request: "O seu pedido", book_route: "Rota", book_service: "Serviço", book_delivery: "Método de entrega", book_cargo: "Carga",
+  book_goods_short: "Mercadoria", book_extras: "Extras", book_collection: "Recolha", book_delivery_address_label: "Morada de entrega",
+  book_estimate_label: "Estimativa indicativa", book_subject_confirm: "(sujeito a confirmação)",
+  book_notice: "Ao enviar, o pedido é enviado à SAPROLO. Receberá um email de confirmação com o número de referência. A estimativa é indicativa até a SAPROLO rever o envio.",
+  book_send: "Enviar pedido de cotação →", book_sending: "A enviar…",
+  book_received_title: "Pedido recebido", book_received_text: "Obrigado. A SAPROLO irá rever o envio e enviar uma cotação formal.",
+  book_keep_reference: "Guarde a referência. Pode acompanhar o estado na página de rastreio com o seu email.",
+  book_track_request: "Rastrear este pedido →",
+  book_declaration_alert: "Confirme a declaração da mercadoria antes de enviar.",
+  book_network_error: "Erro de rede. Verifique a ligação e tente novamente.",
+  est_title: "Estimativa indicativa", est_sub: "Atualiza à medida que preenche o formulário", est_subtotal: "Subtotal estimado",
+  est_note: "Apenas indicativo. As linhas pendentes não estão incluídas. IVA, direitos de importação e desembaraço aduaneiro não incluídos. A SAPROLO deve confirmar o preço final.",
+  est_transit: "{min}–{max} dias de trânsito", est_distance: "{km} km por estrada",
+  est_option_title: "Duas opções de serviço",
+  est_option_a: "Opção A: Armazém de Joanesburgo → Maputo.",
+  est_option_b: "Opção B: A sua morada → Armazém de Joanesburgo → Maputo. A recolha é calculada separadamente.",
+  line_freight: "Frete transfronteiriço", line_chargeable: "Peso taxável", line_collection: "Recolha em {city}",
+  line_border: "Fronteira e desembaraço", line_extras: "Expresso / carga frágil", line_insurance: "Seguro",
+  line_handling: "Manuseamento no armazém", line_destination: "Entrega / manuseamento no destino", line_pending: "Sujeito a confirmação",
+  line_rate_per_ton: "Tarifa por tonelada", line_loads: "Cargas de camião {truck}t", line_diesel: "Diesel (cliente não fornece)",
+  line_km: "{km} km até ao armazém", line_weight: "{chargeable} kg (real {actual} kg · volumétrico {volumetric} kg)",
+  line_rate: "R {rate} / t", line_loads_detail: "{loads} carga(s) para {tons} t",
+  delivery_door: "Entrega ao domicílio", delivery_point: "Recolha no ponto SAPROLO",
+  trk_tag: "Rastreio de envio", trk_h1: "Onde está o meu envio?", trk_p: "Introduza a referência e o email usado no pedido.",
+  trk_reference: "Número de referência", trk_email: "Email do pedido", trk_btn: "Rastrear envio →",
+  trk_required: "Introduza a referência e o email.", trk_notfound: "Envio não encontrado para essa referência e email.",
+  trk_route: "Rota", trk_goods: "Mercadoria", trk_amount: "Valor", trk_updated: "Última atualização", trk_progress: "Progresso",
+  trk_indicative: "(estimativa indicativa)", trk_quoted: "(cotado)",
+  platform_tag: "A plataforma SAPROLO", platform_title: "Reserve, rastreie e faça a gestão num só lugar",
+  platform_book: "Reservar frete", platform_book_sub: "Encomenda, palete ou granel · estimativa instantânea",
+  platform_track: "Rastrear envio", platform_track_sub: "Número de referência e email",
+  platform_admin: "Portal de operações", platform_admin_sub: "Cotações, tarifas e estado dos envios",
+  platform_route: "Armazém de Joanesburgo → Maputo", platform_route_sub: "Opção A: entrega no armazém · Opção B: recolha no cliente",
+  home_booking_tag: "Reserva de frete", home_booking_h2: "Planeie, calcule e reserve o seu envio",
+  home_booking_p: "O assistente completo: escolha entrega no armazém ou recolha, veja a estimativa em tempo real e envie o pedido à SAPROLO.",
+  home_tracking_tag: "Rastreio de envio", home_tracking_h2: "Onde está o meu envio?",
+  home_tracking_p: "Consulte o estado com a referência e o email usado no pedido.",
+  home_ops_tag: "Operações", home_ops_h2: "O lado da equipa da plataforma",
+  home_ops_p: "Reveja pedidos, emita cotações formais, atualize estados e faça a gestão das tarifas usadas pelo motor de preços.",
+  home_ops_btn: "Abrir painel de operações →"
+});
+
+Object.assign(I18N.af, {
+  book_container: "Houer (FCL/LCL)", book_container_help: "Binnekort: kontak ons vir houerpryse",
+  book_drop_help: "Jy bring die goedere na ons in Johannesburg.", book_collect_help: "Ons tel eers by jou perseel op.",
+  book_route_warehouse: "Johannesburg-pakhuis", book_route_maputo: "Maputo", book_route_your_address: "Jou adres", book_route_warehouse_short: "Pakhuis",
+  book_route_title: "Roete en afhaal", book_route_help: "Vertel ons waar die goedere is en waarheen dit moet.",
+  book_warehouse_value: "Johannesburg, Suid-Afrika",
+  city_johannesburg: "Johannesburg", city_pretoria: "Pretoria", city_mbombela_nelspruit: "Mbombela (Nelspruit)", city_polokwane: "Polokwane",
+  city_durban: "Durban", city_bloemfontein: "Bloemfontein", city_gqeberha: "Gqeberha", city_cape_town: "Kaapstad",
+  book_delivery_title: "Afleweringsbesonderhede", book_delivery_address: "Afleweringsadres", book_delivery_city: "Afleweringsstad / area",
+  book_delivery_contact: "Ontvanger se naam (opsioneel)", book_delivery_phone: "Ontvanger se telefoon (opsioneel)", book_delivery_notes: "Afleweringsnotas",
+  book_ph_address: "Straat, gebou, voorstad", book_ph_city: "bv. Maputo, Matola", book_ph_notes: "Landmerk, toegangsinstruksies…", book_ph_access: "Heikode, kontak by die hek…",
+  book_goods_ph: "bv. 10 palette konstruksiesement",
+  book_items: "Aantal items / bokse", book_weight_box: "Gewig per boks (kg)",
+  book_actual_total: "Werklike totaal:", book_volumetric_total: "Volumetriese totaal:",
+  book_select_review: "Kies vir hersiening", book_side_tipper: "Kantelwa", book_flatbed: "Platbed", book_tautliner: "Seilwa", book_other_advise: "Ander / adviseer",
+  book_your_request: "Jou versoek", book_route: "Roete", book_service: "Diens", book_delivery: "Afleweringsmetode", book_cargo: "Vrag",
+  book_goods_short: "Goedere", book_extras: "Ekstras", book_collection: "Afhaal", book_delivery_address_label: "Afleweringsadres",
+  book_estimate_label: "Aanduidende skatting", book_subject_confirm: "(onderhewig aan bevestiging)",
+  book_notice: "Deur te stuur word jou versoek aan SAPROLO gestuur. Jy sal 'n e-posbevestiging met jou verwysingsnommer ontvang. Die skatting is aanduidend totdat SAPROLO die versending hersien.",
+  book_send: "Stuur kwotasieversoek →", book_sending: "Stuur…",
+  book_received_title: "Versoek ontvang", book_received_text: "Dankie. SAPROLO sal jou versending hersien en 'n formele kwotasie stuur.",
+  book_keep_reference: "Hou jou verwysing. Jy kan vordering op die volgbladsy met jou e-pos nagaan.",
+  book_track_request: "Volg hierdie versoek →",
+  book_declaration_alert: "Bevestig asseblief die goedereverklaring voordat jy stuur.",
+  book_network_error: "Netwerkfout. Kyk jou verbinding en probeer weer.",
+  est_title: "Aanduidende skatting", est_sub: "Dateer op soos jy die vorm invul", est_subtotal: "Geskatte subtotaal",
+  est_note: "Slegs aanduidend. Hangende reëls is uitgesluit. BTW, invoerbelasting en doeane is uitgesluit. SAPROLO moet die finale prys bevestig.",
+  est_transit: "{min}–{max} dae vervoertyd", est_distance: "{km} km pad",
+  est_option_title: "Twee diensopsies",
+  est_option_a: "Opsie A: Johannesburg-pakhuis → Maputo.",
+  est_option_b: "Opsie B: Jou adres → Johannesburg-pakhuis → Maputo. Afhaal word afsonderlik bereken.",
+  line_freight: "Oorgrensvrag", line_chargeable: "Belasbare gewig", line_collection: "Afhaal by {city}",
+  line_border: "Grens en doeane", line_extras: "Spoed / breekbare hantering", line_insurance: "Versekering",
+  line_handling: "Pakhuis-hantering", line_destination: "Aflewering / hantering by bestemming", line_pending: "Onderhewig aan bevestiging",
+  line_rate_per_ton: "Tarief per ton", line_loads: "{truck}t trokvragte", line_diesel: "Diesel (kliënt verskaf nie)",
+  line_km: "{km} km na pakhuis", line_weight: "{chargeable} kg (werklik {actual} kg · volumetries {volumetric} kg)",
+  line_rate: "R {rate} / t", line_loads_detail: "{loads} vrag(te) vir {tons} t",
+  delivery_door: "Aflewering by adres", delivery_point: "Afhaal by SAPROLO-punt",
+  trk_tag: "Versendingvolging", trk_h1: "Waar is my versending?", trk_p: "Voer jou verwysing en die e-pos op die versoek in.",
+  trk_reference: "Verwysingsnommer", trk_email: "E-pos op die versoek", trk_btn: "Volg versending →",
+  trk_required: "Voer asseblief die verwysing en e-pos in.", trk_notfound: "Geen versending vir daardie verwysing en e-pos gevind nie.",
+  trk_route: "Roete", trk_goods: "Goedere", trk_amount: "Bedrag", trk_updated: "Laaste opdatering", trk_progress: "Vordering",
+  trk_indicative: "(aanduidende skatting)", trk_quoted: "(gekwoteer)",
+  platform_tag: "Die SAPROLO-platform", platform_title: "Bespreek, volg en bestuur op een plek",
+  platform_book: "Bespreek vrag", platform_book_sub: "Pakket, palet of grootmaat · onmiddellike skatting",
+  platform_track: "Volg 'n versending", platform_track_sub: "Verwysingsnommer en e-pos",
+  platform_admin: "Bedryfsportaal", platform_admin_sub: "Kwotasies, tariewe en versendingstatus",
+  platform_route: "Johannesburg-pakhuis → Maputo", platform_route_sub: "Opsie A: lewer by pakhuis · Opsie B: ons haal by jou af",
+  home_booking_tag: "Vragbespreking", home_booking_h2: "Beplan, bereken en bespreek jou versending",
+  home_booking_p: "Die volledige besprekingsassistent: kies pakhuis-aflaai of afhaal, sien die lewende skatting en stuur die versoek aan SAPROLO.",
+  home_tracking_tag: "Versendingvolging", home_tracking_h2: "Waar is my versending?",
+  home_tracking_p: "Kyk die status met jou verwysing en die e-pos op die versoek.",
+  home_ops_tag: "Bedryf", home_ops_h2: "Die span se kant van die platform",
+  home_ops_p: "Hersien versoeke, stuur formele kwotasies, dateer statusse op en bestuur die tariewe wat die prysenjin gebruik.",
+  home_ops_btn: "Open bedryfsdashboard →"
+});
+
+// Shipment status labels and customer messages.
+const STATUS_I18N = {
+  en: {
+    received: ["Request received", "Your request was received."],
+    under_review: ["Under review", "SAPROLO is reviewing your shipment."],
+    quote_sent: ["Quote sent", "Your formal quotation has been sent."],
+    awaiting_confirmation: ["Awaiting confirmation / payment", "Awaiting your confirmation or payment."],
+    collection_scheduled: ["Collection scheduled", "Your collection has been scheduled."],
+    collected: ["Collected", "Your goods have been collected."],
+    received_at_warehouse: ["Received at warehouse", "Your goods are at the Johannesburg warehouse."],
+    ready_for_dispatch: ["Ready for dispatch", "Your shipment is ready to depart."],
+    in_transit: ["In transit", "Your shipment is on the way."],
+    at_destination: ["At destination", "Your shipment has arrived in Maputo."],
+    out_for_delivery: ["Out for delivery", "Your shipment is out for delivery."],
+    delivered: ["Delivered / collected", "Your shipment has been delivered."],
+    on_hold: ["On hold / exception", "Your shipment is on hold. SAPROLO will contact you."],
+    cancelled: ["Cancelled", "This request was cancelled."]
+  },
+  pt: {
+    received: ["Pedido recebido", "O seu pedido foi recebido."],
+    under_review: ["Em análise", "A SAPROLO está a analisar o envio."],
+    quote_sent: ["Cotação enviada", "A sua cotação formal foi enviada."],
+    awaiting_confirmation: ["A aguardar confirmação / pagamento", "A aguardar a sua confirmação ou pagamento."],
+    collection_scheduled: ["Recolha agendada", "A sua recolha foi agendada."],
+    collected: ["Recolhido", "A mercadoria foi recolhida."],
+    received_at_warehouse: ["Recebido no armazém", "A mercadoria está no armazém de Joanesburgo."],
+    ready_for_dispatch: ["Pronto para expedição", "O envio está pronto para partir."],
+    in_transit: ["Em trânsito", "O envio está a caminho."],
+    at_destination: ["No destino", "O envio chegou a Maputo."],
+    out_for_delivery: ["Em entrega", "O envio está em entrega."],
+    delivered: ["Entregue / recolhido", "O envio foi entregue."],
+    on_hold: ["Em espera / exceção", "O envio está em espera. A SAPROLO entrará em contacto."],
+    cancelled: ["Cancelado", "Este pedido foi cancelado."]
+  },
+  af: {
+    received: ["Versoek ontvang", "Jou versoek is ontvang."],
+    under_review: ["Word hersien", "SAPROLO hersien jou versending."],
+    quote_sent: ["Kwotasie gestuur", "Jou formele kwotasie is gestuur."],
+    awaiting_confirmation: ["Wag op bevestiging / betaling", "Wag op jou bevestiging of betaling."],
+    collection_scheduled: ["Afhaal geskeduleer", "Jou afhaal is geskeduleer."],
+    collected: ["Opgetel", "Die goedere is opgetel."],
+    received_at_warehouse: ["By pakhuis ontvang", "Die goedere is by die Johannesburg-pakhuis."],
+    ready_for_dispatch: ["Gereed vir versending", "Die versending is gereed om te vertrek."],
+    in_transit: ["Onderweg", "Die versending is op pad."],
+    at_destination: ["By bestemming", "Die versending het in Maputo aangekom."],
+    out_for_delivery: ["Op pad vir aflewering", "Die versending word afgelewer."],
+    delivered: ["Afgelewer / opgetel", "Die versending is afgelewer."],
+    on_hold: ["Op wag / uitsondering", "Die versending is op wag. SAPROLO sal kontak."],
+    cancelled: ["Gekanselleer", "Hierdie versoek is gekanselleer."]
+  }
+};
+for (const [code, entries] of Object.entries(STATUS_I18N)) {
+  for (const [key, [label, message]] of Object.entries(entries)) {
+    I18N[code][`status_${key}`] = label;
+    I18N[code][`status_${key}_msg`] = message;
+  }
+}
+
+// Premium positioning and the six-service catalogue (overrides earlier copy).
+Object.assign(I18N.en, {
+  hero_tag: "Shopping, procurement & logistics",
+  hero_h1_top: "One concierge for", rotWords: ["shopping", "procurement", "logistics", "delivery"],
+  hero_h1_bot: "between South Africa and Mozambique.",
+  hero_lead: "For clients who expect five-star convenience: we source, buy, consolidate, clear and deliver to your door in Mozambique. One trusted coordinator, from your first message to proof of delivery.",
+  hero_btn1: "Our services →", hero_btn2: "Request a private quote",
+  platform_tag: "Your SAPROLO portal", platform_title: "Book, track and manage in one place",
+  platform_book: "Request a shipment", platform_book_sub: "Parcel, pallet or bulk · instant estimate",
+  platform_route_sub: "We collect in South Africa and deliver in Mozambique",
+  f1_t: "Procurement & Sourcing", f1_d: "We find suppliers, request quotes and buy on your behalf.",
+  f2_t: "Shopping Logistics", f2_d: "We shop in South Africa, receive, store and deliver to Mozambique.",
+  f3_t: "Cross-Border Freight", f3_d: "Road freight and deliveries between South Africa and Mozambique.",
+  f4_t: "Cargo Consolidation", f4_d: "Purchases from different suppliers combined into one shipment.",
+  f5_t: "Warehousing & Storage", f5_d: "Temporary storage, receiving, stock management and dispatch.",
+  f6_t: "Customs & Import Support", f6_d: "Import documentation and customs-clearance coordination.",
+  why_h2: "Your time is the scarce resource.",
+  why_p: "Finding suppliers, comparing prices, crossing the border and chasing documents takes days. We do it for you, so you can focus on what matters.",
+  why_c1: "Vetted suppliers and negotiated prices", why_c2: "Discreet handling of high-value purchases",
+  why_c3: "Secure warehousing in Johannesburg", why_c4: "Customs partners and insured delivery",
+  s1_t: "Share your list", s1_d: "Send your shopping list or supplier details by WhatsApp or the quote form.",
+  s2_t: "We source & buy", s2_d: "We verify suppliers, negotiate and purchase on your behalf.",
+  s3_t: "Consolidate & ship", s3_d: "We combine your purchases and move them across the border.",
+  s4_t: "Clear & deliver", s4_d: "Customs handled and delivered to your door in Mozambique.",
+  pc_tag: "Private client service", pc_h2: "For clients who expect five-star convenience",
+  pc_p: "You may not know Johannesburg, the suppliers, or who to trust with your purchases. That is our job. We shop, verify, consolidate, clear and deliver to your door in Mozambique while you deal with one coordinator.",
+  pc_c1: "We go where you'd rather not: suppliers and warehouses in Johannesburg",
+  pc_c2: "Discreet handling of high-value purchases", pc_c3: "Consolidated shipments from multiple stores and suppliers",
+  pc_c4: "Customs, insurance and delivery coordinated for you", pc_btn: "Speak to a coordinator →",
+  pc_card_title: "One coordinator. Complete discretion.", pc_card_text: "From your first WhatsApp message to proof of delivery, the same team owns your order.",
+  pc_card1: "Sandton & Cape Town shopping", pc_card2: "Secure storage in Johannesburg", pc_card3: "Delivery throughout Mozambique",
+  in1: "Luxury retail & personal shopping", in2: "High-value electronics", in3: "Home & interior", in4: "Chemicals (subject to approval)",
+  mb_book: "Book", mb_track: "Track", mb_whatsapp: "WhatsApp",
+  sv_h1: "Shopping, procurement and logistics – done for you",
+  sv1_tag: "01 · Procurement & Sourcing", sv1_h2: "We find, verify and buy", sv1_p: "Tell us what you need. We find suppliers, request quotations, compare and purchase on your behalf.",
+  sv1_c1: "Supplier search & verification", sv1_c2: "Price negotiation", sv1_c3: "Quality checks",
+  sv2_tag: "02 · Shopping Logistics", sv2_h2: "Shop in South Africa, delivered to Mozambique", sv2_p: "From Sandton boutiques to specialist suppliers: we receive, store and deliver your purchases to Mozambique.",
+  sv2_c1: "Personal shopping & errands", sv2_c2: "Receiving & storage", sv2_c3: "Delivery to Mozambique",
+  sv3_tag: "03 · Cross-Border Freight", sv3_h2: "Road freight between SA and Mozambique", sv3_p: "Full and part loads by road, with the border handled by our customs partners.",
+  sv3_c1: "FTL & LTL road freight", sv3_c2: "Border coordination", sv3_c3: "Secure cargo handling",
+  sv4_tag: "04 · Cargo Consolidation", sv4_h2: "Many purchases, one shipment", sv4_p: "We combine orders from different suppliers into one consolidated shipment, saving time and freight.",
+  sv4_c1: "Multi-supplier consolidation", sv4_c2: "Order checking", sv4_c3: "One shipment, one reference",
+  sv5_tag: "05 · Warehousing & Storage", sv5_h2: "A secure base in Johannesburg", sv5_p: "Temporary storage, receiving, stock management and dispatch while your goods wait for the next load.",
+  sv5_c1: "Short & long-term storage", sv5_c2: "Stock management", sv5_c3: "Dispatch preparation",
+  sv6_tag: "06 · Customs & Import Support", sv6_h2: "Paperwork handled through partners", sv6_p: "Import documentation and customs-clearance coordination through appropriate partners. We keep you informed at each step.",
+  sv6_c1: "Import & export documents", sv6_c2: "Customs clearance coordination", sv6_c3: "Duty & permit guidance", sv6_btn: "Get a quote →"
+});
+Object.assign(I18N.pt, {
+  hero_tag: "Compras, procurement e logística",
+  hero_h1_top: "Um concierge para", rotWords: ["compras", "procurement", "logística", "entregas"],
+  hero_h1_bot: "entre a África do Sul e Moçambique.",
+  hero_lead: "Para clientes que esperam a conveniência de cinco estrelas: encontramos, compramos, consolidamos, desembaraçamos e entregamos à sua porta em Moçambique. Um único coordenador de confiança, da primeira mensagem ao comprovativo de entrega.",
+  hero_btn1: "Os nossos serviços →", hero_btn2: "Pedir cotação privada",
+  platform_tag: "O seu portal SAPROLO", platform_title: "Reserve, rastreie e faça a gestão num só lugar",
+  platform_book: "Solicitar envio", platform_book_sub: "Encomenda, palete ou granel · estimativa instantânea",
+  platform_route_sub: "Recolhemos na África do Sul e entregamos em Moçambique",
+  f1_t: "Procurement e Sourcing", f1_d: "Encontramos fornecedores, pedimos cotações e compramos por si.",
+  f2_t: "Shopping Logistics", f2_d: "Fazemos compras na África do Sul, recebemos, armazenamos e entregamos em Moçambique.",
+  f3_t: "Frete transfronteiriço", f3_d: "Transporte rodoviário e entregas entre a África do Sul e Moçambique.",
+  f4_t: "Consolidação de carga", f4_d: "Compras de diferentes fornecedores combinadas num único envio.",
+  f5_t: "Armazenagem e storage", f5_d: "Armazenamento temporário, receção, gestão de stock e expedição.",
+  f6_t: "Apoio aduaneiro e de importação", f6_d: "Documentação de importação e coordenação do desembaraço aduaneiro.",
+  why_h2: "O seu tempo é o recurso mais precioso.",
+  why_p: "Encontrar fornecedores, comparar preços, atravessar a fronteira e tratar de documentos leva dias. Fazemos isso por si, para que se concentre no que importa.",
+  why_c1: "Fornecedores verificados e preços negociados", why_c2: "Manuseamento discreto de compras de alto valor",
+  why_c3: "Armazém seguro em Joanesburgo", why_c4: "Parceiros aduaneiros e entrega segura",
+  s1_t: "Envie a sua lista", s1_d: "Envie a sua lista de compras ou dados do fornecedor por WhatsApp ou pelo formulário.",
+  s2_t: "Encontramos e compramos", s2_d: "Verificamos fornecedores, negociamos e compramos em seu nome.",
+  s3_t: "Consolidamos e enviamos", s3_d: "Combinamos as suas compras e transportamo-las além-fronteiras.",
+  s4_t: "Desembaraçamos e entregamos", s4_d: "Alfândega tratada e entrega à sua porta em Moçambique.",
+  pc_tag: "Serviço de cliente privado", pc_h2: "Para quem espera a conveniência de cinco estrelas",
+  pc_p: "Pode não conhecer Joanesburgo, os fornecedores ou em quem confiar as suas compras. É o nosso trabalho. Compramos, verificamos, consolidamos, desembaraçamos e entregamos à sua porta em Moçambique enquanto fala com um único coordenador.",
+  pc_c1: "Vamos onde prefere não ir: fornecedores e armazéns em Joanesburgo",
+  pc_c2: "Manuseamento discreto de compras de alto valor", pc_c3: "Envios consolidados de várias lojas e fornecedores",
+  pc_c4: "Alfândega, seguro e entrega coordenados para si", pc_btn: "Falar com um coordenador →",
+  pc_card_title: "Um coordenador. Discrição total.", pc_card_text: "Da primeira mensagem de WhatsApp ao comprovativo de entrega, a mesma equipa acompanha o seu pedido.",
+  pc_card1: "Compras em Sandton e Cape Town", pc_card2: "Armazenagem segura em Joanesburgo", pc_card3: "Entrega em todo o Moçambique",
+  in1: "Retalho de luxo e compras pessoais", in2: "Eletrónica de alto valor", in3: "Casa e interiores", in4: "Produtos químicos (sujeitos a aprovação)",
+  mb_book: "Reservar", mb_track: "Rastrear", mb_whatsapp: "WhatsApp",
+  sv_h1: "Compras, procurement e logística – tratados por si",
+  sv1_tag: "01 · Procurement e Sourcing", sv1_h2: "Encontramos, verificamos e compramos", sv1_p: "Diga-nos o que precisa. Encontramos fornecedores, pedimos cotações, comparamos e compramos em seu nome.",
+  sv1_c1: "Pesquisa e verificação de fornecedores", sv1_c2: "Negociação de preços", sv1_c3: "Controlo de qualidade",
+  sv2_tag: "02 · Shopping Logistics", sv2_h2: "Compras na África do Sul, entrega em Moçambique", sv2_p: "De boutiques em Sandton a fornecedores especializados: recebemos, armazenamos e entregamos as suas compras em Moçambique.",
+  sv2_c1: "Compras pessoais e recados", sv2_c2: "Receção e armazenagem", sv2_c3: "Entrega em Moçambique",
+  sv3_tag: "03 · Frete transfronteiriço", sv3_h2: "Transporte rodoviário entre África do Sul e Moçambique", sv3_p: "Cargas completas e grupagem por estrada, com a fronteira tratada pelos nossos parceiros aduaneiros.",
+  sv3_c1: "Carga completa (FTL) e grupagem (LTL)", sv3_c2: "Coordenação fronteiriça", sv3_c3: "Manuseamento seguro da carga",
+  sv4_tag: "04 · Consolidação de carga", sv4_h2: "Muitas compras, um só envio", sv4_p: "Combinamos encomendas de diferentes fornecedores num único envio consolidado, poupando tempo e frete.",
+  sv4_c1: "Consolidação multi-fornecedor", sv4_c2: "Verificação de encomendas", sv4_c3: "Um envio, uma referência",
+  sv5_tag: "05 · Armazenagem e storage", sv5_h2: "Uma base segura em Joanesburgo", sv5_p: "Armazenamento temporário, receção, gestão de stock e expedição enquanto aguarda o próximo carregamento.",
+  sv5_c1: "Armazenagem curta e longa duração", sv5_c2: "Gestão de stock", sv5_c3: "Preparação de expedição",
+  sv6_tag: "06 · Apoio aduaneiro e de importação", sv6_h2: "Documentação tratada por parceiros", sv6_p: "Documentação de importação e coordenação do desembaraço aduaneiro com os parceiros adequados. Mantemo-lo informado em cada etapa.",
+  sv6_c1: "Documentos de importação e exportação", sv6_c2: "Coordenação do desembaraço", sv6_c3: "Orientação sobre direitos e licenças", sv6_btn: "Pedir cotação →"
+});
+Object.assign(I18N.af, {
+  hero_tag: "Inkopies, verkryging en logistiek",
+  hero_h1_top: "Een concierge vir", rotWords: ["inkopies", "verkryging", "logistiek", "aflewering"],
+  hero_h1_bot: "tussen Suid-Afrika en Mosambiek.",
+  hero_lead: "Vir kliënte wat vyfster-gerief verwag: ons vind, koop, konsolideer, klaar en lewer by jou deur in Mosambiek. Een betroubare koördineerder, van jou eerste boodskap tot afleweringsbewys.",
+  hero_btn1: "Ons dienste →", hero_btn2: "Vra 'n privaat kwotasie",
+  platform_tag: "Jou SAPROLO-portaal", platform_title: "Bespreek, volg en bestuur op een plek",
+  platform_book: "Versoek 'n versending", platform_book_sub: "Pakket, palet of grootmaat · onmiddellike skatting",
+  platform_route_sub: "Ons tel op in Suid-Afrika en lewer in Mosambiek",
+  f1_t: "Verkryging en sourcing", f1_d: "Ons vind verskaffers, vra kwotasies en koop namens jou.",
+  f2_t: "Winkel-logistiek", f2_d: "Ons koop in Suid-Afrika, ontvang, stoor en lewer in Mosambiek.",
+  f3_t: "Oorgrensvrag", f3_d: "Padvrag en aflewering tussen Suid-Afrika en Mosambiek.",
+  f4_t: "Vragkonsolidasie", f4_d: "Aankope van verskillende verskaffers in een versending saamgevoeg.",
+  f5_t: "Pakhuis en berging", f5_d: "Tydelike berging, ontvangs, voorraadbestuur en versending.",
+  f6_t: "Doeane- en invoerhulp", f6_d: "Invoerdokumentasie en doeaneklaring-koördinasie.",
+  why_h2: "Jou tyd is die skaars hulpbron.",
+  why_p: "Om verskaffers te vind, pryse te vergelyk, die grens oor te steek en dokumente na te jaag neem dae. Ons doen dit vir jou, sodat jy op wat saak maak kan fokus.",
+  why_c1: "Gekeurde verskaffers en onderhandelde pryse", why_c2: "Diskrete hantering van hoëwaarde-aankope",
+  why_c3: "Veilige pakhuis in Johannesburg", why_c4: "Doeane-vennote en versekerde aflewering",
+  s1_t: "Stuur jou lys", s1_d: "Stuur jou inkopielys of verskafferbesonderhede per WhatsApp of die vorm.",
+  s2_t: "Ons vind en koop", s2_d: "Ons verifieer verskaffers, onderhandel en koop namens jou.",
+  s3_t: "Konsolideer en versend", s3_d: "Ons kombineer jou aankope en vervoer dit oor die grens.",
+  s4_t: "Klaar en lewer", s4_d: "Doeane hanteer en afgelewer by jou deur in Mosambiek.",
+  pc_tag: "Privaatkliëntdiens", pc_h2: "Vir kliënte wat vyfster-gerief verwag",
+  pc_p: "Jy ken dalk nie Johannesburg, die verskaffers of wie om met jou aankope te vertrou nie. Dit is ons werk. Ons koop, verifieer, konsolideer, klaar en lewer by jou deur in Mosambiek terwyl jy met een koördineerder praat.",
+  pc_c1: "Ons gaan waar jy liefs nie wil nie: verskaffers en pakhuise in Johannesburg",
+  pc_c2: "Diskrete hantering van hoëwaarde-aankope", pc_c3: "Gekonsolideerde versendings van verskeie winkels en verskaffers",
+  pc_c4: "Doeane, versekering en aflewering vir jou gekoördineer", pc_btn: "Praat met 'n koördineerder →",
+  pc_card_title: "Een koördineerder. Volle diskresie.", pc_card_text: "Van jou eerste WhatsApp-boodskap tot afleweringsbewys, dieselfde span besit jou bestelling.",
+  pc_card1: "Inkopies in Sandton en Kaapstad", pc_card2: "Veilige berging in Johannesburg", pc_card3: "Aflewering in Mosambiek",
+  in1: "Luukse kleinhandel en persoonlike inkopies", in2: "Hoëwaarde-elektronika", in3: "Huis en interieur", in4: "Chemikalieë (onderhewig aan goedkeuring)",
+  mb_book: "Bespreek", mb_track: "Volg", mb_whatsapp: "WhatsApp",
+  sv_h1: "Inkopies, verkryging en logistiek – vir jou gedoen",
+  sv1_tag: "01 · Verkryging en sourcing", sv1_h2: "Ons vind, verifieer en koop", sv1_p: "Vertel ons wat jy nodig het. Ons vind verskaffers, vra kwotasies, vergelyk en koop namens jou.",
+  sv1_c1: "Verskaffersoektog en verifikasie", sv1_c2: "Prysonderhandeling", sv1_c3: "Gehaltebeheer",
+  sv2_tag: "02 · Winkel-logistiek", sv2_h2: "Koop in Suid-Afrika, lewer in Mosambiek", sv2_p: "Van Sandton-boetieks tot spesialisverskaffers: ons ontvang, stoor en lewer jou aankope in Mosambiek.",
+  sv2_c1: "Persoonlike inkopies en take", sv2_c2: "Ontvangs en berging", sv2_c3: "Aflewering in Mosambiek",
+  sv3_tag: "03 · Oorgrensvrag", sv3_h2: "Padvrag tussen SA en Mosambiek", sv3_p: "Volle en deelvragte per pad, met die grens deur ons doeane-vennote hanteer.",
+  sv3_c1: "FTL- en LTL-padvrag", sv3_c2: "Grenscoördinering", sv3_c3: "Veilige vragbantering",
+  sv4_tag: "04 · Vragkonsolidasie", sv4_h2: "Baie aankope, een versending", sv4_p: "Ons kombineer bestellings van verskillende verskaffers in een gekonsolideerde versending, wat tyd en vrag bespaar.",
+  sv4_c1: "Multi-verskaffer konsolidasie", sv4_c2: "Bestellingkontrole", sv4_c3: "Een versending, een verwysing",
+  sv5_tag: "05 · Pakhuis en berging", sv5_h2: "'n Veilige basis in Johannesburg", sv5_p: "Tydelike berging, ontvangs, voorraadbestuur en versending terwyl jou goedere op die volgende vrag wag.",
+  sv5_c1: "Kort- en langtermynberging", sv5_c2: "Voorraadbestuur", sv5_c3: "Versendingsvoorbereiding",
+  sv6_tag: "06 · Doeane- en invoerhulp", sv6_h2: "Papierwerk deur vennote hanteer", sv6_p: "Invoerdokumentasie en doeaneklaring-koördinasie deur gepaste vennote. Ons hou jou op hoogte van elke stap.",
+  sv6_c1: "Invoer- en uitvoerdokumente", sv6_c2: "Doeaneklaring-koördinasie", sv6_c3: "Leiding oor belasting en permitte", sv6_btn: "Kry 'n kwotasie →"
+});
+
+// Premium brand voice for shared marketing copy.
+Object.assign(I18N.en, {
+  qt_tag: "Private freight service", qt_h1: "Plan your shipment with SAPROLO",
+  qt_bc: "A coordinator reviews every request before your quote is confirmed.",
+  est_mobile_label: "Estimate", est_empty: "Add your package details to see an estimate.",
+  ft_desc: "Shopping, procurement, freight, consolidation, warehousing and customs support between South Africa and Mozambique. Delivered with care.",
+  ab_h1: "A concierge between two economies",
+  ab_who_h2: "Your shopping, procurement & logistics partner",
+  ab_who_p1: "SAPROLO is a shopping, procurement and logistics company operating between South Africa and Mozambique. We help private clients and businesses source products, buy them, consolidate them, move them across the border and deliver them where they're needed.",
+  ab_c1: "Reliable, transparent and discreet", ab_c2: "Local teams on both sides of the border",
+  ab_m_d: "To make cross-border shopping and trade simple, reliable, discreet and affordable, from sourcing to delivery."
+});
+Object.assign(I18N.pt, {
+  qt_tag: "Serviço de frete privado", qt_h1: "Planeie o seu envio com a SAPROLO",
+  qt_bc: "Um coordenador revê cada pedido antes de confirmar a cotação.",
+  est_mobile_label: "Estimativa", est_empty: "Adicione os detalhes da encomenda para ver uma estimativa.",
+  ft_desc: "Compras, procurement, frete, consolidação, armazenagem e apoio aduaneiro entre a África do Sul e Moçambique. Entregue com cuidado.",
+  ab_h1: "Um concierge entre duas economias",
+  ab_who_h2: "O seu parceiro de compras, procurement e logística",
+  ab_who_p1: "A SAPROLO é uma empresa de compras, procurement e logística que opera entre a África do Sul e Moçambique. Ajudamos clientes privados e empresas a encontrar produtos, comprá-los, consolidá-los, transportá-los além-fronteiras e entregá-los onde são necessários.",
+  ab_c1: "Fiável, transparente e discreto", ab_c2: "Equipas locais em ambos os lados da fronteira",
+  ab_m_d: "Tornar o comércio e as compras transfronteiriças simples, fiáveis, discretos e acessíveis, da procura à entrega."
+});
+Object.assign(I18N.af, {
+  qt_tag: "Privaat vragdiens", qt_h1: "Beplan jou versending met SAPROLO",
+  qt_bc: "’n Koördineerder hersien elke versoek voordat jou kwotasie bevestig word.",
+  est_mobile_label: "Skatting", est_empty: "Voeg jou pakketbesonderhede by om ’n skatting te sien.",
+  ft_desc: "Inkopies, verkryging, vrag, konsolidasie, pakhuisberging en doeanehulp tussen Suid-Afrika en Mosambiek. Met sorg afgelewer.",
+  ab_h1: "’n Concierge tussen twee ekonomieë",
+  ab_who_h2: "Jou vennoot vir inkopies, verkryging en logistiek",
+  ab_who_p1: "SAPROLO is ’n inkopie-, verkrygings- en logistieke maatskappy wat tussen Suid-Afrika en Mosambiek werk. Ons help privaatkliënte en besighede om produkte te vind, te koop, te konsolideer, oor die grens te vervoer en te lewer waar dit nodig is.",
+  ab_c1: "Betroubaar, deursigtig en diskreet", ab_c2: "Plaaslike spanne aan albei kante van die grens",
+  ab_m_d: "Om oorgrens-inkopies en handel eenvoudig, betroubaar, diskreet en bekostigbaar te maak, van verkryging tot aflewering."
+});
+
 let lang = localStorage.getItem("saprolo_lang");
 if (!I18N[lang]) lang = "en";
 const t = k => (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
@@ -379,14 +784,19 @@ document.getElementById("header").outerHTML = `
     <a class="btn btn-primary" href="quote.html" data-i18n="nav_cta">Request a Quote →</a>
     <button class="burger" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
   </div>
-</div></header>`;
+</div></header>
+<div class="mobile-bar">
+  <a href="quote.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span data-i18n="mb_book">Book</span></a>
+  <a href="tracking.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="mb_track">Track</span></a>
+  <a href="https://wa.me/27717629659" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span data-i18n="mb_whatsapp">WhatsApp</span></a>
+</div>`;
 
 document.getElementById("footer").outerHTML = `
 <footer><div class="container">
   <div class="cols">
     <div><img class="flogo" src="assets/logo.jpg" alt="SAPROLO"><p data-i18n="ft_desc">Sourcing, supply, logistics and delivery between South Africa and Mozambique. On time, every time.</p>${socialLinks}</div>
     <div><h4 data-i18n="ft_comp">Company</h4><ul>${links.map(([h,k])=>`<li><a href="${h}" data-i18n="${k}">${t(k)}</a></li>`).join("")}</ul></div>
-    <div><h4 data-i18n="ft_serv">Services</h4><ul><li><a href="services.html#sourcing" data-i18n="f1_t">Sourcing</a></li><li><a href="services.html#supply" data-i18n="f2_t">Supply</a></li><li><a href="services.html#logistics" data-i18n="f3_t">Logistics</a></li><li><a href="services.html#delivery" data-i18n="f4_t">Delivery</a></li></ul></div>
+    <div><h4 data-i18n="ft_serv">Services</h4><ul><li><a href="services.html#sourcing" data-i18n="f1_t">Procurement &amp; Sourcing</a></li><li><a href="services.html#shopping" data-i18n="f2_t">Shopping Logistics</a></li><li><a href="services.html#freight" data-i18n="f3_t">Cross-Border Freight</a></li><li><a href="services.html#consolidation" data-i18n="f4_t">Cargo Consolidation</a></li><li><a href="services.html#warehousing" data-i18n="f5_t">Warehousing &amp; Storage</a></li><li><a href="services.html#customs" data-i18n="f6_t">Customs &amp; Import Support</a></li></ul></div>
     <div><h4 data-i18n="ft_touch">Get in touch</h4><ul><li>${flagZA}128 11th Street, Parkmore, Sandton, JHB, 2196</li><li>${flagMZ}<span data-i18n="city_maputo">Maputo, Mozambique</span></li><li>${icPhone}<a href="tel:+27717629659">(+27) 71 762 9659</a> / <a href="tel:+27115348554">(011) 534 8554</a></li><li>${icMail}<a href="mailto:info@saprolo.co.za">info@saprolo.co.za</a></li></ul></div>
   </div>
   <div class="bottom"><span>© ${new Date().getFullYear()} SAPROLO Procurement & Logistics. <span data-i18n="ft_rights">All rights reserved.</span></span><span><span data-i18n="ft_pow">Powered by</span> <b>Clapsa</b> · <span data-i18n="ft_made">Made by</span> <a href="https://salesio.github.io/portifolio/" target="_blank" rel="noopener"><b style="color:#d8ff3e">Salésio Machava</b></a></span></div>
@@ -398,8 +808,10 @@ let rotIdx = 0;
 if (rot) {
   setInterval(() => {
     const w = t("rotWords");
-    rot.classList.add("out");
-    setTimeout(() => { rot.textContent = w[rotIdx = (rotIdx + 1) % w.length]; rot.classList.remove("out"); }, 350);
+    rot.textContent = w[rotIdx = (rotIdx + 1) % w.length];
+    rot.classList.remove("swap");
+    void rot.offsetWidth; // restart the animation
+    rot.classList.add("swap");
   }, 2600);
 }
 
@@ -817,11 +1229,17 @@ function applyLang(newLang){
     const k = el.getAttribute("data-i18n-placeholder");
     if (I18N[lang][k]) el.placeholder = I18N[lang][k];
   });
+  document.querySelectorAll("[data-i18n-value]").forEach(el => {
+    const k = el.getAttribute("data-i18n-value");
+    if (I18N[lang][k]) el.value = I18N[lang][k];
+  });
   document.querySelectorAll(".lang-switch button").forEach(b => {
     b.classList.toggle("active", b.dataset.lang === lang);
   });
   if (rot) rot.textContent = t("rotWords")[rotIdx % t("rotWords").length];
   window.refreshBookingWizard?.();
+  window.refreshBookingApp?.();
+  window.refreshTrackingApp?.();
   document.querySelectorAll("form.calc").forEach(f => {
     if (f.querySelector(".result.show")) renderCalcResult(f);
   });

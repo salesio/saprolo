@@ -67,7 +67,11 @@ const pages = ["index.html", "about.html", "services.html", "contact.html", "quo
 for (const page of pages) {
   app.get(`/${page}`, (req, res) => res.sendFile(path.join(ROOT, page)));
 }
-app.get("/", (req, res) => res.sendFile(path.join(ROOT, "index.html")));
+app.get("/", (req, res) => {
+  // Optional: send the root to the booking app (useful for client demos).
+  if (process.env.LANDING_REDIRECT) return res.redirect(302, process.env.LANDING_REDIRECT);
+  res.sendFile(path.join(ROOT, "index.html"));
+});
 
 // ---------------- Helpers ----------------
 const text = (v, max = 500) => String(v ?? "").trim().slice(0, max);
@@ -89,12 +93,14 @@ function publicConfig() {
   const company = getSetting("company");
   const destinations = getSetting("destinations").filter(d => d.active !== false);
   const zones = getSetting("collectionZones").filter(z => z.active !== false);
+  const pricing = getSetting("pricing");
   return {
     company,
     destinations,
     collectionZones: zones.map(z => ({ city: z.city, label: z.label || z.city.replace(", SA", ""), ...(z.lat != null ? { lat: z.lat, lng: z.lng } : {}) })),
     warehouse: { city: WAREHOUSE, label: company.warehouseCity, name: company.warehouse, address: company.warehouseAddress },
-    statuses: getSetting("statuses")
+    statuses: getSetting("statuses"),
+    rules: { volumetricDivisor: pricing.volumetricDivisor }
   };
 }
 
@@ -124,6 +130,18 @@ app.post("/api/quotes", rateLimit("quote", 20, 10 * 60 * 1000), async (req, res)
   if (serviceOption === "collect") {
     if (!collectionAddress) errors.collectionAddress = "Collection address is required when collection is selected.";
     if (!collectionCity) errors.collectionCity = "Collection city is required.";
+  }
+
+  const destinationDelivery = text(b.destinationDelivery, 120) || "To be confirmed by SAPROLO";
+  const deliveryAddress = text(b.deliveryAddress, 300);
+  const deliveryCity = text(b.deliveryCity, 120);
+  const deliveryContact = text(b.deliveryContact, 120);
+  const deliveryPhone = text(b.deliveryPhone, 40);
+  const deliveryNotes = text(b.deliveryNotes, 500);
+  const requiresDeliveryAddress = /door/i.test(destinationDelivery);
+  if (requiresDeliveryAddress) {
+    if (!deliveryAddress) errors.deliveryAddress = "Delivery address is required for door delivery.";
+    if (!deliveryCity) errors.deliveryCity = "Delivery city / area is required for door delivery.";
   }
 
   if (shipmentType === "parcel") {
@@ -161,18 +179,19 @@ app.post("/api/quotes", rateLimit("quote", 20, 10 * 60 * 1000), async (req, res)
   };
   const estimate = estimateQuote(normalized, pricing);
   const reference = newReference();
-  const destinationDelivery = text(b.destinationDelivery, 120) || "To be confirmed by SAPROLO";
 
   const info = db.run(
     `INSERT INTO quotes (
       reference, status, service_option, shipment_type, company, contact_name, contact_phone, contact_email,
       collection_address, collection_city, collection_date, access_instructions, warehouse, destination, destination_delivery,
+      delivery_address, delivery_city, delivery_contact, delivery_phone, delivery_notes,
       goods_description, qty, length_cm, width_cm, height_cm, weight_kg, declared_value, tons, load_type,
       loading_required, offloading_required, special_handling, express, fragile, insurance,
       route_km, collection_km, chargeable_weight, estimate_total, estimate_currency, estimate_breakdown
     ) VALUES (
       ?, 'received', ?, ?, ?, ?, ?, ?,
       ?, ?, ?, ?, ?, ?, ?,
+      ?, ?, ?, ?, ?,
       ?, ?, ?, ?, ?, ?, ?, ?, ?,
       ?, ?, ?, ?, ?, ?,
       ?, ?, ?, ?, ?, ?
@@ -181,6 +200,7 @@ app.post("/api/quotes", rateLimit("quote", 20, 10 * 60 * 1000), async (req, res)
       reference, serviceOption, shipmentType, text(b.company, 160), contactName, contactPhone, contactEmail,
       collectionAddress || null, collectionCity || null, collectionDate || null, text(b.accessInstructions, 500),
       WAREHOUSE, destination, destinationDelivery,
+      deliveryAddress || null, deliveryCity || null, deliveryContact || null, deliveryPhone || null, deliveryNotes || null,
       goodsDescription, normalized.qty, normalized.lengthCm, normalized.widthCm, normalized.heightCm,
       normalized.weightKg, normalized.declaredValue, normalized.tons || null, normalized.loadType || null,
       bool(b.loadingRequired), bool(b.offloadingRequired), text(b.specialHandling, 500),
@@ -200,7 +220,8 @@ app.post("/api/quotes", rateLimit("quote", 20, 10 * 60 * 1000), async (req, res)
     `Service: ${serviceOption === "collect" ? "Collection from customer" : "Deliver to SAPROLO warehouse"}`,
     `Shipment: ${shipmentType === "bulk" ? `Bulk, ${normalized.tons} t` : `Parcel, ${normalized.qty} pcs, ${estimate.chargeableWeight} kg chargeable`}`,
     `Route: ${serviceOption === "collect" ? `${collectionCity} → ` : ""}${WAREHOUSE} → ${destination}`,
-    serviceOption === "collect" ? `Collection leg: ${estimate.collectionKm} km` : null,
+    serviceOption === "collect" ? `Collection: ${estimate.collectionKm} km to warehouse` : null,
+    requiresDeliveryAddress ? `Door delivery: ${deliveryAddress}, ${deliveryCity}` : `Delivery: ${destinationDelivery}`,
     `Indicative estimate: ${money(estimate.subtotal)} (subject to confirmation)`
   ].filter(Boolean).join("\n");
 

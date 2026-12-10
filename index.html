@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SAPROLO | Procurement & Logistics – South Africa & Mozambique</title>
-<meta name="description" content="One partner for Sourcing, Supply, Logistics and Delivery between South Africa and Mozambique. Get an instant freight estimate.">
+<title>SAPROLO | Premium Shopping, Procurement & Logistics – South Africa ⇄ Mozambique</title>
+<meta name="description" content="Premium shopping, procurement and logistics for discerning clients between South Africa and Mozambique. We source, buy, consolidate, clear and deliver to your door.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SAPROLO Procurement & Logistics">
-<meta property="og:title" content="SAPROLO | Procurement & Logistics – South Africa ⇄ Mozambique">
-<meta property="og:description" content="We source it, move it and deliver it. Procurement, road freight, customs clearing and door-to-door delivery along the Maputo Corridor.">
+<meta property="og:title" content="SAPROLO | Premium Shopping, Procurement & Logistics – South Africa ⇄ Mozambique">
+<meta property="og:description" content="Your shopping, procurement and logistics concierge between South Africa and Mozambique. We source, buy, consolidate, clear and deliver.">
 <meta property="og:url" content="https://salesio.github.io/saprolo/">
 <meta property="og:image" content="https://salesio.github.io/saprolo/assets/og-hero.jpg">
 <meta property="og:image:secure_url" content="https://salesio.github.io/saprolo/assets/og-hero.jpg">
@@ -15,12 +15,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SAPROLO Procurement & Logistics – Instant Freight Estimate">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="SAPROLO | Procurement & Logistics – South Africa ⇄ Mozambique">
-<meta name="twitter:description" content="We source it, move it and deliver it. Procurement, road freight, customs clearing and door-to-door delivery along the Maputo Corridor.">
+<meta name="twitter:title" content="SAPROLO | Premium Shopping, Procurement & Logistics – South Africa ⇄ Mozambique">
+<meta name="twitter:description" content="Your shopping, procurement and logistics concierge between South Africa and Mozambique. We source, buy, consolidate, clear and deliver.">
 <meta name="twitter:image" content="https://salesio.github.io/saprolo/assets/og-hero.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/tailwind.css">
 </head>
 <body data-page="index">
 <div id="header"></div>
@@ -30,91 +31,326 @@
     <span class="tag" data-i18n="hero_tag">South Africa ⇄ Mozambique</span>
     <h1><span data-i18n="hero_h1_top">One partner for</span><br><span class="rotate" id="rot">Sourcing</span><br><span data-i18n="hero_h1_bot">across the border.</span></h1>
     <p class="lead" data-i18n="hero_lead">We source it, move it and deliver it. Procurement, freight, customs and last-mile delivery between South Africa and Mozambique, with one team accountable from order to doorstep.</p>
-    <div class="actions"><a class="btn btn-primary" href="services.html" data-i18n="hero_btn1">Our Services →</a><a class="btn btn-ghost" href="contact.html" data-i18n="hero_btn2">Talk to us</a></div>
-    <div class="stats"><div><b>2</b><span data-i18n="stat_countries">Countries</span></div><div><b>4</b><span data-i18n="stat_services">Connected services</span></div><div><b>1</b><span data-i18n="stat_account">Point of accountability</span></div></div>
+    <div class="actions"><a class="btn btn-primary" href="services.html" data-i18n="hero_btn1">Our Services →</a><a class="btn btn-ghost" href="quote.html" data-i18n="hero_btn2">Request a private quote</a></div>
+    <div class="stats"><div><b>2</b><span data-i18n="stat_countries">Countries</span></div><div><b>6</b><span data-i18n="stat_services">Connected services</span></div><div><b>1</b><span data-i18n="stat_account">Point of accountability</span></div></div>
   </div>
 
-  <form class="calc">
-    <h3 data-i18n="calc_title">Instant Freight Estimate</h3>
-    <p class="sub" data-i18n="calc_sub">Get an indicative rate in seconds.</p>
-    <input type="hidden" name="ctype" value="parcel">
-    <div class="calc-tabs" role="tablist">
-      <button type="button" class="active" data-ctype="parcel" data-i18n="tab_parcel">Parcel / Pallet (kg)</button>
-      <button type="button" data-ctype="bulk" data-i18n="tab_bulk">Bulk / 34t Truck (Tons)</button>
-    </div>
-    <div class="row r2">
-      <div class="f"><label for="c-from" data-i18n="calc_warehouse">SAPROLO warehouse</label><select id="c-from" name="from"></select></div>
-      <div class="f"><label for="c-to" data-i18n="calc_destination">Final delivery destination</label><select id="c-to" name="to"></select></div>
-    </div>
-    <div class="parcel-fields">
-      <fieldset class="service-options">
-        <legend data-i18n="calc_service">Select service option</legend>
-        <label class="service-option active" data-service="dropoff">
-          <input type="radio" name="mode" value="dropoff" checked>
-          <span class="service-option-title" data-i18n="calc_drop">I’ll deliver to SAPROLO warehouse</span>
-          <span class="service-option-route" data-i18n="calc_drop_route">Johannesburg warehouse → final destination</span>
-        </label>
-        <label class="service-option" data-service="collect">
-          <input type="radio" name="mode" value="collect">
-          <span class="service-option-title" data-i18n="calc_collect">Collect from my premises</span>
-          <span class="service-option-route" data-i18n="calc_collect_route">Your address → SAPROLO warehouse → final destination</span>
-        </label>
-      </fieldset>
-      <div class="collection-fields row r2" hidden>
-        <div class="f"><label for="collection-address" data-i18n="calc_collection_address">Collection address</label><input id="collection-address" name="collection_address" type="text" autocomplete="street-address" data-i18n-placeholder="calc_collection_placeholder"></div>
-        <div class="f"><label for="collection-city" data-i18n="calc_collection_city">Collection city</label><select id="collection-city" name="collection_city"></select></div>
+  <div class="rounded-3xl bg-white/95 p-6 text-ink shadow-2xl backdrop-blur">
+      <p class="text-[11px] font-bold uppercase tracking-[.14em] text-green" data-i18n="platform_tag">The SAPROLO platform</p>
+      <h3 class="mt-1 font-head text-xl font-extrabold text-navy" data-i18n="platform_title">Book, track and manage in one place</h3>
+      <div class="mt-4 grid gap-2">
+        <a href="#booking" class="group flex items-center gap-3 rounded-xl border border-line p-3 transition hover:border-green">
+          <span class="grid h-9 w-9 place-items-center rounded-lg bg-green/10 text-green">▣</span>
+          <span><b class="block text-sm text-navy" data-i18n="platform_book">Book freight</b><small class="text-xs text-muted" data-i18n="platform_book_sub">Parcel, pallet or bulk · instant estimate</small></span>
+        </a>
+        <a href="#tracking" class="group flex items-center gap-3 rounded-xl border border-line p-3 transition hover:border-green">
+          <span class="grid h-9 w-9 place-items-center rounded-lg bg-brand/10 text-brand">◉</span>
+          <span><b class="block text-sm text-navy" data-i18n="platform_track">Track a shipment</b><small class="text-xs text-muted" data-i18n="platform_track_sub">Reference number and email</small></span>
+        </a>
+        <a href="admin/" class="group flex items-center gap-3 rounded-xl border border-line p-3 transition hover:border-green">
+          <span class="grid h-9 w-9 place-items-center rounded-lg bg-navy/10 text-navy">▤</span>
+          <span><b class="block text-sm text-navy" data-i18n="platform_admin">Operations portal</b><small class="text-xs text-muted" data-i18n="platform_admin_sub">Quotes, rates and shipment status</small></span>
+        </a>
       </div>
-      <div class="row r4">
-        <div class="f"><label for="c-l" data-i18n="calc_l">L (cm)</label><input id="c-l" name="l" type="number" min="1" value="50" required></div>
-        <div class="f"><label for="c-w" data-i18n="calc_w">W (cm)</label><input id="c-w" name="w" type="number" min="1" value="40" required></div>
-        <div class="f"><label for="c-h" data-i18n="calc_h">H (cm)</label><input id="c-h" name="h" type="number" min="1" value="40" required></div>
-        <div class="f"><label for="c-qty" data-i18n="calc_qty">Qty</label><input id="c-qty" name="qty" type="number" min="1" value="1" required></div>
-      </div>
-      <div class="row r2">
-        <div class="f"><label for="c-kg" data-i18n="calc_kg">Weight per item (kg)</label><input id="c-kg" name="kg" type="number" min="0.1" step="0.1" value="20" required></div>
-        <div class="f"><label for="c-val" data-i18n="calc_val">Goods value (R)</label><input id="c-val" name="value" type="number" min="0" value="5000"></div>
-      </div>
-      <div class="chips">
-        <label class="chip"><input type="checkbox" name="express"><svg class="ic-inl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span data-i18n="calc_exp">Express</span></label>
-        <label class="chip"><input type="checkbox" name="fragile"><svg class="ic-inl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h8"/><path d="M12 15v7"/><path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z"/></svg><span data-i18n="calc_frag">Fragile</span></label>
-        <label class="chip"><input type="checkbox" name="insure" checked><svg class="ic-inl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span data-i18n="calc_ins">Insurance</span></label>
+      <div class="mt-4 rounded-xl bg-soft p-3 text-xs text-muted">
+        <b class="text-navy" data-i18n="platform_route">Johannesburg warehouse → Maputo</b>
+        <div class="mt-1" data-i18n="platform_route_sub">Option A: you deliver to us · Option B: we collect from you</div>
       </div>
     </div>
-    <div class="bulk-fields" style="display:none">
-      <div class="row r2">
-        <div class="f">
-          <label for="c-tons" data-i18n="calc_tons">Quantity (Tons)</label>
-          <input id="c-tons" name="tons" type="number" min="1" step="1" value="34">
-          <div class="presets">
-            <button type="button" data-tons="34">34t (1 Truck)</button>
-            <button type="button" data-tons="68">68t (2 Trucks)</button>
-            <button type="button" data-tons="60000">60,000t (Monthly)</button>
-          </div>
-        </div>
-        <div class="f">
-          <label for="c-cargo" data-i18n="calc_cargo">Commodity</label>
-          <select id="c-cargo" name="cargo">
-            <option value="coal" data-i18n="cg_coal">Coal / Chrome / Minerals</option>
-            <option value="agri" data-i18n="cg_agri">Beans / Grain / Agri (Backhaul)</option>
-            <option value="const" data-i18n="cg_const">Construction / Steel / Cement</option>
-          </select>
-        </div>
-      </div>
-      <div class="chips">
-        <label class="chip"><input type="checkbox" name="client_diesel" checked><span data-i18n="calc_diesel">Client supplies diesel (Net)</span></label>
-        <label class="chip"><input type="checkbox" name="backhaul"><span data-i18n="calc_backhaul">Backhaul rate</span></label>
-      </div>
-    </div>
-    <button class="btn btn-primary" style="width:100%;justify-content:center" data-i18n="calc_btn">Calculate Rate</button>
-    <div class="result"></div>
-  </form>
 </div></section>
+<section id="booking" class="bg-soft">
+  <div class="mx-auto w-[92%] max-w-7xl pt-12">
+    <span class="mb-2 inline-block text-[11px] font-bold uppercase tracking-[.14em] text-green" data-i18n="home_booking_tag">Freight booking</span>
+    <h2 class="font-head text-3xl font-extrabold text-navy" data-i18n="home_booking_h2">Plan, price and book your shipment</h2>
+    <p class="mt-2 max-w-2xl text-sm text-muted" data-i18n="home_booking_p">The full booking wizard: choose warehouse drop-off or collection, get a live estimate and send the request to SAPROLO.</p>
+  </div>
+  <div class="mx-auto w-[92%] max-w-7xl py-10">
+  <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
+    <!-- ============ FORM ============ -->
+    <div class="card p-5 shadow-card md:p-7">
+      <ol id="progress" class="mb-7 grid grid-cols-5 gap-1 text-center text-[10px] font-semibold text-muted md:text-[11px]">
+        <li data-indicator="1" class="indicator"><span>1</span><b class="mt-1 block" data-i18n="bk_step1">Shipment</b></li>
+        <li data-indicator="2" class="indicator"><span>2</span><b class="mt-1 block" data-i18n="bk_step2">Service</b></li>
+        <li data-indicator="3" class="indicator"><span>3</span><b class="mt-1 block" data-i18n="bk_step3">Route</b></li>
+        <li data-indicator="4" class="indicator"><span>4</span><b class="mt-1 block" data-i18n="bk_step4">Cargo</b></li>
+        <li data-indicator="5" class="indicator"><span>5</span><b class="mt-1 block" data-i18n="bk_step5">Review</b></li>
+      </ol>
 
-<section class="features"><div class="container"><div class="grid g4">
-  <a class="feat" href="services.html#sourcing"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div><div><h4 data-i18n="f1_t">Sourcing</h4><p data-i18n="f1_d">Vetted suppliers, best price</p></div></a>
-  <a class="feat" href="services.html#supply"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg></div><div><h4 data-i18n="f2_t">Supply</h4><p data-i18n="f2_d">Procurement for any project</p></div></a>
-  <a class="feat" href="services.html#logistics"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></div><div><h4 data-i18n="f3_t">Logistics</h4><p data-i18n="f3_d">Freight, customs & storage</p></div></a>
-  <a class="feat" href="services.html#delivery"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div><h4 data-i18n="f4_t">Delivery</h4><p data-i18n="f4_d">Collection to doorstep</p></div></a>
+      <form id="bookingForm" novalidate>
+          <div class="sticky top-[65px] z-20 -mx-1 mb-4 flex items-center justify-between rounded-xl bg-navy px-4 py-2 text-white shadow-lg lg:hidden">
+            <span class="text-[11px] font-bold uppercase tracking-wide text-blue-200" data-i18n="est_mobile_label">Estimate</span>
+            <b id="estimateTotalMobile" class="font-head text-lg text-lime">R –</b>
+          </div>
+        <!-- Step 1 -->
+        <section class="wizard-step" data-step="1">
+          <p class="text-[11px] font-bold uppercase tracking-[.1em] text-green" data-i18n="bk_step_count1">Step 1 of 5</p>
+          <h2 class="mt-1 text-2xl font-bold" data-i18n="bk_ship_title">What are you shipping?</h2>
+          <p class="mt-1 text-sm text-muted" data-i18n="bk_ship_help">Choose the option that best describes your shipment.</p>
+          <div class="mt-5 grid gap-3 sm:grid-cols-2">
+            <label class="choice-card">
+              <input type="radio" name="shipmentType" value="parcel" checked>
+              <span class="text-2xl">▣</span>
+              <b data-i18n="tab_parcel">Parcel / Pallet (kg)</b>
+              <small data-i18n="bk_parcel_help">Priced by dimensions and chargeable weight</small>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="shipmentType" value="bulk">
+              <span class="text-2xl">▰</span>
+              <b data-i18n="tab_bulk">Bulk / 34t Truck (Tons)</b>
+              <small data-i18n="bk_bulk_help">Priced by tonnes, load and vehicle requirements</small>
+            </label>
+            <label class="choice-card opacity-50 sm:col-span-2" aria-disabled="true">
+              <input type="radio" name="shipmentType" value="container" disabled>
+              <span class="text-2xl">▤</span>
+              <b data-i18n="book_container">Container (FCL/LCL)</b>
+              <small data-i18n="book_container_help">Coming soon: contact us for container pricing</small>
+            </label>
+          </div>
+          <div class="mt-6 flex justify-end"><button type="button" class="btn-primary" data-next data-i18n="bk_continue">Continue →</button></div>
+        </section>
+
+        <!-- Step 2 -->
+        <section class="wizard-step" data-step="2" hidden>
+          <p class="text-[11px] font-bold uppercase tracking-[.1em] text-green" data-i18n="bk_step_count2">Step 2 of 5</p>
+          <h2 class="mt-1 text-2xl font-bold" data-i18n="bk_service_title">How will your goods reach us?</h2>
+          <p class="mt-1 text-sm text-muted" data-i18n="bk_service_help">Both options continue from the Johannesburg warehouse to Maputo.</p>
+          <div class="mt-5 grid gap-3 md:grid-cols-2">
+            <label class="service-card">
+              <input type="radio" name="serviceOption" value="dropoff" checked>
+              <span class="flex items-center justify-between"><span class="text-2xl">▣</span><span class="tick">✓</span></span>
+              <b data-i18n="calc_drop">I'll deliver to the SAPROLO warehouse</b>
+              <small class="text-muted" data-i18n="book_drop_help">You bring the goods to us in Johannesburg.</small>
+              <span class="route-mini"><i data-i18n="book_route_warehouse">Johannesburg warehouse</i><em>→</em><i data-i18n="book_route_maputo">Maputo</i></span>
+            </label>
+            <label class="service-card">
+              <input type="radio" name="serviceOption" value="collect">
+              <span class="flex items-center justify-between"><span class="text-2xl">▱</span><span class="tick">✓</span></span>
+              <b data-i18n="bk_collect_label">Please collect from my address</b>
+              <small class="text-muted" data-i18n="book_collect_help">We pick up from your premises first.</small>
+              <span class="route-mini"><i data-i18n="book_route_your_address">Your address</i><em>→</em><i data-i18n="book_route_warehouse_short">Warehouse</i><em>→</em><i data-i18n="book_route_maputo">Maputo</i></span>
+            </label>
+          </div>
+          <div class="mt-6 flex justify-between"><button type="button" class="btn-outline" data-back data-i18n="bk_back">← Back</button><button type="button" class="btn-primary" data-next data-i18n="bk_continue">Continue →</button></div>
+        </section>
+
+        <!-- Step 3 -->
+        <section class="wizard-step" data-step="3" hidden>
+          <p class="text-[11px] font-bold uppercase tracking-[.1em] text-green" data-i18n="bk_step_count3">Step 3 of 5</p>
+          <h2 class="mt-1 text-2xl font-bold" data-i18n="book_route_title">Route and collection</h2>
+          <p class="mt-1 text-sm text-muted" data-i18n="book_route_help">Tell us where the goods are and where they should go.</p>
+
+          <div id="collectionFields" class="mt-5 rounded-2xl border border-line bg-soft p-4" hidden>
+            <h3 class="mb-3 text-base font-bold" data-i18n="bk_collection_title">Collection details</h3>
+            <div class="grid gap-3 sm:grid-cols-2">
+              <div><label class="field-label" for="collectionCity" data-i18n="bk_pickup_zone">Collection city</label><select id="collectionCity" name="collectionCity" class="field"></select></div>
+              <div><label class="field-label" for="collectionDate" data-i18n="bk_collection_date">Preferred collection date</label><input id="collectionDate" name="collectionDate" type="date" class="field"></div>
+              <div class="sm:col-span-2"><label class="field-label" for="collectionAddress" data-i18n="bk_pickup_address">Full pickup address</label><input id="collectionAddress" name="collectionAddress" class="field" data-i18n-placeholder="book_ph_address" placeholder="Street, building, suburb" autocomplete="street-address"></div>
+              <div><label class="field-label" for="company" data-i18n="bk_company">Company (optional)</label><input id="company" name="company" class="field" autocomplete="organization"></div>
+              <div><label class="field-label" for="accessInstructions" data-i18n="bk_access">Access instructions</label><input id="accessInstructions" name="accessInstructions" class="field" data-i18n-placeholder="book_ph_access" placeholder="Gate code, contact at gate..."></div>
+            </div>
+            <p class="mt-3 rounded-lg border-l-2 border-brand bg-white px-3 py-2 text-xs text-muted" data-i18n="bk_zone_note">Collection coverage is checked by SAPROLO. The city-level distance is an estimate only.</p>
+          </div>
+
+          <div class="mt-5 grid gap-3 sm:grid-cols-2">
+            <div><label class="field-label" for="warehouseDisplay" data-i18n="bk_warehouse">SAPROLO receiving warehouse</label><input id="warehouseDisplay" class="field bg-soft" data-i18n-value="book_warehouse_value" value="Johannesburg, South Africa" readonly></div>
+            <div><label class="field-label" for="destination" data-i18n="bk_destination">Final delivery destination</label><select id="destination" name="destination" class="field"></select></div>
+            <div class="sm:col-span-2"><label class="field-label" for="destinationDelivery" data-i18n="bk_delivery_method">Destination delivery method</label><select id="destinationDelivery" name="destinationDelivery" class="field"></select></div>
+            <div id="deliveryFields" class="grid gap-3 rounded-2xl border border-line bg-soft p-4 sm:col-span-2 sm:grid-cols-2" hidden>
+              <h3 class="text-base font-bold sm:col-span-2" data-i18n="book_delivery_title">Delivery details</h3>
+              <div class="sm:col-span-2"><label class="field-label" for="deliveryAddress" data-i18n="book_delivery_address">Delivery address</label><input id="deliveryAddress" name="deliveryAddress" class="field" data-i18n-placeholder="book_ph_address" placeholder="Street, building, suburb" autocomplete="street-address"></div>
+              <div><label class="field-label" for="deliveryCity" data-i18n="book_delivery_city">Delivery city / area</label><input id="deliveryCity" name="deliveryCity" class="field" data-i18n-placeholder="book_ph_city" placeholder="e.g. Maputo, Matola"></div>
+              <div><label class="field-label" for="deliveryContact" data-i18n="book_delivery_contact">Recipient name (optional)</label><input id="deliveryContact" name="deliveryContact" class="field" autocomplete="name"></div>
+              <div><label class="field-label" for="deliveryPhone" data-i18n="book_delivery_phone">Recipient phone (optional)</label><input id="deliveryPhone" name="deliveryPhone" type="tel" class="field" autocomplete="tel"></div>
+              <div class="sm:col-span-2"><label class="field-label" for="deliveryNotes" data-i18n="book_delivery_notes">Delivery notes</label><input id="deliveryNotes" name="deliveryNotes" class="field" data-i18n-placeholder="book_ph_notes" placeholder="Landmark, access instructions…"></div>
+            </div>
+          </div>
+          <div class="mt-4 rounded-xl bg-blue-50 px-4 py-3 text-sm"><b class="text-navy" data-i18n="bk_route_label">Your route</b><div id="routeSummary" class="text-muted">SAPROLO Johannesburg warehouse → Maputo, Mozambique</div></div>
+          <div class="mt-6 flex justify-between"><button type="button" class="btn-outline" data-back data-i18n="bk_back">← Back</button><button type="button" class="btn-primary" data-next data-i18n="bk_continue">Continue →</button></div>
+        </section>
+
+        <!-- Step 4 -->
+        <section class="wizard-step" data-step="4" hidden>
+          <p class="text-[11px] font-bold uppercase tracking-[.1em] text-green" data-i18n="bk_step_count4">Step 4 of 5</p>
+          <h2 class="mt-1 text-2xl font-bold" data-i18n="bk_cargo_title">Tell us about the cargo</h2>
+          <p class="mt-1 text-sm text-muted" data-i18n="bk_cargo_help">Accurate details help SAPROLO review the shipment and prepare a formal quote.</p>
+
+          <div class="mt-5"><label class="field-label" for="goodsDescription" data-i18n="bk_goods">Goods description</label><textarea id="goodsDescription" name="goodsDescription" rows="3" class="field" data-i18n-placeholder="book_goods_ph" placeholder="e.g. 10 pallets of construction cement"></textarea></div>
+
+          <div id="parcelFields" class="mt-4">
+            <div class="grid gap-3 sm:grid-cols-4">
+              <div><label class="field-label" for="qty" data-i18n="book_items">Number of items / boxes</label><input id="qty" name="qty" type="number" min="1" value="1" class="field"></div>
+              <div><label class="field-label" for="lengthCm" data-i18n="calc_l">L (cm)</label><input id="lengthCm" name="lengthCm" type="number" min="1" placeholder="50" class="field"></div>
+              <div><label class="field-label" for="widthCm" data-i18n="calc_w">W (cm)</label><input id="widthCm" name="widthCm" type="number" min="1" placeholder="40" class="field"></div>
+              <div><label class="field-label" for="heightCm" data-i18n="calc_h">H (cm)</label><input id="heightCm" name="heightCm" type="number" min="1" placeholder="40" class="field"></div>
+            </div>
+            <div class="mt-3 grid gap-3 sm:grid-cols-2">
+              <div><label class="field-label" for="weightKg" data-i18n="book_weight_box">Weight per box (kg)</label><input id="weightKg" name="weightKg" type="number" min="0.1" step="0.1" placeholder="20" class="field"></div>
+              <div><label class="field-label" for="declaredValue" data-i18n="calc_val">Goods value (R)</label><input id="declaredValue" name="declaredValue" type="number" min="0" placeholder="5000" class="field"></div>
+            </div>
+            <p class="mt-2 text-xs text-muted"><span data-i18n="book_actual_total">Actual total:</span> <b id="totalWeight" class="text-navy">0 kg</b> · <span data-i18n="book_volumetric_total">Volumetric total:</span> <b id="volumetricWeight" class="text-navy">0 kg</b> <span>(L × W × H ÷ <span id="volumeDivisor">5000</span>)</span></p>
+          </div>
+
+          <div id="bulkFields" class="mt-4" hidden>
+            <div class="grid gap-3 sm:grid-cols-2">
+              <div><label class="field-label" for="tons" data-i18n="calc_tons">Quantity (Tons)</label><input id="tons" name="tons" type="number" min="0.1" step="0.1" placeholder="34" class="field"></div>
+              <div><label class="field-label" for="loadType" data-i18n="bk_load_type">Load / vehicle type</label><select id="loadType" name="loadType" class="field"><option value="" data-i18n="book_select_review">Select for review</option><option data-i18n="book_side_tipper">Side tipper</option><option data-i18n="book_flatbed">Flatbed</option><option data-i18n="book_tautliner">Tautliner</option><option data-i18n="book_other_advise">Other / advise</option></select></div>
+              <div><label class="field-label" for="cargoType" data-i18n="calc_cargo">Commodity</label><select id="cargoType" name="cargoType" class="field"><option value="coal" data-i18n="cg_coal">Coal / Chrome / Minerals</option><option value="agri" data-i18n="cg_agri">Beans / Grain / Agri (Backhaul)</option><option value="const" data-i18n="cg_const">Construction / Steel / Cement</option></select></div>
+              <div><label class="field-label" for="declaredValueBulk" data-i18n="calc_val">Goods value (R)</label><input id="declaredValueBulk" name="declaredValueBulk" type="number" min="0" value="0" class="field"></div>
+            </div>
+            <div class="mt-3 flex flex-wrap gap-3">
+              <label class="chip"><input type="checkbox" name="loadingRequired"> <span data-i18n="bk_loading">Loading assistance required</span></label>
+              <label class="chip"><input type="checkbox" name="offloadingRequired"> <span data-i18n="bk_offloading">Offloading assistance required</span></label>
+              <label class="chip"><input type="checkbox" name="clientSuppliesDiesel" checked> <span data-i18n="calc_diesel">Client supplies diesel (Net)</span></label>
+              <label class="chip"><input type="checkbox" name="backhaul"> <span data-i18n="calc_backhaul">Backhaul rate</span></label>
+            </div>
+            <div class="mt-3"><label class="field-label" for="specialHandling" data-i18n="bk_special_handling">Special handling or vehicle requirements</label><textarea id="specialHandling" name="specialHandling" rows="2" class="field"></textarea></div>
+          </div>
+
+          <div class="mt-5 grid gap-3 sm:grid-cols-3">
+            <label class="chip justify-between"><span>⚡ <span data-i18n="calc_exp">Express</span></span><input type="checkbox" name="express"></label>
+            <label class="chip justify-between"><span>🍷 <span data-i18n="calc_frag">Fragile</span></span><input type="checkbox" name="fragile"></label>
+            <label class="chip justify-between"><span>🛡 <span data-i18n="calc_ins">Insurance</span></span><input type="checkbox" name="insurance" checked></label>
+          </div>
+          <p class="mt-2 text-xs text-muted" data-i18n="bk_extras_help">Optional services and related fees are subject to availability and SAPROLO confirmation.</p>
+
+          <div class="mt-6 flex justify-between"><button type="button" class="btn-outline" data-back data-i18n="bk_back">← Back</button><button type="button" class="btn-primary" data-next data-i18n="bk_continue">Continue →</button></div>
+        </section>
+
+        <!-- Step 5 -->
+        <section class="wizard-step" data-step="5" hidden>
+          <p class="text-[11px] font-bold uppercase tracking-[.1em] text-green" data-i18n="bk_step_count5">Step 5 of 5</p>
+          <h2 class="mt-1 text-2xl font-bold" data-i18n="bk_review_title">Review and send your request</h2>
+          <p class="mt-1 text-sm text-muted" data-i18n="bk_review_help">Check your route, cargo and estimate. SAPROLO will review the request and confirm a formal quote.</p>
+
+          <div id="reviewBox" class="mt-5 rounded-2xl border border-line bg-soft p-4 text-sm"></div>
+
+          <div class="mt-5 grid gap-3 sm:grid-cols-2">
+            <div><label class="field-label" for="contactName" data-i18n="bk_customer_name">Your name</label><input id="contactName" name="contactName" class="field" autocomplete="name"></div>
+            <div><label class="field-label" for="contactPhone" data-i18n="cf_phone">Phone</label><input id="contactPhone" name="contactPhone" type="tel" class="field" autocomplete="tel"></div>
+            <div class="sm:col-span-2"><label class="field-label" for="contactEmail" data-i18n="cf_email">Email</label><input id="contactEmail" name="contactEmail" type="email" class="field" autocomplete="email"></div>
+          </div>
+          <label class="mt-4 flex items-start gap-3 rounded-xl border border-line p-3 text-sm">
+            <input type="checkbox" id="cargoDeclaration" name="cargoDeclaration" class="mt-1 accent-green">
+            <span data-i18n="bk_declaration">I have described the goods accurately and understand restricted goods may need review.</span>
+          </label>
+          <p class="mt-3 rounded-lg border-l-2 border-brand bg-blue-50 px-3 py-2 text-xs text-muted" data-i18n="book_notice">Submitting sends your request to SAPROLO. You will receive an email acknowledgement with your reference number. The estimate is indicative until SAPROLO reviews the shipment.</p>
+
+          <div class="mt-6 flex justify-between"><button type="button" class="btn-outline" data-back data-i18n="bk_back">← Back</button><button type="submit" class="btn-primary" data-i18n="book_send">Send quote request →</button></div>
+        </section>
+
+        <section id="bookingConfirmation" class="hidden rounded-2xl border border-green/30 bg-green/10 p-6" aria-live="polite"></section>
+      </form>
+    </div>
+
+    <!-- ============ ESTIMATE SIDEBAR ============ -->
+    <aside class="space-y-4 lg:sticky lg:top-24 lg:self-start">
+      <div class="overflow-hidden rounded-2xl bg-gradient-to-br from-navy to-brand text-white shadow-card">
+        <div class="border-b border-white/15 px-5 py-4">
+          <h2 class="font-head text-lg font-bold text-white" data-i18n="est_title">Indicative estimate</h2>
+          <p class="text-xs text-blue-200" data-i18n="est_sub">Updates as you fill in the form</p>
+        </div>
+        <div class="px-5 py-4">
+          <dl id="estimateLines" class="grid grid-cols-[1fr_auto] gap-x-3 gap-y-2 text-sm text-blue-100"></dl>
+          <div class="mt-4 flex items-end justify-between border-t border-white/20 pt-4">
+            <div><small class="text-blue-200" data-i18n="est_subtotal">Estimated subtotal</small><div id="estimateTotal" class="font-head text-2xl font-extrabold text-lime">R 0.00</div></div>
+            <div class="text-right text-xs text-blue-200"><div id="estimateTransit">–</div><div id="estimateDistance">–</div></div>
+          </div>
+          <p class="mt-4 text-[11px] leading-relaxed text-blue-200" data-i18n="est_note">Indicative only. Pending line items are excluded. VAT, import duties and customs charges are excluded. SAPROLO must confirm the final price.</p>
+        </div>
+      </div>
+      <div class="card p-4 text-xs text-muted">
+        <b class="text-navy" data-i18n="est_option_title">Two service options</b>
+        <p class="mt-1" data-i18n="est_option_a">Option A: Johannesburg warehouse → Maputo.</p>
+        <p class="mt-1" data-i18n="est_option_b">Option B: Your address → Johannesburg warehouse → Maputo. Collection is priced separately.</p>
+      </div>
+    </aside>
+  </div>
+</div>
+</section>
+
+<section id="tracking" class="bg-white">
+  <div class="mx-auto w-[92%] max-w-3xl pt-12 text-center">
+    <span class="mb-2 inline-block text-[11px] font-bold uppercase tracking-[.14em] text-green" data-i18n="home_tracking_tag">Shipment tracking</span>
+    <h2 class="font-head text-3xl font-extrabold text-navy" data-i18n="home_tracking_h2">Where is my shipment?</h2>
+    <p class="mt-2 text-sm text-muted" data-i18n="home_tracking_p">Check progress with your reference number and the email used on the request.</p>
+  </div>
+  <div class="mx-auto w-[92%] max-w-3xl py-10">
+  <form id="trackForm" class="card p-5 shadow-card md:p-7">
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div><label class="field-label" for="reference" data-i18n="trk_reference">Reference number</label><input id="reference" name="reference" class="field font-mono uppercase" placeholder="SAP-20261209-ABC123" autocomplete="off"></div>
+      <div><label class="field-label" for="email" data-i18n="trk_email">Email on the request</label><input id="email" name="email" type="email" class="field" placeholder="you@company.com" autocomplete="email"></div>
+    </div>
+    <button class="btn-primary mt-5 w-full" type="submit" data-i18n="trk_btn">Track shipment →</button>
+    <p id="trackError" class="mt-3 hidden rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700"></p>
+  </form>
+
+  <section id="trackResult" class="mt-6 hidden">
+    <div class="card overflow-hidden shadow-card">
+      <div class="flex flex-wrap items-start justify-between gap-3 border-b border-line bg-white px-5 py-4">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wide text-muted" data-i18n="trk_reference">Reference number</p>
+          <h2 id="resultRef" class="font-mono text-lg font-bold text-navy"></h2>
+        </div>
+        <span id="resultStatus" class="rounded-full bg-green/10 px-3 py-1 text-xs font-bold text-green"></span>
+      </div>
+      <div class="grid gap-4 px-5 py-4 sm:grid-cols-2">
+        <div><p class="text-[11px] font-bold uppercase tracking-wide text-muted" data-i18n="trk_route">Route</p><p id="resultRoute" class="text-sm font-semibold text-navy"></p></div>
+        <div><p class="text-[11px] font-bold uppercase tracking-wide text-muted" data-i18n="trk_goods">Goods</p><p id="resultGoods" class="text-sm"></p></div>
+        <div><p class="text-[11px] font-bold uppercase tracking-wide text-muted" data-i18n="trk_amount">Amount</p><p id="resultAmount" class="text-sm font-semibold"></p></div>
+        <div><p class="text-[11px] font-bold uppercase tracking-wide text-muted" data-i18n="trk_updated">Last update</p><p id="resultUpdated" class="text-sm"></p></div>
+      </div>
+      <div class="border-t border-line px-5 py-5">
+        <h3 class="mb-4 font-head text-base font-bold text-navy" data-i18n="trk_progress">Progress</h3>
+        <ol id="timeline" class="relative ml-2 space-y-5 border-l-2 border-line pl-5"></ol>
+      </div>
+    </div>
+  </section>
+</div>
+</section>
+
+<section id="operations" class="bg-navy py-12 text-white">
+  <div class="mx-auto flex w-[92%] max-w-7xl flex-wrap items-center justify-between gap-6">
+    <div>
+      <span class="text-[11px] font-bold uppercase tracking-[.14em] text-lime" data-i18n="home_ops_tag">Operations</span>
+      <h2 class="mt-1 font-head text-2xl font-extrabold text-white" data-i18n="home_ops_h2">The staff side of the platform</h2>
+      <p class="mt-1 max-w-xl text-sm text-blue-100" data-i18n="home_ops_p">Review quote requests, issue formal quotations, update shipment statuses and manage the rates used by the pricing engine.</p>
+    </div>
+    <a href="admin/" class="btn bg-white text-navy" data-i18n="home_ops_btn">Open operations dashboard →</a>
+  </div>
+</section>
+
+
+<section class="features"><div class="container"><div class="grid g3 feat-grid">
+  <a class="feat" href="services.html#sourcing"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div><div><h4 data-i18n="f1_t">Procurement & Sourcing</h4><p data-i18n="f1_d">We find suppliers, request quotes and buy on your behalf.</p></div></a>
+  <a class="feat" href="services.html#shopping"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div><div><h4 data-i18n="f2_t">Shopping Logistics</h4><p data-i18n="f2_d">We shop in South Africa, receive, store and deliver to Mozambique.</p></div></a>
+  <a class="feat" href="services.html#freight"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div><h4 data-i18n="f3_t">Cross-Border Freight</h4><p data-i18n="f3_d">Road freight and deliveries between South Africa and Mozambique.</p></div></a>
+  <a class="feat" href="services.html#consolidation"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div><div><h4 data-i18n="f4_t">Cargo Consolidation</h4><p data-i18n="f4_d">Purchases from different suppliers combined into one shipment.</p></div></a>
+  <a class="feat" href="services.html#warehousing"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M7 21v-8h10v8"/><path d="M7 17h10"/></svg></div><div><h4 data-i18n="f5_t">Warehousing & Storage</h4><p data-i18n="f5_d">Temporary storage, receiving, stock management and dispatch.</p></div></a>
+  <a class="feat" href="services.html#customs"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></svg></div><div><h4 data-i18n="f6_t">Customs & Import Support</h4><p data-i18n="f6_d">Import documentation and customs-clearance coordination.</p></div></a>
+</div></div></section>
+
+<section class="pad" id="private"><div class="container"><div class="private-band reveal">
+  <div>
+    <span class="tag" data-i18n="pc_tag">Private client service</span>
+    <h2 data-i18n="pc_h2">For clients who expect five-star convenience</h2>
+    <p data-i18n="pc_p">You may not know Johannesburg, the suppliers, or who to trust with your purchases. That is our job. We shop, verify, consolidate, clear and deliver to your door in Mozambique while you deal with one coordinator.</p>
+    <ul class="checks">
+      <li data-i18n="pc_c1">We go where you'd rather not: suppliers and warehouses in Johannesburg</li>
+      <li data-i18n="pc_c2">Discreet handling of high-value purchases</li>
+      <li data-i18n="pc_c3">Consolidated shipments from multiple stores and suppliers</li>
+      <li data-i18n="pc_c4">Customs, insurance and delivery coordinated for you</li>
+    </ul>
+    <a class="btn btn-gold" href="https://wa.me/27717629659" target="_blank" rel="noopener" data-i18n="pc_btn">Speak to a coordinator →</a>
+  </div>
+  <aside class="private-card">
+    <h3 data-i18n="pc_card_title">One coordinator. Complete discretion.</h3>
+    <p data-i18n="pc_card_text">From your first WhatsApp message to proof of delivery, the same team owns your order.</p>
+    <ul>
+      <li data-i18n="pc_card1">Sandton &amp; Cape Town shopping</li>
+      <li data-i18n="pc_card2">Secure storage in Johannesburg</li>
+      <li data-i18n="pc_card3">Delivery throughout Mozambique</li>
+    </ul>
+  </aside>
 </div></div></section>
 
 <section class="pad"><div class="container split">
@@ -170,4 +406,6 @@
 
 <div id="footer"></div>
 <script src="assets/main.js"></script>
+<script src="assets/booking.js"></script>
+<script src="assets/tracking.js"></script>
 </body></html>

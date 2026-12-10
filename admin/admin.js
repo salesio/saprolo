@@ -149,6 +149,9 @@
           ${detail("Service", q.service_option === "collect" ? "Collect from premises" : "Deliver to warehouse")}
           ${detail("Collection address", q.collection_address)}${detail("Collection city", q.collection_city)}${detail("Collection date", q.collection_date)}${detail("Access", q.access_instructions)}
           ${detail("Warehouse", q.warehouse)}${detail("Destination", q.destination)}${detail("Delivery method", q.destination_delivery)}
+          ${detail("Delivery address", q.delivery_address ? `${q.delivery_address}, ${q.delivery_city || ""}` : "")}
+          ${detail("Recipient", [q.delivery_contact, q.delivery_phone].filter(Boolean).join(" · "))}
+          ${detail("Delivery notes", q.delivery_notes)}
           ${detail("Goods", q.goods_description)}
           ${q.shipment_type === "parcel" ? detail("Qty", q.qty) : detail("Tons", q.tons)}
           ${q.shipment_type === "parcel" ? detail("Dimensions", `${q.length_cm} × ${q.width_cm} × ${q.height_cm} cm`) : detail("Load type", q.load_type)}

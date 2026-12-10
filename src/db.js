@@ -107,6 +107,17 @@ db.exec(`
   );
 `);
 
+// Lightweight migrations for databases created by an earlier version.
+function ensureColumn(table, column, definition) {
+  const columns = db.all(`PRAGMA table_info(${table})`);
+  if (!columns.some(c => c.name === column)) db.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${definition}`);
+}
+ensureColumn("quotes", "delivery_address", "TEXT");
+ensureColumn("quotes", "delivery_city", "TEXT");
+ensureColumn("quotes", "delivery_contact", "TEXT");
+ensureColumn("quotes", "delivery_phone", "TEXT");
+ensureColumn("quotes", "delivery_notes", "TEXT");
+
 function getSetting(key) {
   const row = db.get("SELECT value FROM settings WHERE key = ?", [key]);
   if (!row) return DEFAULTS[key];

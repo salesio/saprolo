@@ -129,3 +129,10 @@
     @apply inline-block rounded-full bg-brand/10 px-2.5 py-1 text-[11px] font-bold text-brand;
   }
 }
+
+/* iOS zooms the page when a focused input is smaller than 16px. */
+@media (max-width: 640px) {
+  .field, .f input, .f select, .f textarea {
+    font-size: 16px;
+  }
+}

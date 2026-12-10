@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://salesio.github.io/saprolo/quote.html"><meta property="og:image" content="https://salesio.github.io/saprolo/assets/og-hero.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://salesio.github.io/saprolo/assets/og-hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/tailwind.css">
@@ -19,9 +19,9 @@
 
 <section class="bg-gradient-to-r from-navy to-brand py-12 text-white">
   <div class="mx-auto w-[92%] max-w-7xl">
-    <span class="mb-2 inline-flex items-center gap-2 rounded-full bg-lime/15 px-3 py-1 text-[11px] font-bold uppercase tracking-[.14em] text-lime">Freight booking</span>
-    <h1 class="font-head text-3xl font-extrabold text-white md:text-4xl">Freight Quote &amp; Booking</h1>
-    <p class="mt-2 max-w-2xl text-blue-100">Get your logistics quote, book collection and track your delivery.</p>
+    <span class="mb-2 inline-flex items-center gap-2 rounded-full bg-lime/15 px-3 py-1 text-[11px] font-bold uppercase tracking-[.14em] text-lime" data-i18n="qt_tag">Freight booking</span>
+    <h1 class="font-head text-3xl font-extrabold text-white md:text-4xl" data-i18n="qt_h1">Freight quote and booking</h1>
+    <p class="mt-2 max-w-2xl text-blue-100" data-i18n="qt_bc">Tell us about your shipment</p>
   </div>
 </section>
 
@@ -30,161 +30,173 @@
     <!-- ============ FORM ============ -->
     <div class="card p-5 shadow-card md:p-7">
       <ol id="progress" class="mb-7 grid grid-cols-5 gap-1 text-center text-[10px] font-semibold text-muted md:text-[11px]">
-        <li data-indicator="1" class="indicator"><span>1</span><b class="mt-1 block">Shipment</b></li>
-        <li data-indicator="2" class="indicator"><span>2</span><b class="mt-1 block">Service</b></li>
-        <li data-indicator="3" class="indicator"><span>3</span><b class="mt-1 block">Route</b></li>
-        <li data-indicator="4" class="indicator"><span>4</span><b class="mt-1 block">Cargo</b></li>
-        <li data-indicator="5" class="indicator"><span>5</span><b class="mt-1 block">Review</b></li>
+        <li data-indicator="1" class="indicator"><span>1</span><b class="mt-1 block" data-i18n="bk_step1">Shipment</b></li>
+        <li data-indicator="2" class="indicator"><span>2</span><b class="mt-1 block" data-i18n="bk_step2">Service</b></li>
+        <li data-indicator="3" class="indicator"><span>3</span><b class="mt-1 block" data-i18n="bk_step3">Route</b></li>
+        <li data-indicator="4" class="indicator"><span>4</span><b class="mt-1 block" data-i18n="bk_step4">Cargo</b></li>
+        <li data-indicator="5" class="indicator"><span>5</span><b class="mt-1 block" data-i18n="bk_step5">Review</b></li>
       </ol>
 
       <form id="bookingForm" novalidate>
+          <div class="sticky top-[65px] z-20 -mx-1 mb-4 flex items-center justify-between rounded-xl bg-navy px-4 py-2 text-white shadow-lg lg:hidden">
+            <span class="text-[11px] font-bold uppercase tracking-wide text-blue-200" data-i18n="est_mobile_label">Estimate</span>
+            <b id="estimateTotalMobile" class="font-head text-lg text-lime">R –</b>
+          </div>
         <!-- Step 1 -->
         <section class="wizard-step" data-step="1">
-          <p class="text-[11px] font-bold uppercase tracking-[.1em] text-green">Step 1 of 5</p>
-          <h2 class="mt-1 text-2xl font-bold">What are you shipping?</h2>
-          <p class="mt-1 text-sm text-muted">Choose the option that best describes your shipment.</p>
+          <p class="text-[11px] font-bold uppercase tracking-[.1em] text-green" data-i18n="bk_step_count1">Step 1 of 5</p>
+          <h2 class="mt-1 text-2xl font-bold" data-i18n="bk_ship_title">What are you shipping?</h2>
+          <p class="mt-1 text-sm text-muted" data-i18n="bk_ship_help">Choose the option that best describes your shipment.</p>
           <div class="mt-5 grid gap-3 sm:grid-cols-2">
             <label class="choice-card">
               <input type="radio" name="shipmentType" value="parcel" checked>
               <span class="text-2xl">▣</span>
-              <b>Parcel / Pallet (kg)</b>
-              <small>Priced by dimensions and chargeable weight</small>
+              <b data-i18n="tab_parcel">Parcel / Pallet (kg)</b>
+              <small data-i18n="bk_parcel_help">Priced by dimensions and chargeable weight</small>
             </label>
             <label class="choice-card">
               <input type="radio" name="shipmentType" value="bulk">
               <span class="text-2xl">▰</span>
-              <b>Bulk / 34t Truck (Tons)</b>
-              <small>Priced by tonnes, load and vehicle requirements</small>
+              <b data-i18n="tab_bulk">Bulk / 34t Truck (Tons)</b>
+              <small data-i18n="bk_bulk_help">Priced by tonnes, load and vehicle requirements</small>
             </label>
             <label class="choice-card opacity-50 sm:col-span-2" aria-disabled="true">
               <input type="radio" name="shipmentType" value="container" disabled>
               <span class="text-2xl">▤</span>
-              <b>Container (FCL/LCL)</b>
-              <small>Coming soon: contact us for container pricing</small>
+              <b data-i18n="book_container">Container (FCL/LCL)</b>
+              <small data-i18n="book_container_help">Coming soon: contact us for container pricing</small>
             </label>
           </div>
-          <div class="mt-6 flex justify-end"><button type="button" class="btn-primary" data-next>Continue →</button></div>
+          <div class="mt-6 flex justify-end"><button type="button" class="btn-primary" data-next data-i18n="bk_continue">Continue →</button></div>
         </section>
 
         <!-- Step 2 -->
         <section class="wizard-step" data-step="2" hidden>
-          <p class="text-[11px] font-bold uppercase tracking-[.1em] text-green">Step 2 of 5</p>
-          <h2 class="mt-1 text-2xl font-bold">How will your goods reach us?</h2>
-          <p class="mt-1 text-sm text-muted">Both options continue from the Johannesburg warehouse to your destination.</p>
+          <p class="text-[11px] font-bold uppercase tracking-[.1em] text-green" data-i18n="bk_step_count2">Step 2 of 5</p>
+          <h2 class="mt-1 text-2xl font-bold" data-i18n="bk_service_title">How will your goods reach us?</h2>
+          <p class="mt-1 text-sm text-muted" data-i18n="bk_service_help">Both options continue from the Johannesburg warehouse to Maputo.</p>
           <div class="mt-5 grid gap-3 md:grid-cols-2">
             <label class="service-card">
               <input type="radio" name="serviceOption" value="dropoff" checked>
               <span class="flex items-center justify-between"><span class="text-2xl">▣</span><span class="tick">✓</span></span>
-              <b>I'll deliver to the SAPROLO warehouse</b>
-              <small class="text-muted">You bring the goods to us in Johannesburg.</small>
-              <span class="route-mini"><i>Johannesburg warehouse</i><em>→</em><i>Maputo</i></span>
+              <b data-i18n="calc_drop">I'll deliver to the SAPROLO warehouse</b>
+              <small class="text-muted" data-i18n="book_drop_help">You bring the goods to us in Johannesburg.</small>
+              <span class="route-mini"><i data-i18n="book_route_warehouse">Johannesburg warehouse</i><em>→</em><i data-i18n="book_route_maputo">Maputo</i></span>
             </label>
             <label class="service-card">
               <input type="radio" name="serviceOption" value="collect">
               <span class="flex items-center justify-between"><span class="text-2xl">▱</span><span class="tick">✓</span></span>
-              <b>Please collect from my address</b>
-              <small class="text-muted">We pick up from your premises first.</small>
-              <span class="route-mini"><i>Your address</i><em>→</em><i>Warehouse</i><em>→</em><i>Maputo</i></span>
+              <b data-i18n="bk_collect_label">Please collect from my address</b>
+              <small class="text-muted" data-i18n="book_collect_help">We pick up from your premises first.</small>
+              <span class="route-mini"><i data-i18n="book_route_your_address">Your address</i><em>→</em><i data-i18n="book_route_warehouse_short">Warehouse</i><em>→</em><i data-i18n="book_route_maputo">Maputo</i></span>
             </label>
           </div>
-          <div class="mt-6 flex justify-between"><button type="button" class="btn-outline" data-back>← Back</button><button type="button" class="btn-primary" data-next>Continue →</button></div>
+          <div class="mt-6 flex justify-between"><button type="button" class="btn-outline" data-back data-i18n="bk_back">← Back</button><button type="button" class="btn-primary" data-next data-i18n="bk_continue">Continue →</button></div>
         </section>
 
         <!-- Step 3 -->
         <section class="wizard-step" data-step="3" hidden>
-          <p class="text-[11px] font-bold uppercase tracking-[.1em] text-green">Step 3 of 5</p>
-          <h2 class="mt-1 text-2xl font-bold">Route and collection</h2>
-          <p class="mt-1 text-sm text-muted">Tell us where the goods are and where they should go.</p>
+          <p class="text-[11px] font-bold uppercase tracking-[.1em] text-green" data-i18n="bk_step_count3">Step 3 of 5</p>
+          <h2 class="mt-1 text-2xl font-bold" data-i18n="book_route_title">Route and collection</h2>
+          <p class="mt-1 text-sm text-muted" data-i18n="book_route_help">Tell us where the goods are and where they should go.</p>
 
           <div id="collectionFields" class="mt-5 rounded-2xl border border-line bg-soft p-4" hidden>
-            <h3 class="mb-3 text-base font-bold">Collection details</h3>
+            <h3 class="mb-3 text-base font-bold" data-i18n="bk_collection_title">Collection details</h3>
             <div class="grid gap-3 sm:grid-cols-2">
-              <div><label class="field-label" for="collectionCity">Collection city</label><select id="collectionCity" name="collectionCity" class="field"></select></div>
-              <div><label class="field-label" for="collectionDate">Preferred collection date</label><input id="collectionDate" name="collectionDate" type="date" class="field"></div>
-              <div class="sm:col-span-2"><label class="field-label" for="collectionAddress">Full pickup address</label><input id="collectionAddress" name="collectionAddress" class="field" placeholder="Street, building, suburb" autocomplete="street-address"></div>
-              <div><label class="field-label" for="company">Company (optional)</label><input id="company" name="company" class="field" autocomplete="organization"></div>
-              <div><label class="field-label" for="accessInstructions">Access instructions</label><input id="accessInstructions" name="accessInstructions" class="field" placeholder="Gate code, contact at gate..."></div>
+              <div><label class="field-label" for="collectionCity" data-i18n="bk_pickup_zone">Collection city</label><select id="collectionCity" name="collectionCity" class="field"></select></div>
+              <div><label class="field-label" for="collectionDate" data-i18n="bk_collection_date">Preferred collection date</label><input id="collectionDate" name="collectionDate" type="date" class="field"></div>
+              <div class="sm:col-span-2"><label class="field-label" for="collectionAddress" data-i18n="bk_pickup_address">Full pickup address</label><input id="collectionAddress" name="collectionAddress" class="field" data-i18n-placeholder="book_ph_address" placeholder="Street, building, suburb" autocomplete="street-address"></div>
+              <div><label class="field-label" for="company" data-i18n="bk_company">Company (optional)</label><input id="company" name="company" class="field" autocomplete="organization"></div>
+              <div><label class="field-label" for="accessInstructions" data-i18n="bk_access">Access instructions</label><input id="accessInstructions" name="accessInstructions" class="field" data-i18n-placeholder="book_ph_access" placeholder="Gate code, contact at gate..."></div>
             </div>
-            <p class="mt-3 rounded-lg border-l-2 border-brand bg-white px-3 py-2 text-xs text-muted">Collection coverage is checked by SAPROLO. Distances are city-level estimates.</p>
+            <p class="mt-3 rounded-lg border-l-2 border-brand bg-white px-3 py-2 text-xs text-muted" data-i18n="bk_zone_note">Collection coverage is checked by SAPROLO. The city-level distance is an estimate only.</p>
           </div>
 
           <div class="mt-5 grid gap-3 sm:grid-cols-2">
-            <div><label class="field-label" for="warehouseDisplay">SAPROLO receiving warehouse</label><input id="warehouseDisplay" class="field bg-soft" value="Johannesburg, South Africa" readonly></div>
-            <div><label class="field-label" for="destination">Final delivery destination</label><select id="destination" name="destination" class="field"></select></div>
-            <div class="sm:col-span-2"><label class="field-label" for="destinationDelivery">Destination delivery method</label><select id="destinationDelivery" name="destinationDelivery" class="field"></select></div>
+            <div><label class="field-label" for="warehouseDisplay" data-i18n="bk_warehouse">SAPROLO receiving warehouse</label><input id="warehouseDisplay" class="field bg-soft" data-i18n-value="book_warehouse_value" value="Johannesburg, South Africa" readonly></div>
+            <div><label class="field-label" for="destination" data-i18n="bk_destination">Final delivery destination</label><select id="destination" name="destination" class="field"></select></div>
+            <div class="sm:col-span-2"><label class="field-label" for="destinationDelivery" data-i18n="bk_delivery_method">Destination delivery method</label><select id="destinationDelivery" name="destinationDelivery" class="field"></select></div>
+            <div id="deliveryFields" class="grid gap-3 rounded-2xl border border-line bg-soft p-4 sm:col-span-2 sm:grid-cols-2" hidden>
+              <h3 class="text-base font-bold sm:col-span-2" data-i18n="book_delivery_title">Delivery details</h3>
+              <div class="sm:col-span-2"><label class="field-label" for="deliveryAddress" data-i18n="book_delivery_address">Delivery address</label><input id="deliveryAddress" name="deliveryAddress" class="field" data-i18n-placeholder="book_ph_address" placeholder="Street, building, suburb" autocomplete="street-address"></div>
+              <div><label class="field-label" for="deliveryCity" data-i18n="book_delivery_city">Delivery city / area</label><input id="deliveryCity" name="deliveryCity" class="field" data-i18n-placeholder="book_ph_city" placeholder="e.g. Maputo, Matola"></div>
+              <div><label class="field-label" for="deliveryContact" data-i18n="book_delivery_contact">Recipient name (optional)</label><input id="deliveryContact" name="deliveryContact" class="field" autocomplete="name"></div>
+              <div><label class="field-label" for="deliveryPhone" data-i18n="book_delivery_phone">Recipient phone (optional)</label><input id="deliveryPhone" name="deliveryPhone" type="tel" class="field" autocomplete="tel"></div>
+              <div class="sm:col-span-2"><label class="field-label" for="deliveryNotes" data-i18n="book_delivery_notes">Delivery notes</label><input id="deliveryNotes" name="deliveryNotes" class="field" data-i18n-placeholder="book_ph_notes" placeholder="Landmark, access instructions…"></div>
+            </div>
           </div>
-          <div class="mt-4 rounded-xl bg-blue-50 px-4 py-3 text-sm"><b class="text-navy">Your route</b><div id="routeSummary" class="text-muted">SAPROLO Johannesburg warehouse → Maputo, Mozambique</div></div>
-          <div class="mt-6 flex justify-between"><button type="button" class="btn-outline" data-back>← Back</button><button type="button" class="btn-primary" data-next>Continue →</button></div>
+          <div class="mt-4 rounded-xl bg-blue-50 px-4 py-3 text-sm"><b class="text-navy" data-i18n="bk_route_label">Your route</b><div id="routeSummary" class="text-muted">SAPROLO Johannesburg warehouse → Maputo, Mozambique</div></div>
+          <div class="mt-6 flex justify-between"><button type="button" class="btn-outline" data-back data-i18n="bk_back">← Back</button><button type="button" class="btn-primary" data-next data-i18n="bk_continue">Continue →</button></div>
         </section>
 
         <!-- Step 4 -->
         <section class="wizard-step" data-step="4" hidden>
-          <p class="text-[11px] font-bold uppercase tracking-[.1em] text-green">Step 4 of 5</p>
-          <h2 class="mt-1 text-2xl font-bold">Cargo and additional services</h2>
-          <p class="mt-1 text-sm text-muted">Accurate details help SAPROLO review your shipment and prepare a formal quote.</p>
+          <p class="text-[11px] font-bold uppercase tracking-[.1em] text-green" data-i18n="bk_step_count4">Step 4 of 5</p>
+          <h2 class="mt-1 text-2xl font-bold" data-i18n="bk_cargo_title">Tell us about the cargo</h2>
+          <p class="mt-1 text-sm text-muted" data-i18n="bk_cargo_help">Accurate details help SAPROLO review the shipment and prepare a formal quote.</p>
 
-          <div class="mt-5"><label class="field-label" for="goodsDescription">Goods description</label><textarea id="goodsDescription" name="goodsDescription" rows="3" class="field" placeholder="e.g. 10 pallets of construction cement"></textarea></div>
+          <div class="mt-5"><label class="field-label" for="goodsDescription" data-i18n="bk_goods">Goods description</label><textarea id="goodsDescription" name="goodsDescription" rows="3" class="field" data-i18n-placeholder="book_goods_ph" placeholder="e.g. 10 pallets of construction cement"></textarea></div>
 
           <div id="parcelFields" class="mt-4">
             <div class="grid gap-3 sm:grid-cols-4">
-              <div><label class="field-label" for="qty">Qty</label><input id="qty" name="qty" type="number" min="1" value="1" class="field"></div>
-              <div><label class="field-label" for="lengthCm">L (cm)</label><input id="lengthCm" name="lengthCm" type="number" min="1" value="50" class="field"></div>
-              <div><label class="field-label" for="widthCm">W (cm)</label><input id="widthCm" name="widthCm" type="number" min="1" value="40" class="field"></div>
-              <div><label class="field-label" for="heightCm">H (cm)</label><input id="heightCm" name="heightCm" type="number" min="1" value="40" class="field"></div>
+              <div><label class="field-label" for="qty" data-i18n="book_items">Number of items / boxes</label><input id="qty" name="qty" type="number" min="1" value="1" class="field"></div>
+              <div><label class="field-label" for="lengthCm" data-i18n="calc_l">L (cm)</label><input id="lengthCm" name="lengthCm" type="number" min="1" placeholder="50" class="field"></div>
+              <div><label class="field-label" for="widthCm" data-i18n="calc_w">W (cm)</label><input id="widthCm" name="widthCm" type="number" min="1" placeholder="40" class="field"></div>
+              <div><label class="field-label" for="heightCm" data-i18n="calc_h">H (cm)</label><input id="heightCm" name="heightCm" type="number" min="1" placeholder="40" class="field"></div>
             </div>
             <div class="mt-3 grid gap-3 sm:grid-cols-2">
-              <div><label class="field-label" for="weightKg">Weight per item (kg)</label><input id="weightKg" name="weightKg" type="number" min="0.1" step="0.1" value="20" class="field"></div>
-              <div><label class="field-label" for="declaredValue">Goods value (R)</label><input id="declaredValue" name="declaredValue" type="number" min="0" value="5000" class="field"></div>
+              <div><label class="field-label" for="weightKg" data-i18n="book_weight_box">Weight per box (kg)</label><input id="weightKg" name="weightKg" type="number" min="0.1" step="0.1" placeholder="20" class="field"></div>
+              <div><label class="field-label" for="declaredValue" data-i18n="calc_val">Goods value (R)</label><input id="declaredValue" name="declaredValue" type="number" min="0" placeholder="5000" class="field"></div>
             </div>
-            <p class="mt-2 text-xs text-muted">Calculated total actual weight: <b id="totalWeight" class="text-navy">20 kg</b></p>
+            <p class="mt-2 text-xs text-muted"><span data-i18n="book_actual_total">Actual total:</span> <b id="totalWeight" class="text-navy">0 kg</b> · <span data-i18n="book_volumetric_total">Volumetric total:</span> <b id="volumetricWeight" class="text-navy">0 kg</b> <span>(L × W × H ÷ <span id="volumeDivisor">5000</span>)</span></p>
           </div>
 
           <div id="bulkFields" class="mt-4" hidden>
             <div class="grid gap-3 sm:grid-cols-2">
-              <div><label class="field-label" for="tons">Quantity (Tons)</label><input id="tons" name="tons" type="number" min="0.1" step="0.1" value="34" class="field"></div>
-              <div><label class="field-label" for="loadType">Load / vehicle type</label><select id="loadType" name="loadType" class="field"><option value="">Select for review</option><option>Side tipper</option><option>Flatbed</option><option>Tautliner</option><option>Other / advise</option></select></div>
-              <div><label class="field-label" for="cargoType">Commodity</label><select id="cargoType" name="cargoType" class="field"><option value="coal">Coal / Chrome / Minerals</option><option value="agri">Beans / Grain / Agri (Backhaul)</option><option value="const">Construction / Steel / Cement</option></select></div>
-              <div><label class="field-label" for="declaredValueBulk">Goods value (R)</label><input id="declaredValueBulk" name="declaredValueBulk" type="number" min="0" value="0" class="field"></div>
+              <div><label class="field-label" for="tons" data-i18n="calc_tons">Quantity (Tons)</label><input id="tons" name="tons" type="number" min="0.1" step="0.1" placeholder="34" class="field"></div>
+              <div><label class="field-label" for="loadType" data-i18n="bk_load_type">Load / vehicle type</label><select id="loadType" name="loadType" class="field"><option value="" data-i18n="book_select_review">Select for review</option><option data-i18n="book_side_tipper">Side tipper</option><option data-i18n="book_flatbed">Flatbed</option><option data-i18n="book_tautliner">Tautliner</option><option data-i18n="book_other_advise">Other / advise</option></select></div>
+              <div><label class="field-label" for="cargoType" data-i18n="calc_cargo">Commodity</label><select id="cargoType" name="cargoType" class="field"><option value="coal" data-i18n="cg_coal">Coal / Chrome / Minerals</option><option value="agri" data-i18n="cg_agri">Beans / Grain / Agri (Backhaul)</option><option value="const" data-i18n="cg_const">Construction / Steel / Cement</option></select></div>
+              <div><label class="field-label" for="declaredValueBulk" data-i18n="calc_val">Goods value (R)</label><input id="declaredValueBulk" name="declaredValueBulk" type="number" min="0" value="0" class="field"></div>
             </div>
             <div class="mt-3 flex flex-wrap gap-3">
-              <label class="chip"><input type="checkbox" name="loadingRequired"> Loading assistance</label>
-              <label class="chip"><input type="checkbox" name="offloadingRequired"> Offloading assistance</label>
-              <label class="chip"><input type="checkbox" name="clientSuppliesDiesel" checked> Client supplies diesel (Net)</label>
-              <label class="chip"><input type="checkbox" name="backhaul"> Backhaul rate</label>
+              <label class="chip"><input type="checkbox" name="loadingRequired"> <span data-i18n="bk_loading">Loading assistance required</span></label>
+              <label class="chip"><input type="checkbox" name="offloadingRequired"> <span data-i18n="bk_offloading">Offloading assistance required</span></label>
+              <label class="chip"><input type="checkbox" name="clientSuppliesDiesel" checked> <span data-i18n="calc_diesel">Client supplies diesel (Net)</span></label>
+              <label class="chip"><input type="checkbox" name="backhaul"> <span data-i18n="calc_backhaul">Backhaul rate</span></label>
             </div>
-            <div class="mt-3"><label class="field-label" for="specialHandling">Special handling or vehicle requirements</label><textarea id="specialHandling" name="specialHandling" rows="2" class="field"></textarea></div>
+            <div class="mt-3"><label class="field-label" for="specialHandling" data-i18n="bk_special_handling">Special handling or vehicle requirements</label><textarea id="specialHandling" name="specialHandling" rows="2" class="field"></textarea></div>
           </div>
 
           <div class="mt-5 grid gap-3 sm:grid-cols-3">
-            <label class="chip justify-between"><span>⚡ Express</span><input type="checkbox" name="express"></label>
-            <label class="chip justify-between"><span>🍷 Fragile</span><input type="checkbox" name="fragile"></label>
-            <label class="chip justify-between"><span>🛡 Insurance</span><input type="checkbox" name="insurance" checked></label>
+            <label class="chip justify-between"><span>⚡ <span data-i18n="calc_exp">Express</span></span><input type="checkbox" name="express"></label>
+            <label class="chip justify-between"><span>🍷 <span data-i18n="calc_frag">Fragile</span></span><input type="checkbox" name="fragile"></label>
+            <label class="chip justify-between"><span>🛡 <span data-i18n="calc_ins">Insurance</span></span><input type="checkbox" name="insurance" checked></label>
           </div>
-          <p class="mt-2 text-xs text-muted">Optional services are subject to availability and SAPROLO confirmation.</p>
+          <p class="mt-2 text-xs text-muted" data-i18n="bk_extras_help">Optional services and related fees are subject to availability and SAPROLO confirmation.</p>
 
-          <div class="mt-6 flex justify-between"><button type="button" class="btn-outline" data-back>← Back</button><button type="button" class="btn-primary" data-next>Continue →</button></div>
+          <div class="mt-6 flex justify-between"><button type="button" class="btn-outline" data-back data-i18n="bk_back">← Back</button><button type="button" class="btn-primary" data-next data-i18n="bk_continue">Continue →</button></div>
         </section>
 
         <!-- Step 5 -->
         <section class="wizard-step" data-step="5" hidden>
-          <p class="text-[11px] font-bold uppercase tracking-[.1em] text-green">Step 5 of 5</p>
-          <h2 class="mt-1 text-2xl font-bold">Review and send your request</h2>
-          <p class="mt-1 text-sm text-muted">Check your route, cargo and estimate. SAPROLO will confirm a formal quotation.</p>
+          <p class="text-[11px] font-bold uppercase tracking-[.1em] text-green" data-i18n="bk_step_count5">Step 5 of 5</p>
+          <h2 class="mt-1 text-2xl font-bold" data-i18n="bk_review_title">Review and send your request</h2>
+          <p class="mt-1 text-sm text-muted" data-i18n="bk_review_help">Check your route, cargo and estimate. SAPROLO will review the request and confirm a formal quote.</p>
 
           <div id="reviewBox" class="mt-5 rounded-2xl border border-line bg-soft p-4 text-sm"></div>
 
           <div class="mt-5 grid gap-3 sm:grid-cols-2">
-            <div><label class="field-label" for="contactName">Your name</label><input id="contactName" name="contactName" class="field" autocomplete="name"></div>
-            <div><label class="field-label" for="contactPhone">Phone</label><input id="contactPhone" name="contactPhone" type="tel" class="field" autocomplete="tel"></div>
-            <div class="sm:col-span-2"><label class="field-label" for="contactEmail">Email</label><input id="contactEmail" name="contactEmail" type="email" class="field" autocomplete="email"></div>
+            <div><label class="field-label" for="contactName" data-i18n="bk_customer_name">Your name</label><input id="contactName" name="contactName" class="field" autocomplete="name"></div>
+            <div><label class="field-label" for="contactPhone" data-i18n="cf_phone">Phone</label><input id="contactPhone" name="contactPhone" type="tel" class="field" autocomplete="tel"></div>
+            <div class="sm:col-span-2"><label class="field-label" for="contactEmail" data-i18n="cf_email">Email</label><input id="contactEmail" name="contactEmail" type="email" class="field" autocomplete="email"></div>
           </div>
           <label class="mt-4 flex items-start gap-3 rounded-xl border border-line p-3 text-sm">
             <input type="checkbox" id="cargoDeclaration" name="cargoDeclaration" class="mt-1 accent-green">
-            <span>I have described the goods accurately and understand restricted goods may need review.</span>
+            <span data-i18n="bk_declaration">I have described the goods accurately and understand restricted goods may need review.</span>
           </label>
-          <p class="mt-3 rounded-lg border-l-2 border-brand bg-blue-50 px-3 py-2 text-xs text-muted">Submitting sends your request to SAPROLO. You will receive an email acknowledgement with your reference number. The estimate is indicative until SAPROLO reviews the shipment.</p>
+          <p class="mt-3 rounded-lg border-l-2 border-brand bg-blue-50 px-3 py-2 text-xs text-muted" data-i18n="book_notice">Submitting sends your request to SAPROLO. You will receive an email acknowledgement with your reference number. The estimate is indicative until SAPROLO reviews the shipment.</p>
 
-          <div class="mt-6 flex justify-between"><button type="button" class="btn-outline" data-back>← Back</button><button type="submit" class="btn-primary">Send quote request →</button></div>
+          <div class="mt-6 flex justify-between"><button type="button" class="btn-outline" data-back data-i18n="bk_back">← Back</button><button type="submit" class="btn-primary" data-i18n="book_send">Send quote request →</button></div>
         </section>
 
         <section id="bookingConfirmation" class="hidden rounded-2xl border border-green/30 bg-green/10 p-6" aria-live="polite"></section>
@@ -195,22 +207,22 @@
     <aside class="space-y-4 lg:sticky lg:top-24 lg:self-start">
       <div class="overflow-hidden rounded-2xl bg-gradient-to-br from-navy to-brand text-white shadow-card">
         <div class="border-b border-white/15 px-5 py-4">
-          <h2 class="font-head text-lg font-bold text-white">Indicative estimate</h2>
-          <p class="text-xs text-blue-200">Updates as you fill in the form</p>
+          <h2 class="font-head text-lg font-bold text-white" data-i18n="est_title">Indicative estimate</h2>
+          <p class="text-xs text-blue-200" data-i18n="est_sub">Updates as you fill in the form</p>
         </div>
         <div class="px-5 py-4">
           <dl id="estimateLines" class="grid grid-cols-[1fr_auto] gap-x-3 gap-y-2 text-sm text-blue-100"></dl>
           <div class="mt-4 flex items-end justify-between border-t border-white/20 pt-4">
-            <div><small class="text-blue-200">Estimated subtotal</small><div id="estimateTotal" class="font-head text-2xl font-extrabold text-lime">R 0.00</div></div>
+            <div><small class="text-blue-200" data-i18n="est_subtotal">Estimated subtotal</small><div id="estimateTotal" class="font-head text-2xl font-extrabold text-lime">R 0.00</div></div>
             <div class="text-right text-xs text-blue-200"><div id="estimateTransit">–</div><div id="estimateDistance">–</div></div>
           </div>
-          <p class="mt-4 text-[11px] leading-relaxed text-blue-200">Indicative only. Pending line items are excluded. VAT, import duties and customs charges are excluded. SAPROLO must confirm the final price.</p>
+          <p class="mt-4 text-[11px] leading-relaxed text-blue-200" data-i18n="est_note">Indicative only. Pending line items are excluded. VAT, import duties and customs charges are excluded. SAPROLO must confirm the final price.</p>
         </div>
       </div>
       <div class="card p-4 text-xs text-muted">
-        <b class="text-navy">Two service options</b>
-        <p class="mt-1"><b>Option A:</b> Johannesburg warehouse → Maputo.</p>
-        <p class="mt-1"><b>Option B:</b> Your address → Johannesburg warehouse → Maputo. Collection is priced as a separate leg.</p>
+        <b class="text-navy" data-i18n="est_option_title">Two service options</b>
+        <p class="mt-1" data-i18n="est_option_a">Option A: Johannesburg warehouse → Maputo.</p>
+        <p class="mt-1" data-i18n="est_option_b">Option B: Your address → Johannesburg warehouse → Maputo. Collection is priced separately.</p>
       </div>
     </aside>
   </div>
