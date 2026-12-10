@@ -802,6 +802,14 @@ document.getElementById("footer").outerHTML = `
   <div class="bottom"><span>© ${new Date().getFullYear()} SAPROLO Procurement & Logistics. <span data-i18n="ft_rights">All rights reserved.</span></span><span><span data-i18n="ft_pow">Powered by</span> <b>Clapsa</b> · <span data-i18n="ft_made">Made by</span> <a href="https://salesio.github.io/portifolio/" target="_blank" rel="noopener"><b style="color:#d8ff3e">Salésio Machava</b></a></span></div>
 </div></footer>`;
 
+// Keep the phone action bar out of the first screen, then show it on scroll.
+const mobileBar = document.querySelector(".mobile-bar");
+if (mobileBar) {
+  const updateMobileBar = () => mobileBar.classList.toggle("bar-hidden", scrollY < 240);
+  addEventListener("scroll", updateMobileBar, { passive: true });
+  updateMobileBar();
+}
+
 // Rotating hero word
 const rot = document.getElementById("rot");
 let rotIdx = 0;
