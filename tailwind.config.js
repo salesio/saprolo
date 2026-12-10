@@ -9,6 +9,10 @@ module.exports = {
     "./assets/tracking.js",
     "./admin/**/*.js"
   ],
+  corePlugins: {
+    // SAPROLO defines its own centered .container in assets/style.css
+    container: false
+  },
   theme: {
     extend: {
       colors: {

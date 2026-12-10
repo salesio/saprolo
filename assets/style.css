@@ -10,7 +10,7 @@ body{font-family:"Poppins",system-ui,sans-serif;color:var(--ink);background:var(
 h1,h2,h3,h4{font-family:"Plus Jakarta Sans",sans-serif;line-height:1.15;color:var(--navy)}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
-.container{width:min(1260px,92%);margin:auto}
+.container{width:min(1260px,calc(100% - 3rem));margin:auto}
 .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.6rem;border-radius:50px;font-weight:600;border:0;cursor:pointer;transition:.25s;font-size:.95rem}
 .btn-primary{background:var(--grad);color:#fff;box-shadow:0 10px 25px -10px var(--blue)}
 .btn-primary:hover{transform:translateY(-2px);filter:brightness(1.08)}
@@ -331,7 +331,6 @@ section[id]{scroll-margin-top:96px}
   .feat-grid .feat:nth-child(n+3){border-top:1px solid var(--line)}
 }
 @media(max-width:760px){
-  .container{width:min(1260px,94%)}
   section.pad{padding:3.2rem 0}
   .topbar{font-size:.72rem}
   .topbar .container{padding:.4rem 0;gap:.4rem}
