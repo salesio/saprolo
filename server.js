@@ -22,6 +22,7 @@ const { sendMail } = require("./src/mailer");
 const { upsertCustomer } = require("./src/customers");
 const { normalizeLines } = require("./src/quote-lines");
 const { quotePdf } = require("./src/quote-pdf");
+const { canTransition } = require("./src/shipment");
 
 const app = express();
 const ROOT = __dirname;
@@ -105,6 +106,52 @@ const money = n => `R ${Number(n || 0).toLocaleString("en-ZA", { minimumFraction
 
 const baseUrl = req => process.env.PUBLIC_URL || `${req.headers["x-forwarded-proto"] || req.protocol}://${req.get("host")}`;
 const parseLines = value => { try { return value ? JSON.parse(value) : null; } catch { return null; } };
+
+function ensureShipment(quoteId) {
+  let shipment = db.get("SELECT * FROM shipments WHERE quote_id = ?", [quoteId]);
+  if (!shipment) {
+    const info = db.run("INSERT INTO shipments (quote_id) VALUES (?)", [quoteId]);
+    shipment = db.get("SELECT * FROM shipments WHERE id = ?", [Number(info.lastInsertRowid)]);
+  }
+  return shipment;
+}
+
+function recordMilestone(req, quote, status, note, notify) {
+  const shipment = ensureShipment(quote.id);
+  if (!canTransition(shipment.status, status)) {
+    const error = new Error(`Cannot move the shipment from "${shipment.status}" to "${status}".`);
+    error.statusCode = 400;
+    throw error;
+  }
+  if (!getSetting("statuses").some(s => s.key === status)) {
+    const error = new Error("Unknown status.");
+    error.statusCode = 400;
+    throw error;
+  }
+  db.run(
+    `UPDATE shipments SET status = ?,
+       dispatched_at = CASE WHEN ? = 'in_transit' AND dispatched_at IS NULL THEN CURRENT_TIMESTAMP ELSE dispatched_at END,
+       delivered_at = CASE WHEN ? = 'delivered' AND delivered_at IS NULL THEN CURRENT_TIMESTAMP ELSE delivered_at END,
+       exception_reason = CASE WHEN ? = 'on_hold' THEN ? ELSE exception_reason END,
+       updated_at = CURRENT_TIMESTAMP WHERE id = ?`,
+    [status, status, status, status, text(req.body?.reason, 500) || null, shipment.id]
+  );
+  db.run("UPDATE quotes SET status = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?", [status, quote.id]);
+  const label = getSetting("statuses").find(s => s.key === status)?.label || status;
+  db.run("INSERT INTO quote_events (quote_id, status, note, created_by) VALUES (?, ?, ?, ?)", [
+    quote.id, status, text(note, 1000) || label, req.user?.email || "system"
+  ]);
+  audit(req, "shipment.milestone", "quote", quote.id, { from: shipment.status, to: status, note: text(note, 300) || undefined });
+  if (notify) {
+    const customerMessage = getSetting("statuses").find(s => s.key === status)?.customer || label;
+    sendMail({
+      to: quote.contact_email,
+      subject: `SAPROLO update for ${quote.reference}: ${label}`,
+      text: `Hi ${quote.contact_name},\n\n${customerMessage}\n${note ? `\n${note}\n` : ""}\nReference: ${quote.reference}\n\nSAPROLO Procurement & Logistics`
+    }).catch(err => console.error("mail error", err));
+  }
+  return db.get("SELECT * FROM shipments WHERE id = ?", [shipment.id]);
+}
 
 function audit(req, action, entity, entityId, details) {
   const actor = req.user?.email || details?.actor || "system";
@@ -406,7 +453,14 @@ app.get("/api/admin/stats", requireAuth, (req, res) => {
             COALESCE(SUM(estimate_total), 0) AS estimated_value
        FROM quotes`
   );
-  res.json({ byStatus, ...totals });
+  const operations = db.get(
+    `SELECT COALESCE(SUM(CASE WHEN status = 'collection_scheduled' THEN 1 ELSE 0 END), 0) AS collections_scheduled,
+            COALESCE(SUM(CASE WHEN status = 'in_transit' THEN 1 ELSE 0 END), 0) AS in_transit,
+            COALESCE(SUM(CASE WHEN status = 'on_hold' THEN 1 ELSE 0 END), 0) AS exceptions,
+            COALESCE(SUM(CASE WHEN status = 'delivered' THEN 1 ELSE 0 END), 0) AS delivered
+       FROM quotes`
+  );
+  res.json({ byStatus, ...totals, operations });
 });
 
 app.get("/api/admin/quotes", requireAuth, (req, res) => {
@@ -439,8 +493,12 @@ app.get("/api/admin/quotes/:id", requireAuth, (req, res) => {
   const customer = quote.customer_id ? db.get("SELECT id, name, company, email, phone FROM customers WHERE id = ?", [quote.customer_id]) : null;
   const versions = db.all("SELECT id, version, subtotal, total, note, created_by, created_at FROM quote_versions WHERE quote_id = ? ORDER BY version DESC", [quote.id]);
   quote.quote_lines = parseLines(quote.quote_lines);
+  const shipment = db.get("SELECT * FROM shipments WHERE quote_id = ?", [quote.id]);
+  const jobs = db.all("SELECT * FROM jobs WHERE quote_id = ? ORDER BY id DESC", [quote.id]);
+  const vehicles = db.all("SELECT * FROM vehicles WHERE active = 1 ORDER BY name");
+  const drivers = db.all("SELECT * FROM drivers WHERE active = 1 ORDER BY name");
   res.json({
-    quote, events, statuses: getSetting("statuses"), documents, users, customer, versions,
+    quote, events, statuses: getSetting("statuses"), documents, users, customer, versions, shipment, jobs, vehicles, drivers,
     acceptUrl: quote.accept_token ? `${baseUrl(req)}/accept.html?token=${quote.accept_token}` : null
   });
 });
@@ -650,6 +708,189 @@ app.patch("/api/admin/password", requireAuth, (req, res) => {
   db.run("DELETE FROM sessions WHERE user_id = ?", [user.id]);
   res.clearCookie(SESSION_COOKIE, { path: "/" });
   res.json({ ok: true, message: "Password changed. Please sign in again." });
+});
+
+// ---------------- Shipment operations ----------------
+app.patch("/api/admin/quotes/:id/shipment", requireRole("operations", "warehouse"), (req, res) => {
+  const id = Number(req.params.id);
+  const quote = db.get("SELECT * FROM quotes WHERE id = ?", [id]);
+  if (!quote) return res.status(404).json({ error: "Not found." });
+  const shipment = ensureShipment(id);
+  const b = req.body || {};
+  const numberOrNull = value => value === "" || value == null ? null : Number(value);
+  const vehicleId = b.vehicleId !== undefined ? numberOrNull(b.vehicleId) : shipment.vehicle_id;
+  const driverId = b.driverId !== undefined ? numberOrNull(b.driverId) : shipment.driver_id;
+  if (vehicleId != null && !db.get("SELECT 1 FROM vehicles WHERE id = ?", [vehicleId])) return res.status(400).json({ error: "Vehicle not found." });
+  if (driverId != null && !db.get("SELECT 1 FROM drivers WHERE id = ?", [driverId])) return res.status(400).json({ error: "Driver not found." });
+  const next = {
+    vehicle_id: vehicleId,
+    driver_id: driverId,
+    seal_no: b.sealNo !== undefined ? (text(b.sealNo, 80) || null) : shipment.seal_no,
+    storage_location: b.storageLocation !== undefined ? (text(b.storageLocation, 120) || null) : shipment.storage_location,
+    received_weight_kg: b.receivedWeightKg !== undefined ? numberOrNull(b.receivedWeightKg) : shipment.received_weight_kg,
+    received_dimensions: b.receivedDimensions !== undefined ? (text(b.receivedDimensions, 120) || null) : shipment.received_dimensions,
+    discrepancy_note: b.discrepancyNote !== undefined ? (text(b.discrepancyNote, 1000) || null) : shipment.discrepancy_note,
+    pod_receiver: b.podReceiver !== undefined ? (text(b.podReceiver, 160) || null) : shipment.pod_receiver,
+    pod_signature: b.podSignature !== undefined ? (text(b.podSignature, 160) || null) : shipment.pod_signature,
+    pod_notes: b.podNotes !== undefined ? (text(b.podNotes, 1000) || null) : shipment.pod_notes,
+    exception_reason: b.exceptionReason !== undefined ? (text(b.exceptionReason, 500) || null) : shipment.exception_reason
+  };
+  db.run(
+    `UPDATE shipments SET vehicle_id = ?, driver_id = ?, seal_no = ?, storage_location = ?, received_weight_kg = ?,
+     received_dimensions = ?, discrepancy_note = ?, pod_receiver = ?, pod_signature = ?, pod_notes = ?,
+     exception_reason = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?`,
+    [next.vehicle_id, next.driver_id, next.seal_no, next.storage_location, next.received_weight_kg,
+      next.received_dimensions, next.discrepancy_note, next.pod_receiver, next.pod_signature, next.pod_notes,
+      next.exception_reason, shipment.id]
+  );
+  audit(req, "shipment.update", "quote", id, { fields: Object.keys(b) });
+  res.json({ ok: true, shipment: db.get("SELECT * FROM shipments WHERE id = ?", [shipment.id]) });
+});
+
+app.post("/api/admin/quotes/:id/collection", requireRole("operations"), (req, res) => {
+  const id = Number(req.params.id);
+  const quote = db.get("SELECT * FROM quotes WHERE id = ?", [id]);
+  if (!quote) return res.status(404).json({ error: "Not found." });
+  const scheduledDate = text(req.body?.scheduledDate, 20);
+  if (!scheduledDate) return res.status(400).json({ error: "A collection date is required." });
+  const shipment = ensureShipment(id);
+  const driverId = req.body?.driverId ? Number(req.body.driverId) : null;
+  const vehicleId = req.body?.vehicleId ? Number(req.body.vehicleId) : null;
+  if (driverId && !db.get("SELECT 1 FROM drivers WHERE id = ?", [driverId])) return res.status(400).json({ error: "Driver not found." });
+  if (vehicleId && !db.get("SELECT 1 FROM vehicles WHERE id = ?", [vehicleId])) return res.status(400).json({ error: "Vehicle not found." });
+  const info = db.run(
+    `INSERT INTO jobs (quote_id, shipment_id, type, status, scheduled_date, window, address, city, contact, phone, driver_id, vehicle_id, notes)
+     VALUES (?, ?, 'collection', 'scheduled', ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    [id, shipment.id, scheduledDate, text(req.body?.window, 60) || null,
+      text(req.body?.address, 300) || quote.collection_address || null,
+      text(req.body?.city, 120) || quote.collection_city || null,
+      quote.contact_name, quote.contact_phone, driverId, vehicleId, text(req.body?.notes, 500) || null]
+  );
+  try {
+    recordMilestone(req, quote, "collection_scheduled", `Collection scheduled for ${scheduledDate}.`, Boolean(req.body?.notify));
+  } catch (err) {
+    db.run("DELETE FROM jobs WHERE id = ?", [Number(info.lastInsertRowid)]);
+    return res.status(err.statusCode || 500).json({ error: err.message });
+  }
+  res.status(201).json({ ok: true, job: db.get("SELECT * FROM jobs WHERE id = ?", [Number(info.lastInsertRowid)]) });
+});
+
+app.patch("/api/admin/jobs/:id", requireRole("operations", "warehouse"), (req, res) => {
+  const job = db.get("SELECT * FROM jobs WHERE id = ?", [Number(req.params.id)]);
+  if (!job) return res.status(404).json({ error: "Job not found." });
+  const statuses = ["pending", "scheduled", "en_route", "completed", "cancelled"];
+  const status = req.body?.status != null ? text(req.body.status, 30) : job.status;
+  if (!statuses.includes(status)) return res.status(400).json({ error: "Unknown job status." });
+  const notes = req.body?.notes != null ? text(req.body.notes, 1000) : job.notes;
+  const driverId = req.body?.driverId !== undefined ? (req.body.driverId ? Number(req.body.driverId) : null) : job.driver_id;
+  const vehicleId = req.body?.vehicleId !== undefined ? (req.body.vehicleId ? Number(req.body.vehicleId) : null) : job.vehicle_id;
+  db.run(
+    `UPDATE jobs SET status = ?, notes = ?, driver_id = ?, vehicle_id = ?,
+     completed_at = CASE WHEN ? = 'completed' THEN CURRENT_TIMESTAMP ELSE completed_at END,
+     updated_at = CURRENT_TIMESTAMP WHERE id = ?`,
+    [status, notes, driverId, vehicleId, status, job.id]
+  );
+  if (status === "completed" && job.status !== "completed" && job.type === "collection") {
+    const quote = db.get("SELECT * FROM quotes WHERE id = ?", [job.quote_id]);
+    try {
+      recordMilestone(req, quote, "collected", "Goods collected from the customer.", Boolean(req.body?.notify));
+    } catch (err) {
+      return res.status(err.statusCode || 500).json({ error: err.message });
+    }
+  }
+  audit(req, "job.update", "job", job.id, { status, quoteId: job.quote_id });
+  res.json({ ok: true, job: db.get("SELECT * FROM jobs WHERE id = ?", [job.id]) });
+});
+
+app.post("/api/admin/quotes/:id/milestone", requireRole("operations", "warehouse"), (req, res) => {
+  const quote = db.get("SELECT * FROM quotes WHERE id = ?", [Number(req.params.id)]);
+  if (!quote) return res.status(404).json({ error: "Not found." });
+  const status = text(req.body?.status, 40);
+  if (status === "delivered") {
+    const shipment = ensureShipment(quote.id);
+    if (!shipment.pod_receiver) return res.status(400).json({ error: "Capture proof of delivery before marking delivered." });
+  }
+  try {
+    const shipment = recordMilestone(req, quote, status, text(req.body?.note, 1000), Boolean(req.body?.notify));
+    res.json({ ok: true, shipment, quote: db.get("SELECT id, status FROM quotes WHERE id = ?", [quote.id]) });
+  } catch (err) {
+    res.status(err.statusCode || 500).json({ error: err.message });
+  }
+});
+
+app.post("/api/admin/quotes/:id/deliver", requireRole("operations"), (req, res) => {
+  const quote = db.get("SELECT * FROM quotes WHERE id = ?", [Number(req.params.id)]);
+  if (!quote) return res.status(404).json({ error: "Not found." });
+  const receiver = text(req.body?.podReceiver, 160);
+  if (!receiver) return res.status(400).json({ error: "The receiver's name is required." });
+  const shipment = ensureShipment(quote.id);
+  db.run(
+    `UPDATE shipments SET pod_receiver = ?, pod_signature = ?, pod_notes = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?`,
+    [receiver, text(req.body?.podSignature, 160) || null, text(req.body?.podNotes, 1000) || null, shipment.id]
+  );
+  try {
+    recordMilestone(req, quote, "delivered", text(req.body?.note, 1000) || `Delivered to ${receiver}.`, Boolean(req.body?.notify));
+    res.json({ ok: true, shipment: db.get("SELECT * FROM shipments WHERE id = ?", [shipment.id]) });
+  } catch (err) {
+    res.status(err.statusCode || 500).json({ error: err.message });
+  }
+});
+
+// ---------------- Fleet ----------------
+app.get("/api/admin/fleet", requireAuth, (req, res) => {
+  res.json({
+    vehicles: db.all("SELECT * FROM vehicles ORDER BY active DESC, name"),
+    drivers: db.all("SELECT * FROM drivers ORDER BY active DESC, name")
+  });
+});
+
+app.post("/api/admin/fleet/vehicles", requireRole(), (req, res) => {
+  const name = text(req.body?.name, 120);
+  if (!name) return res.status(400).json({ error: "Vehicle name is required." });
+  const info = db.run("INSERT INTO vehicles (name, plate, type, capacity_tons) VALUES (?, ?, ?, ?)", [
+    name, text(req.body?.plate, 30) || null, text(req.body?.type, 60) || null, Number(req.body?.capacityTons) || null
+  ]);
+  audit(req, "fleet.vehicle.create", "vehicle", info.lastInsertRowid, { name });
+  res.status(201).json({ ok: true, id: Number(info.lastInsertRowid) });
+});
+
+app.patch("/api/admin/fleet/vehicles/:id", requireRole(), (req, res) => {
+  const vehicle = db.get("SELECT * FROM vehicles WHERE id = ?", [Number(req.params.id)]);
+  if (!vehicle) return res.status(404).json({ error: "Vehicle not found." });
+  db.run("UPDATE vehicles SET name = ?, plate = ?, type = ?, capacity_tons = ?, active = ? WHERE id = ?", [
+    req.body?.name != null ? text(req.body.name, 120) : vehicle.name,
+    req.body?.plate != null ? (text(req.body.plate, 30) || null) : vehicle.plate,
+    req.body?.type != null ? (text(req.body.type, 60) || null) : vehicle.type,
+    req.body?.capacityTons != null ? (Number(req.body.capacityTons) || null) : vehicle.capacity_tons,
+    req.body?.active != null ? bool(req.body.active) : vehicle.active,
+    vehicle.id
+  ]);
+  audit(req, "fleet.vehicle.update", "vehicle", vehicle.id, { fields: Object.keys(req.body || {}) });
+  res.json({ ok: true });
+});
+
+app.post("/api/admin/fleet/drivers", requireRole(), (req, res) => {
+  const name = text(req.body?.name, 120);
+  if (!name) return res.status(400).json({ error: "Driver name is required." });
+  const info = db.run("INSERT INTO drivers (name, phone, license) VALUES (?, ?, ?)", [
+    name, text(req.body?.phone, 40) || null, text(req.body?.license, 60) || null
+  ]);
+  audit(req, "fleet.driver.create", "driver", info.lastInsertRowid, { name });
+  res.status(201).json({ ok: true, id: Number(info.lastInsertRowid) });
+});
+
+app.patch("/api/admin/fleet/drivers/:id", requireRole(), (req, res) => {
+  const driver = db.get("SELECT * FROM drivers WHERE id = ?", [Number(req.params.id)]);
+  if (!driver) return res.status(404).json({ error: "Driver not found." });
+  db.run("UPDATE drivers SET name = ?, phone = ?, license = ?, active = ? WHERE id = ?", [
+    req.body?.name != null ? text(req.body.name, 120) : driver.name,
+    req.body?.phone != null ? (text(req.body.phone, 40) || null) : driver.phone,
+    req.body?.license != null ? (text(req.body.license, 60) || null) : driver.license,
+    req.body?.active != null ? bool(req.body.active) : driver.active,
+    driver.id
+  ]);
+  audit(req, "fleet.driver.update", "driver", driver.id, { fields: Object.keys(req.body || {}) });
+  res.json({ ok: true });
 });
 
 // ---------------- Staff & roles ----------------

@@ -146,6 +146,68 @@ db.exec(`
 
   CREATE INDEX IF NOT EXISTS idx_audit_created ON audit_log(created_at);
   CREATE INDEX IF NOT EXISTS idx_quote_versions_quote ON quote_versions(quote_id);
+
+  CREATE TABLE IF NOT EXISTS shipments (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    quote_id INTEGER UNIQUE NOT NULL,
+    status TEXT NOT NULL DEFAULT 'pending',
+    vehicle_id INTEGER,
+    driver_id INTEGER,
+    seal_no TEXT,
+    storage_location TEXT,
+    received_weight_kg REAL,
+    received_dimensions TEXT,
+    discrepancy_note TEXT,
+    dispatched_at TEXT,
+    delivered_at TEXT,
+    pod_receiver TEXT,
+    pod_signature TEXT,
+    pod_notes TEXT,
+    exception_reason TEXT,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (quote_id) REFERENCES quotes(id) ON DELETE CASCADE
+  );
+
+  CREATE TABLE IF NOT EXISTS jobs (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    quote_id INTEGER NOT NULL,
+    shipment_id INTEGER,
+    type TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'pending',
+    scheduled_date TEXT,
+    window TEXT,
+    address TEXT,
+    city TEXT,
+    contact TEXT,
+    phone TEXT,
+    driver_id INTEGER,
+    vehicle_id INTEGER,
+    notes TEXT,
+    completed_at TEXT,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (quote_id) REFERENCES quotes(id) ON DELETE CASCADE
+  );
+
+  CREATE TABLE IF NOT EXISTS vehicles (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    plate TEXT,
+    type TEXT,
+    capacity_tons REAL,
+    active INTEGER NOT NULL DEFAULT 1,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+  );
+
+  CREATE TABLE IF NOT EXISTS drivers (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    phone TEXT,
+    license TEXT,
+    active INTEGER NOT NULL DEFAULT 1,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+  );
 `);
 
 // Lightweight migrations for databases created by an earlier version.

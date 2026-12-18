@@ -124,6 +124,9 @@ Admin (session cookie):
 - `GET /api/admin/documents/:id/download`, `DELETE /api/admin/documents/:id`
 - `PATCH /api/admin/quotes/:id/quote`, `GET /api/admin/quotes/:id/quote.pdf`, `POST /api/admin/quotes/:id/send-quote`
 - `GET /api/public/quotes/:token`, `POST /api/public/quotes/:token/respond`
+- `PATCH /api/admin/quotes/:id/shipment`, `POST /api/admin/quotes/:id/collection`, `POST /api/admin/quotes/:id/milestone`, `POST /api/admin/quotes/:id/deliver`
+- `PATCH /api/admin/jobs/:id`
+- `GET /api/admin/fleet`, `POST/PATCH /api/admin/fleet/vehicles`, `POST/PATCH /api/admin/fleet/drivers`
 - `GET /api/admin/settings`, `PUT /api/admin/settings`
 - `PATCH /api/admin/password`
 
@@ -135,6 +138,8 @@ Admin (session cookie):
 - **Documents:** upload PDF/images/Office/text files (max 10 MB) against a request, mark internal or customer-visible, download or delete. Files are stored in `data/uploads`, outside the public web root.
 - **Audit log:** logins, quote updates, settings changes, user changes and document activity.
 - **Users:** create staff accounts, change roles, deactivate accounts, reset passwords. At least one active admin is always enforced.
+- **Fulfilment:** collection job scheduling with driver/vehicle, collection completion, warehouse receiving (weight, dimensions, storage location, discrepancies), dispatch details (vehicle, driver, seal), milestone updates, exception handling and proof of delivery (receiver, signature, notes, uploaded POD documents).
+- **Fleet:** vehicles and drivers with active/inactive management, used by collection and dispatch jobs.
 
 ## Data model
 
@@ -166,7 +171,7 @@ benchmark scaling, backhaul discount and insurance minimum.
 
 - Phase 2 – customer quote tool ✅; admin quote desk with versions, PDF and online acceptance ✅
 - Phase 3 – admin dashboard, quote desk, customers, documents, RBAC, audit log, rate settings ✅ (foundation)
-- Phase 4 – collection scheduling, warehouse receiving, dispatch, proof of delivery
+- Phase 4 – collection scheduling, warehouse receiving, dispatch, proof of delivery ✅ (first version)
 - Phase 5 – more South African pickup cities and Mozambican destinations
 
 Still to confirm with SAPROLO: final warehouse hours, collection coverage,

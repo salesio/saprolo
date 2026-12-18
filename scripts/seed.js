@@ -63,6 +63,16 @@ if (process.argv.includes("--demo")) {
     ]);
   }
   console.log(`Added ${demoRows.length} demo quote requests.`);
+
+  if (!db.get("SELECT COUNT(*) AS n FROM vehicles").n) {
+    db.run("INSERT INTO vehicles (name, plate, type, capacity_tons) VALUES ('34t Side tipper', 'JHB 001 GP', 'Side tipper', 34)");
+    db.run("INSERT INTO vehicles (name, plate, type, capacity_tons) VALUES ('8t Box truck', 'JHB 002 GP', 'Box truck', 8)");
+    db.run("INSERT INTO vehicles (name, plate, type, capacity_tons) VALUES ('1t Bakkie', 'JHB 003 GP', 'Bakkie', 1)");
+  }
+  if (!db.get("SELECT COUNT(*) AS n FROM drivers").n) {
+    db.run("INSERT INTO drivers (name, phone, license) VALUES ('Joao Driver', '+27 82 111 0001', 'CODE 14')");
+    db.run("INSERT INTO drivers (name, phone, license) VALUES ('Thabo Driver', '+27 82 111 0002', 'CODE 10')");
+  }
 }
 
 // Link existing quote requests to customer records.

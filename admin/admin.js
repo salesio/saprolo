@@ -47,6 +47,13 @@
   }
 
   const statusLabel = key => state.settings?.statuses?.find(s => s.key === key)?.label || key;
+  const OPS_FLOW = ["collection_scheduled", "collected", "received_at_warehouse", "ready_for_dispatch", "in_transit", "at_destination", "out_for_delivery", "delivered"];
+  function allowedOps(from) {
+    if (from === "on_hold") return OPS_FLOW;
+    const index = OPS_FLOW.indexOf(from);
+    if (from === "pending" || index === -1) return [OPS_FLOW[0], "received_at_warehouse"];
+    return OPS_FLOW.slice(index + 1);
+  }
 
   // ---------------- Router ----------------
   window.addEventListener("hashchange", route);
@@ -60,6 +67,7 @@
       else if (hash.startsWith("#/quotes/")) await renderQuoteDetail(Number(hash.split("/")[2]));
       else if (hash === "#/customers") await renderCustomers();
       else if (hash.startsWith("#/customers/")) await renderCustomerDetail(Number(hash.split("/")[2]));
+      else if (hash === "#/fleet") await renderFleet();
       else if (hash === "#/users") await renderUsers();
       else if (hash === "#/audit") await renderAudit();
       else if (hash === "#/settings") await renderSettings();
@@ -82,6 +90,12 @@
         <div class="stat-card"><small>Quote requests</small><b>${stats.requests}</b></div>
         <div class="stat-card"><small>Indicative estimate value</small><b>${zar(stats.estimated_value)}</b></div>
         <div class="stat-card"><small>Formal quoted value</small><b>${zar(stats.quoted_value)}</b></div>
+      </div>
+      <div class="mt-3 grid gap-3 sm:grid-cols-4">
+        <div class="stat-card"><small>Collections scheduled</small><b>${stats.operations.collections_scheduled}</b></div>
+        <div class="stat-card"><small>In transit</small><b>${stats.operations.in_transit}</b></div>
+        <div class="stat-card"><small>Exceptions</small><b>${stats.operations.exceptions}</b></div>
+        <div class="stat-card"><small>Delivered</small><b>${stats.operations.delivered}</b></div>
       </div>
       <h2 class="mb-3 mt-6 font-head text-lg font-bold text-navy">Pipeline</h2>
       <div class="flex flex-wrap gap-2">${stats.byStatus.map(s => `<a href="#/quotes" class="badge">${esc(statusLabel(s.status))}: ${s.count}</a>`).join("") || '<span class="text-sm text-muted">No requests yet.</span>'}</div>
@@ -149,6 +163,10 @@
       <input data-field="cost" type="number" min="0" step="0.01" class="field" placeholder="Cost R" value="${line.cost ?? ""}">
       <button type="button" class="text-xs font-semibold text-red-600" data-remove-line>Remove</button>
     </div>`;
+    const shipment = data.shipment || { status: "pending" };
+    const vehicleOptions = selected => `<option value="">–</option>` + data.vehicles.map(v => `<option value="${v.id}" ${Number(selected) === v.id ? "selected" : ""}>${esc(v.name)}${v.plate ? ` (${esc(v.plate)})` : ""}</option>`).join("");
+    const driverOptions = selected => `<option value="">–</option>` + data.drivers.map(d => `<option value="${d.id}" ${Number(selected) === d.id ? "selected" : ""}>${esc(d.name)}${d.phone ? ` · ${esc(d.phone)}` : ""}</option>`).join("");
+    const collectionJobs = data.jobs.filter(job => job.type === "collection");
     view.innerHTML = `
       <a href="#/quotes" class="mb-3 inline-block text-sm font-semibold text-brand">← Back to requests</a>
       <div class="card p-5">
@@ -235,6 +253,55 @@
       </div>
 
       <div class="card mt-4 p-5">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-head text-lg font-bold text-navy">Operations</h2>
+          <span class="badge">${esc(statusLabel(shipment.status) || shipment.status)}</span>
+        </div>
+
+        <h3 class="mb-2 font-head text-base font-bold text-navy">Milestone</h3>
+        <form id="milestoneForm" class="grid gap-3 sm:grid-cols-2">
+          <div><label class="field-label" for="milestoneStatus">Next status</label><select id="milestoneStatus" class="field">${[...allowedOps(shipment.status), "on_hold", "cancelled"].filter((v, i, a) => a.indexOf(v) === i).map(s => `<option value="${s}">${esc(statusLabel(s))}</option>`).join("")}</select></div>
+          <div><label class="field-label" for="milestoneReason">Reason (for hold / exception)</label><input id="milestoneReason" class="field" placeholder="e.g. Awaiting customs documents"></div>
+          <div class="sm:col-span-2"><label class="field-label" for="milestoneNote">Note for the timeline / customer</label><input id="milestoneNote" class="field" placeholder="Optional detail"></div>
+          <label class="flex items-center gap-2 text-sm"><input id="milestoneNotify" type="checkbox" class="accent-green" checked> Email the customer</label>
+          <button class="btn-primary justify-self-start !px-5 !py-2.5 text-xs">Update milestone</button>
+        </form>
+
+        <h3 class="mb-2 mt-6 font-head text-base font-bold text-navy">Collection</h3>
+        ${q.service_option === "collect" ? `
+        <form id="collectionForm" class="mb-3 grid gap-3 sm:grid-cols-2">
+          <div><label class="field-label" for="collectionScheduledDate">Collection date</label><input id="collectionScheduledDate" type="date" class="field"></div>
+          <div><label class="field-label" for="collectionWindow">Time window</label><input id="collectionWindow" class="field" placeholder="e.g. 09:00–12:00"></div>
+          <div><label class="field-label" for="collectionDriver">Driver</label><select id="collectionDriver" class="field">${driverOptions(q.driver_id)}</select></div>
+          <div><label class="field-label" for="collectionVehicle">Vehicle</label><select id="collectionVehicle" class="field">${vehicleOptions(q.vehicle_id)}</select></div>
+          <div class="sm:col-span-2"><label class="field-label" for="collectionNotes">Notes</label><input id="collectionNotes" class="field" placeholder="Gate code, contact person…"></div>
+          <button class="btn-outline justify-self-start !px-5 !py-2.5 text-xs">Schedule collection</button>
+        </form>` : `<p class="mb-3 text-sm text-muted">Customer delivers to the Johannesburg warehouse – no collection job needed.</p>`}
+        <div class="grid gap-2">
+          ${collectionJobs.length ? collectionJobs.map(job => `<div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line px-3 py-2 text-sm">
+            <span><b class="text-navy">${esc(job.scheduled_date || "No date")}</b> ${esc(job.window || "")} · <span class="badge">${esc(job.status)}</span><br><small class="text-xs text-muted">${esc(data.drivers.find(d => d.id === job.driver_id)?.name || "No driver")} · ${esc(data.vehicles.find(v => v.id === job.vehicle_id)?.name || "No vehicle")}</small></span>
+            ${job.status !== "completed" && job.status !== "cancelled" ? `<span class="flex gap-2"><button class="text-xs font-semibold text-green" data-job-id="${job.id}" data-job-status="completed">Complete</button><button class="text-xs font-semibold text-red-600" data-job-id="${job.id}" data-job-status="cancelled">Cancel</button></span>` : ""}
+          </div>`).join("") : '<p class="text-sm text-muted">No collection job yet.</p>'}
+        </div>
+
+        <h3 class="mb-2 mt-6 font-head text-base font-bold text-navy">Shipment, vehicle &amp; POD</h3>
+        <form id="shipmentForm" class="grid gap-3 sm:grid-cols-2">
+          <div><label class="field-label" for="shipDriver">Driver</label><select id="shipDriver" class="field">${driverOptions(shipment.driver_id)}</select></div>
+          <div><label class="field-label" for="shipVehicle">Vehicle</label><select id="shipVehicle" class="field">${vehicleOptions(shipment.vehicle_id)}</select></div>
+          <div><label class="field-label" for="sealNo">Seal number</label><input id="sealNo" class="field" value="${esc(shipment.seal_no || "")}"></div>
+          <div><label class="field-label" for="storageLocation">Storage location</label><input id="storageLocation" class="field" value="${esc(shipment.storage_location || "")}"></div>
+          <div><label class="field-label" for="receivedWeight">Received weight (kg)</label><input id="receivedWeight" type="number" min="0" step="0.1" class="field" value="${shipment.received_weight_kg ?? ""}"></div>
+          <div><label class="field-label" for="receivedDims">Received dimensions</label><input id="receivedDims" class="field" value="${esc(shipment.received_dimensions || "")}" placeholder="e.g. 120×100×80 cm"></div>
+          <div class="sm:col-span-2"><label class="field-label" for="discrepancyNote">Discrepancy note</label><input id="discrepancyNote" class="field" value="${esc(shipment.discrepancy_note || "")}" placeholder="Damage, short delivery, different weight…"></div>
+          <div><label class="field-label" for="podReceiver">POD receiver</label><input id="podReceiver" class="field" value="${esc(shipment.pod_receiver || "")}"></div>
+          <div><label class="field-label" for="podSignature">POD signature / ID</label><input id="podSignature" class="field" value="${esc(shipment.pod_signature || "")}"></div>
+          <div class="sm:col-span-2"><label class="field-label" for="podNotes">POD notes</label><input id="podNotes" class="field" value="${esc(shipment.pod_notes || "")}"></div>
+          <button class="btn-outline justify-self-start !px-5 !py-2.5 text-xs">Save shipment details</button>
+        </form>
+        <p class="mt-2 text-xs text-muted">Upload signed POD photos or documents in the Documents section below, then mark the shipment delivered.</p>
+      </div>
+
+      <div class="card mt-4 p-5">
         <h2 class="mb-3 font-head text-lg font-bold text-navy">Documents</h2>
         <form id="documentUpload" class="mb-4 flex flex-wrap items-end gap-3">
           <div><label class="field-label" for="docFile">File (max 10 MB)</label><input id="docFile" type="file" name="file" class="text-sm" required></div>
@@ -296,6 +363,76 @@
           body: JSON.stringify({ validUntil: document.getElementById("validUntil").value })
         });
         toast(result.mailQueued ? "Quotation emailed." : `Marked sent. ${result.mailNote || ""}`);
+        renderQuoteDetail(id);
+      } catch (err) { toast(err.message, true); }
+    });
+
+    document.getElementById("milestoneForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      try {
+        await api(`/api/admin/quotes/${id}/milestone`, {
+          method: "POST",
+          body: JSON.stringify({
+            status: document.getElementById("milestoneStatus").value,
+            note: document.getElementById("milestoneNote").value,
+            reason: document.getElementById("milestoneReason").value,
+            notify: document.getElementById("milestoneNotify").checked
+          })
+        });
+        toast("Milestone updated.");
+        renderQuoteDetail(id);
+      } catch (err) { toast(err.message, true); }
+    });
+
+    document.getElementById("collectionForm")?.addEventListener("submit", async event => {
+      event.preventDefault();
+      try {
+        await api(`/api/admin/quotes/${id}/collection`, {
+          method: "POST",
+          body: JSON.stringify({
+            scheduledDate: document.getElementById("collectionScheduledDate").value,
+            window: document.getElementById("collectionWindow").value,
+            driverId: document.getElementById("collectionDriver").value,
+            vehicleId: document.getElementById("collectionVehicle").value,
+            notes: document.getElementById("collectionNotes").value,
+            notify: true
+          })
+        });
+        toast("Collection scheduled.");
+        renderQuoteDetail(id);
+      } catch (err) { toast(err.message, true); }
+    });
+
+    view.querySelectorAll("[data-job-id]").forEach(button => button.addEventListener("click", async () => {
+      try {
+        await api(`/api/admin/jobs/${button.dataset.jobId}`, {
+          method: "PATCH",
+          body: JSON.stringify({ status: button.dataset.jobStatus, notify: true })
+        });
+        toast(`Collection job ${button.dataset.jobStatus}.`);
+        renderQuoteDetail(id);
+      } catch (err) { toast(err.message, true); }
+    }));
+
+    document.getElementById("shipmentForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      try {
+        await api(`/api/admin/quotes/${id}/shipment`, {
+          method: "PATCH",
+          body: JSON.stringify({
+            driverId: document.getElementById("shipDriver").value,
+            vehicleId: document.getElementById("shipVehicle").value,
+            sealNo: document.getElementById("sealNo").value,
+            storageLocation: document.getElementById("storageLocation").value,
+            receivedWeightKg: document.getElementById("receivedWeight").value,
+            receivedDimensions: document.getElementById("receivedDims").value,
+            discrepancyNote: document.getElementById("discrepancyNote").value,
+            podReceiver: document.getElementById("podReceiver").value,
+            podSignature: document.getElementById("podSignature").value,
+            podNotes: document.getElementById("podNotes").value
+          })
+        });
+        toast("Shipment details saved.");
         renderQuoteDetail(id);
       } catch (err) { toast(err.message, true); }
     });
@@ -419,6 +556,86 @@
         renderCustomerDetail(id);
       } catch (err) { toast(err.message, true); }
     });
+  }
+
+  // ---------------- Fleet ----------------
+  async function renderFleet() {
+    const data = await api("/api/admin/fleet");
+    const canEdit = state.user.role === "admin";
+    view.innerHTML = `
+      <h1 class="mb-1 font-head text-2xl font-extrabold text-navy">Fleet &amp; drivers</h1>
+      <p class="mb-4 text-sm text-muted">Vehicles and drivers used for collections, dispatch and delivery.</p>
+      <div class="grid gap-4 lg:grid-cols-2">
+        <div class="card p-5">
+          <h2 class="font-head text-lg font-bold text-navy">Vehicles</h2>
+          <div class="mt-3 grid gap-2">
+            ${data.vehicles.length ? data.vehicles.map(v => `<div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line px-3 py-2 text-sm">
+              <span><b class="text-navy">${esc(v.name)}</b> <small class="text-xs text-muted">${esc(v.plate || "")}${v.type ? ` · ${esc(v.type)}` : ""}${v.capacity_tons ? ` · ${v.capacity_tons} t` : ""}</small></span>
+              <span class="flex items-center gap-2"><span class="badge">${v.active ? "Active" : "Inactive"}</span>${canEdit ? `<button class="text-xs font-semibold text-brand" data-vehicle="${v.id}" data-active="${v.active}">${v.active ? "Deactivate" : "Activate"}</button>` : ""}</span>
+            </div>`).join("") : '<p class="text-sm text-muted">No vehicles yet.</p>'}
+          </div>
+          ${canEdit ? `<form id="vehicleForm" class="mt-4 grid gap-3 sm:grid-cols-2">
+            <div><label class="field-label" for="vehicleName">Name</label><input id="vehicleName" class="field" placeholder="e.g. 34t side tipper"></div>
+            <div><label class="field-label" for="vehiclePlate">Plate</label><input id="vehiclePlate" class="field"></div>
+            <div><label class="field-label" for="vehicleType">Type</label><input id="vehicleType" class="field" placeholder="Side tipper, flatbed…"></div>
+            <div><label class="field-label" for="vehicleCapacity">Capacity (tons)</label><input id="vehicleCapacity" type="number" min="0" step="0.1" class="field"></div>
+            <button class="btn-outline justify-self-start !px-4 !py-2 text-xs">Add vehicle</button>
+          </form>` : ""}
+        </div>
+        <div class="card p-5">
+          <h2 class="font-head text-lg font-bold text-navy">Drivers</h2>
+          <div class="mt-3 grid gap-2">
+            ${data.drivers.length ? data.drivers.map(d => `<div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line px-3 py-2 text-sm">
+              <span><b class="text-navy">${esc(d.name)}</b> <small class="text-xs text-muted">${esc(d.phone || "")}${d.license ? ` · ${esc(d.license)}` : ""}</small></span>
+              <span class="flex items-center gap-2"><span class="badge">${d.active ? "Active" : "Inactive"}</span>${canEdit ? `<button class="text-xs font-semibold text-brand" data-driver="${d.id}" data-active="${d.active}">${d.active ? "Deactivate" : "Activate"}</button>` : ""}</span>
+            </div>`).join("") : '<p class="text-sm text-muted">No drivers yet.</p>'}
+          </div>
+          ${canEdit ? `<form id="driverForm" class="mt-4 grid gap-3 sm:grid-cols-2">
+            <div><label class="field-label" for="driverName">Name</label><input id="driverName" class="field"></div>
+            <div><label class="field-label" for="driverPhone">Phone</label><input id="driverPhone" class="field"></div>
+            <div class="sm:col-span-2"><label class="field-label" for="driverLicense">License / ID</label><input id="driverLicense" class="field"></div>
+            <button class="btn-outline justify-self-start !px-4 !py-2 text-xs">Add driver</button>
+          </form>` : ""}
+        </div>
+      </div>`;
+
+    document.getElementById("vehicleForm")?.addEventListener("submit", async event => {
+      event.preventDefault();
+      try {
+        await api("/api/admin/fleet/vehicles", { method: "POST", body: JSON.stringify({
+          name: document.getElementById("vehicleName").value,
+          plate: document.getElementById("vehiclePlate").value,
+          type: document.getElementById("vehicleType").value,
+          capacityTons: document.getElementById("vehicleCapacity").value
+        }) });
+        toast("Vehicle added.");
+        renderFleet();
+      } catch (err) { toast(err.message, true); }
+    });
+    document.getElementById("driverForm")?.addEventListener("submit", async event => {
+      event.preventDefault();
+      try {
+        await api("/api/admin/fleet/drivers", { method: "POST", body: JSON.stringify({
+          name: document.getElementById("driverName").value,
+          phone: document.getElementById("driverPhone").value,
+          license: document.getElementById("driverLicense").value
+        }) });
+        toast("Driver added.");
+        renderFleet();
+      } catch (err) { toast(err.message, true); }
+    });
+    view.querySelectorAll("[data-vehicle]").forEach(button => button.addEventListener("click", async () => {
+      try {
+        await api(`/api/admin/fleet/vehicles/${button.dataset.vehicle}`, { method: "PATCH", body: JSON.stringify({ active: button.dataset.active === "1" ? 0 : 1 }) });
+        renderFleet();
+      } catch (err) { toast(err.message, true); }
+    }));
+    view.querySelectorAll("[data-driver]").forEach(button => button.addEventListener("click", async () => {
+      try {
+        await api(`/api/admin/fleet/drivers/${button.dataset.driver}`, { method: "PATCH", body: JSON.stringify({ active: button.dataset.active === "1" ? 0 : 1 }) });
+        renderFleet();
+      } catch (err) { toast(err.message, true); }
+    }));
   }
 
   // ---------------- Users & roles ----------------
