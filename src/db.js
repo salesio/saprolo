@@ -105,6 +105,47 @@ db.exec(`
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (quote_id) REFERENCES quotes(id) ON DELETE CASCADE
   );
+
+  CREATE TABLE IF NOT EXISTS customers (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    company TEXT,
+    email TEXT,
+    phone TEXT,
+    address TEXT,
+    city TEXT,
+    notes TEXT,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+  );
+
+  CREATE TABLE IF NOT EXISTS quote_versions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    quote_id INTEGER NOT NULL,
+    version INTEGER NOT NULL,
+    lines TEXT NOT NULL,
+    subtotal REAL NOT NULL DEFAULT 0,
+    total REAL NOT NULL DEFAULT 0,
+    note TEXT,
+    created_by TEXT,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (quote_id) REFERENCES quotes(id) ON DELETE CASCADE
+  );
+
+  CREATE TABLE IF NOT EXISTS audit_log (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    actor_id INTEGER,
+    actor TEXT,
+    action TEXT NOT NULL,
+    entity TEXT,
+    entity_id TEXT,
+    details TEXT,
+    ip TEXT,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+  );
+
+  CREATE INDEX IF NOT EXISTS idx_audit_created ON audit_log(created_at);
+  CREATE INDEX IF NOT EXISTS idx_quote_versions_quote ON quote_versions(quote_id);
 `);
 
 // Lightweight migrations for databases created by an earlier version.
@@ -117,6 +158,19 @@ ensureColumn("quotes", "delivery_city", "TEXT");
 ensureColumn("quotes", "delivery_contact", "TEXT");
 ensureColumn("quotes", "delivery_phone", "TEXT");
 ensureColumn("quotes", "delivery_notes", "TEXT");
+ensureColumn("quotes", "customer_id", "INTEGER");
+ensureColumn("quotes", "assigned_to", "INTEGER");
+ensureColumn("quotes", "priority", "TEXT DEFAULT 'normal'");
+ensureColumn("quotes", "due_at", "TEXT");
+ensureColumn("quotes", "accepted_at", "TEXT");
+ensureColumn("quotes", "declined_at", "TEXT");
+ensureColumn("quotes", "valid_until", "TEXT");
+ensureColumn("quotes", "payment_status", "TEXT DEFAULT 'unpaid'");
+ensureColumn("quotes", "deposit_amount", "REAL");
+ensureColumn("users", "last_login", "TEXT");
+ensureColumn("documents", "mime_type", "TEXT");
+ensureColumn("documents", "size_bytes", "INTEGER");
+ensureColumn("documents", "visibility", "TEXT DEFAULT 'internal'");
 
 function getSetting(key) {
   const row = db.get("SELECT value FROM settings WHERE key = ?", [key]);
@@ -144,4 +198,4 @@ function seedSettings() {
 
 seedSettings();
 
-module.exports = { db, getSetting, setSetting, DB_PATH };
+module.exports = { db, getSetting, setSetting, DB_PATH, DATA_DIR };

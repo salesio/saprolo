@@ -1,7 +1,9 @@
+const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 const express = require("express");
-const { db, getSetting, setSetting } = require("./src/db");
+const multer = require("multer");
+const { db, getSetting, setSetting, DATA_DIR } = require("./src/db");
 const { estimateQuote, round2 } = require("./src/pricing");
 const { roadKm, WAREHOUSE } = require("./src/locations");
 const {
@@ -12,13 +14,33 @@ const {
   getUserFromRequest,
   destroySession,
   requireAuth,
+  requireRole,
+  ROLES,
   cookieOptions
 } = require("./src/auth");
 const { sendMail } = require("./src/mailer");
+const { upsertCustomer } = require("./src/customers");
 
 const app = express();
 const ROOT = __dirname;
 const PORT = Number(process.env.PORT || 3000);
+
+const UPLOAD_DIR = path.join(DATA_DIR, "uploads");
+fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+const ALLOWED_UPLOADS = new Set([
+  "application/pdf", "image/png", "image/jpeg", "image/webp",
+  "text/plain", "text/csv",
+  "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "application/vnd.ms-excel", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+]);
+const upload = multer({
+  dest: UPLOAD_DIR,
+  limits: { fileSize: 10 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => {
+    if (!ALLOWED_UPLOADS.has(file.mimetype)) return cb(new Error("Unsupported file type."));
+    cb(null, true);
+  }
+});
 
 app.disable("x-powered-by");
 app.use(express.json({ limit: "200kb" }));
@@ -78,6 +100,20 @@ const text = (v, max = 500) => String(v ?? "").trim().slice(0, max);
 const bool = v => (v === true || v === "true" || v === 1 || v === "1" ? 1 : 0);
 const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v || ""));
 const money = n => `R ${Number(n || 0).toLocaleString("en-ZA", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+function audit(req, action, entity, entityId, details) {
+  const actor = req.user?.email || details?.actor || "system";
+  db.run(
+    `INSERT INTO audit_log (actor_id, actor, action, entity, entity_id, details, ip)
+     VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    [
+      req.user?.id || null, actor, action, entity || null,
+      entityId == null ? null : String(entityId),
+      details ? JSON.stringify(details) : null,
+      req.ip || null
+    ]
+  );
+}
 
 function newReference() {
   const d = new Date();
@@ -210,6 +246,15 @@ app.post("/api/quotes", rateLimit("quote", 20, 10 * 60 * 1000), async (req, res)
     ]
   );
   const quoteId = Number(info.lastInsertRowid);
+  const customerId = upsertCustomer({
+    name: contactName,
+    company: text(b.company, 160),
+    email: contactEmail,
+    phone: contactPhone,
+    address: collectionAddress,
+    city: collectionCity
+  });
+  db.run("UPDATE quotes SET customer_id = ? WHERE id = ?", [customerId, quoteId]);
   db.run("INSERT INTO quote_events (quote_id, status, note, created_by) VALUES (?, 'received', ?, 'customer')", [
     quoteId, "Quote request submitted from the website."
   ]);
@@ -324,8 +369,14 @@ app.post("/api/admin/login", rateLimit("login", 10, 15 * 60 * 1000), (req, res) 
   const password = String(req.body?.password || "");
   const user = db.get("SELECT * FROM users WHERE email = ? AND active = 1", [email]);
   if (!user || !verifyPassword(password, user.password_hash)) {
+    db.run("INSERT INTO audit_log (actor, action, entity, details, ip) VALUES (?, 'login_failed', 'user', ?, ?)", [
+      email || "unknown", JSON.stringify({ email }), req.ip || null
+    ]);
     return res.status(401).json({ error: "Invalid email or password." });
   }
+  db.run("UPDATE users SET last_login = CURRENT_TIMESTAMP WHERE id = ?", [user.id]);
+  req.user = { id: user.id, email: user.email };
+  audit(req, "login", "user", user.id);
   const { token, expiresAt } = createSession(user.id);
   res.cookie(SESSION_COOKIE, token, cookieOptions());
   res.json({ user: { id: user.id, email: user.email, name: user.name, role: user.role }, expiresAt });
@@ -356,19 +407,20 @@ app.get("/api/admin/stats", requireAuth, (req, res) => {
 app.get("/api/admin/quotes", requireAuth, (req, res) => {
   const status = text(req.query.status, 40);
   const q = text(req.query.q, 120);
-  let sql = `SELECT id, reference, status, service_option, shipment_type, company, contact_name, contact_phone,
-                    contact_email, collection_city, destination, estimate_total, quoted_amount, created_at, updated_at
-               FROM quotes`;
+  let sql = `SELECT q.id, q.reference, q.status, q.service_option, q.shipment_type, q.company, q.contact_name, q.contact_phone,
+                    q.contact_email, q.collection_city, q.destination, q.estimate_total, q.quoted_amount, q.created_at, q.updated_at,
+                    q.assigned_to, q.priority, q.payment_status, u.name AS assigned_name
+               FROM quotes q LEFT JOIN users u ON u.id = q.assigned_to`;
   const where = [];
   const params = [];
-  if (status) { where.push("status = ?"); params.push(status); }
+  if (status) { where.push("q.status = ?"); params.push(status); }
   if (q) {
-    where.push("(reference LIKE ? OR contact_name LIKE ? OR contact_email LIKE ? OR company LIKE ?)");
+    where.push("(q.reference LIKE ? OR q.contact_name LIKE ? OR q.contact_email LIKE ? OR q.company LIKE ?)");
     const like = `%${q}%`;
     params.push(like, like, like, like);
   }
   if (where.length) sql += " WHERE " + where.join(" AND ");
-  sql += " ORDER BY id DESC LIMIT 500";
+  sql += " ORDER BY q.id DESC LIMIT 500";
   res.json({ quotes: db.all(sql, params) });
 });
 
@@ -377,30 +429,58 @@ app.get("/api/admin/quotes/:id", requireAuth, (req, res) => {
   if (!quote) return res.status(404).json({ error: "Not found." });
   quote.estimate_breakdown = quote.estimate_breakdown ? JSON.parse(quote.estimate_breakdown) : null;
   const events = db.all("SELECT * FROM quote_events WHERE quote_id = ? ORDER BY id ASC", [quote.id]);
-  res.json({ quote, events, statuses: getSetting("statuses") });
+  const documents = db.all("SELECT id, kind, filename, mime_type, size_bytes, uploaded_by, created_at FROM documents WHERE quote_id = ? ORDER BY id DESC", [quote.id]);
+  const users = db.all("SELECT id, name, email, role FROM users WHERE active = 1 ORDER BY name");
+  const customer = quote.customer_id ? db.get("SELECT id, name, company, email, phone FROM customers WHERE id = ?", [quote.customer_id]) : null;
+  res.json({ quote, events, statuses: getSetting("statuses"), documents, users, customer });
 });
 
-app.patch("/api/admin/quotes/:id", requireAuth, (req, res) => {
+app.patch("/api/admin/quotes/:id", requireRole("sales", "operations"), (req, res) => {
   const id = Number(req.params.id);
   const quote = db.get("SELECT * FROM quotes WHERE id = ?", [id]);
   if (!quote) return res.status(404).json({ error: "Not found." });
   const statuses = getSetting("statuses").map(s => s.key);
+  const paymentStatuses = ["unpaid", "deposit_paid", "paid", "refunded"];
+  const priorities = ["low", "normal", "high", "urgent"];
   const b = req.body || {};
+
   const status = b.status != null ? text(b.status, 40) : quote.status;
   if (!statuses.includes(status)) return res.status(400).json({ error: "Unknown status." });
   const quotedAmount = b.quotedAmount == null || b.quotedAmount === "" ? quote.quoted_amount : Number(b.quotedAmount);
   if (quotedAmount != null && !(quotedAmount >= 0)) return res.status(400).json({ error: "Quoted amount must be a positive number." });
   const notes = b.adminNotes != null ? text(b.adminNotes, 4000) : quote.admin_notes;
+  const priority = b.priority != null ? text(b.priority, 20) : (quote.priority || "normal");
+  if (!priorities.includes(priority)) return res.status(400).json({ error: "Unknown priority." });
+  const paymentStatus = b.paymentStatus != null ? text(b.paymentStatus, 30) : (quote.payment_status || "unpaid");
+  if (!paymentStatuses.includes(paymentStatus)) return res.status(400).json({ error: "Unknown payment status." });
+  const assignedTo = b.assignedTo === undefined ? quote.assigned_to : (b.assignedTo === "" || b.assignedTo === null ? null : Number(b.assignedTo));
+  if (assignedTo != null && !db.get("SELECT 1 FROM users WHERE id = ? AND active = 1", [assignedTo])) {
+    return res.status(400).json({ error: "Assigned user not found." });
+  }
+  const dueAt = b.dueAt === undefined ? quote.due_at : (text(b.dueAt, 20) || null);
+  const validUntil = b.validUntil === undefined ? quote.valid_until : (text(b.validUntil, 20) || null);
+  const depositAmount = b.depositAmount === undefined ? quote.deposit_amount : (b.depositAmount === "" ? null : Number(b.depositAmount));
+  if (depositAmount != null && !(depositAmount >= 0)) return res.status(400).json({ error: "Deposit must be a positive number." });
+
+  const next = { status, quotedAmount, notes, priority, paymentStatus, assignedTo, dueAt, validUntil, depositAmount };
+  const prev = { status: quote.status, quotedAmount: quote.quoted_amount, notes: quote.admin_notes, priority: quote.priority, paymentStatus: quote.payment_status, assignedTo: quote.assigned_to, dueAt: quote.due_at, validUntil: quote.valid_until, depositAmount: quote.deposit_amount };
+  const changes = {};
+  for (const key of Object.keys(next)) {
+    if (String(next[key] ?? "") !== String(prev[key] ?? "")) changes[key] = [prev[key], next[key]];
+  }
 
   db.run(
-    "UPDATE quotes SET status = ?, quoted_amount = ?, admin_notes = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?",
-    [status, quotedAmount, notes, id]
+    `UPDATE quotes SET status = ?, quoted_amount = ?, admin_notes = ?, assigned_to = ?, priority = ?, due_at = ?,
+     payment_status = ?, deposit_amount = ?, valid_until = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?`,
+    [status, quotedAmount, notes, assignedTo, priority, dueAt, paymentStatus, depositAmount, validUntil, id]
   );
-  if (status !== quote.status || b.note) {
+  if (Object.keys(changes).length || b.note) {
+    const summary = Object.entries(changes).map(([k, [a, z]]) => `${k}: ${a ?? "–"} → ${z ?? "–"}`).join("; ");
     db.run("INSERT INTO quote_events (quote_id, status, note, created_by) VALUES (?, ?, ?, ?)", [
-      id, status, text(b.note, 1000) || null, req.user.email
+      id, status, text(b.note, 1000) || summary || null, req.user.email
     ]);
   }
+  audit(req, "quote.update", "quote", id, { changes, note: text(b.note, 500) || undefined });
 
   if (b.notify) {
     const label = getSetting("statuses").find(s => s.key === status)?.label || status;
@@ -422,7 +502,7 @@ app.get("/api/admin/settings", requireAuth, (req, res) => {
   res.json({ settings });
 });
 
-app.put("/api/admin/settings", requireAuth, (req, res) => {
+app.put("/api/admin/settings", requireRole(), (req, res) => {
   const updates = req.body?.settings;
   if (!updates || typeof updates !== "object") return res.status(400).json({ error: "settings object required." });
   const allowed = ["company", "pricing", "collectionZones", "destinations", "statuses"];
@@ -430,6 +510,7 @@ app.put("/api/admin/settings", requireAuth, (req, res) => {
     if (!allowed.includes(key)) return res.status(400).json({ error: `Unknown setting: ${key}` });
     setSetting(key, value);
   }
+  audit(req, "settings.update", "settings", null, { keys: Object.keys(updates) });
   res.json({ ok: true });
 });
 
@@ -443,6 +524,148 @@ app.patch("/api/admin/password", requireAuth, (req, res) => {
   db.run("DELETE FROM sessions WHERE user_id = ?", [user.id]);
   res.clearCookie(SESSION_COOKIE, { path: "/" });
   res.json({ ok: true, message: "Password changed. Please sign in again." });
+});
+
+// ---------------- Staff & roles ----------------
+app.get("/api/admin/users", requireRole(), (req, res) => {
+  const users = db.all("SELECT id, email, name, role, active, last_login, created_at FROM users ORDER BY name");
+  res.json({ users, roles: ROLES });
+});
+
+app.post("/api/admin/users", requireRole(), (req, res) => {
+  const email = text(req.body?.email, 160).toLowerCase();
+  const name = text(req.body?.name, 120);
+  const role = text(req.body?.role, 20) || "sales";
+  const password = String(req.body?.password || "");
+  if (!emailOk(email)) return res.status(400).json({ error: "A valid email is required." });
+  if (!name) return res.status(400).json({ error: "Name is required." });
+  if (!ROLES.includes(role)) return res.status(400).json({ error: "Unknown role." });
+  if (password.length < 10) return res.status(400).json({ error: "Password must be at least 10 characters." });
+  if (db.get("SELECT 1 FROM users WHERE email = ?", [email])) return res.status(409).json({ error: "A user with that email already exists." });
+  const info = db.run("INSERT INTO users (email, name, password_hash, role) VALUES (?, ?, ?, ?)", [email, name, hashPassword(password), role]);
+  audit(req, "user.create", "user", info.lastInsertRowid, { email, role });
+  res.status(201).json({ ok: true, id: Number(info.lastInsertRowid) });
+});
+
+app.patch("/api/admin/users/:id", requireRole(), (req, res) => {
+  const id = Number(req.params.id);
+  const user = db.get("SELECT * FROM users WHERE id = ?", [id]);
+  if (!user) return res.status(404).json({ error: "User not found." });
+  const name = req.body?.name != null ? text(req.body.name, 120) : user.name;
+  const role = req.body?.role != null ? text(req.body.role, 20) : user.role;
+  const active = req.body?.active != null ? bool(req.body.active) : user.active;
+  const password = req.body?.password ? String(req.body.password) : null;
+  if (!ROLES.includes(role)) return res.status(400).json({ error: "Unknown role." });
+  if (password && password.length < 10) return res.status(400).json({ error: "Password must be at least 10 characters." });
+  if (id === req.user.id && !active) return res.status(400).json({ error: "You cannot deactivate your own account." });
+  if (user.role === "admin" && (role !== "admin" || !active)) {
+    const others = db.get("SELECT COUNT(*) AS n FROM users WHERE role = 'admin' AND active = 1 AND id != ?", [id]);
+    if (!others.n) return res.status(400).json({ error: "At least one active admin is required." });
+  }
+  db.run("UPDATE users SET name = ?, role = ?, active = ? WHERE id = ?", [name, role, active, id]);
+  if (password) db.run("UPDATE users SET password_hash = ? WHERE id = ?", [hashPassword(password), id]);
+  audit(req, "user.update", "user", id, { name, role, active, password: password ? "changed" : undefined });
+  res.json({ ok: true });
+});
+
+// ---------------- Customers ----------------
+app.get("/api/admin/customers", requireAuth, (req, res) => {
+  const q = text(req.query.q, 120);
+  const like = `%${q}%`;
+  const customers = db.all(
+    `SELECT c.*, COUNT(q.id) AS quote_count, COALESCE(SUM(q.quoted_amount), 0) AS quoted_value
+       FROM customers c LEFT JOIN quotes q ON q.customer_id = c.id
+      ${q ? "WHERE c.name LIKE ? OR c.company LIKE ? OR c.email LIKE ? OR c.phone LIKE ?" : ""}
+      GROUP BY c.id ORDER BY c.updated_at DESC LIMIT 300`,
+    q ? [like, like, like, like] : []
+  );
+  res.json({ customers });
+});
+
+app.get("/api/admin/customers/:id", requireAuth, (req, res) => {
+  const customer = db.get("SELECT * FROM customers WHERE id = ?", [Number(req.params.id)]);
+  if (!customer) return res.status(404).json({ error: "Customer not found." });
+  const quotes = db.all("SELECT id, reference, status, shipment_type, service_option, estimate_total, quoted_amount, created_at FROM quotes WHERE customer_id = ? ORDER BY id DESC", [customer.id]);
+  res.json({ customer, quotes });
+});
+
+app.patch("/api/admin/customers/:id", requireRole("sales", "operations"), (req, res) => {
+  const id = Number(req.params.id);
+  const customer = db.get("SELECT * FROM customers WHERE id = ?", [id]);
+  if (!customer) return res.status(404).json({ error: "Customer not found." });
+  const b = req.body || {};
+  const next = {
+    name: b.name != null ? text(b.name, 160) : customer.name,
+    company: b.company != null ? text(b.company, 160) : customer.company,
+    email: b.email != null ? text(b.email, 160).toLowerCase() : customer.email,
+    phone: b.phone != null ? text(b.phone, 40) : customer.phone,
+    address: b.address != null ? text(b.address, 300) : customer.address,
+    city: b.city != null ? text(b.city, 120) : customer.city,
+    notes: b.notes != null ? text(b.notes, 4000) : customer.notes
+  };
+  if (next.email && !emailOk(next.email)) return res.status(400).json({ error: "Invalid email." });
+  db.run(
+    `UPDATE customers SET name = ?, company = ?, email = ?, phone = ?, address = ?, city = ?, notes = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?`,
+    [next.name, next.company, next.email, next.phone, next.address, next.city, next.notes, id]
+  );
+  audit(req, "customer.update", "customer", id, { fields: Object.keys(b) });
+  res.json({ ok: true, customer: db.get("SELECT * FROM customers WHERE id = ?", [id]) });
+});
+
+// ---------------- Audit log ----------------
+app.get("/api/admin/audit", requireRole(), (req, res) => {
+  const limit = Math.min(500, Math.max(1, Number(req.query.limit) || 100));
+  const entries = db.all("SELECT * FROM audit_log ORDER BY id DESC LIMIT ?", [limit]);
+  res.json({ entries });
+});
+
+// ---------------- Documents ----------------
+app.get("/api/admin/quotes/:id/documents", requireAuth, (req, res) => {
+  const documents = db.all("SELECT id, kind, filename, mime_type, size_bytes, uploaded_by, created_at FROM documents WHERE quote_id = ? ORDER BY id DESC", [Number(req.params.id)]);
+  res.json({ documents });
+});
+
+app.post("/api/admin/quotes/:id/documents", requireAuth, (req, res) => {
+  upload.single("file")(req, res, err => {
+    if (err) return res.status(400).json({ error: err.message });
+    const quoteId = Number(req.params.id);
+    const quote = db.get("SELECT id, reference FROM quotes WHERE id = ?", [quoteId]);
+    if (!quote) {
+      if (req.file) fs.unlinkSync(req.file.path);
+      return res.status(404).json({ error: "Quote not found." });
+    }
+    if (!req.file) return res.status(400).json({ error: "A file is required." });
+    const kind = text(req.body?.kind, 40) || "other";
+    if (!["quote", "invoice", "customs", "pod", "other"].includes(kind)) {
+      fs.unlinkSync(req.file.path);
+      return res.status(400).json({ error: "Unknown document kind." });
+    }
+    const info = db.run(
+      `INSERT INTO documents (quote_id, kind, filename, stored_name, mime_type, size_bytes, uploaded_by, visibility)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      [quoteId, kind, req.file.originalname, req.file.filename, req.file.mimetype, req.file.size, req.user.email, text(req.body?.visibility, 20) || "internal"]
+    );
+    audit(req, "document.upload", "quote", quoteId, { documentId: Number(info.lastInsertRowid), kind, filename: req.file.originalname });
+    res.status(201).json({ ok: true, id: Number(info.lastInsertRowid) });
+  });
+});
+
+app.get("/api/admin/documents/:id/download", requireAuth, (req, res) => {
+  const doc = db.get("SELECT * FROM documents WHERE id = ?", [Number(req.params.id)]);
+  if (!doc) return res.status(404).json({ error: "Document not found." });
+  const filePath = path.join(UPLOAD_DIR, doc.stored_name);
+  if (!fs.existsSync(filePath)) return res.status(410).json({ error: "The stored file is missing." });
+  res.download(filePath, doc.filename);
+});
+
+app.delete("/api/admin/documents/:id", requireRole("sales", "operations"), (req, res) => {
+  const doc = db.get("SELECT * FROM documents WHERE id = ?", [Number(req.params.id)]);
+  if (!doc) return res.status(404).json({ error: "Document not found." });
+  const filePath = path.join(UPLOAD_DIR, doc.stored_name);
+  if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+  db.run("DELETE FROM documents WHERE id = ?", [doc.id]);
+  audit(req, "document.delete", "quote", doc.quote_id, { documentId: doc.id, filename: doc.filename });
+  res.json({ ok: true });
 });
 
 app.use("/api", (req, res) => res.status(404).json({ error: "Not found." }));

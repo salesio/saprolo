@@ -1,6 +1,6 @@
 /* SAPROLO operations dashboard (single-page, hash routed). */
 (() => {
-  const state = { user: null, settings: null, quotes: [], stats: null, quote: null, events: [], filter: { status: "", q: "" } };
+  const state = { user: null, settings: null, quotes: [], stats: null, quote: null, events: [], roles: [], editUser: null, filter: { status: "", q: "" } };
   const loginView = document.getElementById("loginView");
   const appView = document.getElementById("appView");
   const view = document.getElementById("view");
@@ -40,6 +40,7 @@
     loginView.classList.add("hidden");
     appView.classList.remove("hidden");
     document.getElementById("userLabel").textContent = `${state.user.name} · ${state.user.email}`;
+    document.querySelectorAll("[data-admin-only]").forEach(el => { el.hidden = state.user.role !== "admin"; });
     const settings = await api("/api/admin/settings");
     state.settings = settings.settings;
     route();
@@ -57,6 +58,10 @@
     try {
       if (hash === "#/quotes") await renderQuotes();
       else if (hash.startsWith("#/quotes/")) await renderQuoteDetail(Number(hash.split("/")[2]));
+      else if (hash === "#/customers") await renderCustomers();
+      else if (hash.startsWith("#/customers/")) await renderCustomerDetail(Number(hash.split("/")[2]));
+      else if (hash === "#/users") await renderUsers();
+      else if (hash === "#/audit") await renderAudit();
       else if (hash === "#/settings") await renderSettings();
       else await renderDashboard();
     } catch (err) {
@@ -90,7 +95,7 @@
     if (!quotes.length) return `<div class="card p-6 text-sm text-muted">No quote requests match.</div>`;
     return `<div class="table-wrap"><table class="data-table"><thead><tr><th>Reference</th><th>Customer</th><th>Service</th><th>Route</th><th>Estimate</th><th>Status</th><th>Date</th></tr></thead><tbody>
       ${quotes.map(q => `<tr data-id="${q.id}">
-        <td class="font-mono text-xs font-bold text-navy">${esc(q.reference)}</td>
+        <td class="font-mono text-xs font-bold text-navy">${esc(q.reference)}<div class="mt-1 font-sans text-[10px] font-semibold text-muted">${esc(q.assigned_name || "Unassigned")}${q.priority && q.priority !== "normal" ? ` · <span class="text-amber-600">${esc(q.priority)}</span>` : ""}</div></td>
         <td><b>${esc(q.contact_name)}</b><br><span class="text-xs text-muted">${esc(q.company || q.contact_email)}</span></td>
         <td>${q.service_option === "collect" ? "Collect" : "Warehouse drop-off"}<br><span class="text-xs text-muted">${q.shipment_type}</span></td>
         <td class="text-xs">${q.service_option === "collect" ? esc(q.collection_city || "") + " → " : ""}JHB → ${esc(q.destination)}</td>
@@ -141,11 +146,15 @@
       <a href="#/quotes" class="mb-3 inline-block text-sm font-semibold text-brand">← Back to requests</a>
       <div class="card p-5">
         <div class="flex flex-wrap items-start justify-between gap-3">
-          <div><p class="text-[11px] font-bold uppercase tracking-wide text-muted">${esc(q.created_at)} · ${esc(q.shipment_type)}</p><h1 class="font-mono text-xl font-extrabold text-navy">${esc(q.reference)}</h1></div>
-          <span class="badge">${esc(statusLabel(q.status))}</span>
+          <div><p class="text-[11px] font-bold uppercase tracking-wide text-muted">${esc(q.created_at)} · ${esc(q.shipment_type)}</p><h1 class="font-mono text-xl font-extrabold text-navy">${esc(q.reference)}</h1>
+          ${data.customer ? `<a href="#/customers/${data.customer.id}" class="text-xs font-semibold text-brand">Customer record #${data.customer.id} →</a>` : ""}</div>
+          <div class="flex flex-wrap gap-2"><span class="badge">${esc(statusLabel(q.status))}</span><span class="badge">${esc(q.priority || "normal")}</span><span class="badge">${esc(q.payment_status || "unpaid")}</span></div>
         </div>
         <dl class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           ${detail("Customer", q.contact_name)}${detail("Company", q.company)}${detail("Phone", q.contact_phone)}${detail("Email", q.contact_email)}
+          ${detail("Assigned to", data.users.find(u => u.id === q.assigned_to)?.name || "Unassigned")}
+          ${detail("Priority", q.priority || "normal")}${detail("Due", q.due_at)}${detail("Quote valid until", q.valid_until)}
+          ${detail("Payment", q.payment_status || "unpaid")}${detail("Deposit", q.deposit_amount != null ? zar(q.deposit_amount) : "")}
           ${detail("Service", q.service_option === "collect" ? "Collect from premises" : "Deliver to warehouse")}
           ${detail("Collection address", q.collection_address)}${detail("Collection city", q.collection_city)}${detail("Collection date", q.collection_date)}${detail("Access", q.access_instructions)}
           ${detail("Warehouse", q.warehouse)}${detail("Destination", q.destination)}${detail("Delivery method", q.destination_delivery)}
@@ -167,6 +176,14 @@
           <form id="quoteUpdate" class="grid gap-3">
             <div><label class="field-label" for="statusSelect">Status</label><select id="statusSelect" class="field">${statuses.map(s => `<option value="${s.key}" ${s.key === q.status ? "selected" : ""}>${esc(s.label)}</option>`).join("")}</select></div>
             <div><label class="field-label" for="quotedAmount">Formal quoted amount (R)</label><input id="quotedAmount" type="number" min="0" step="0.01" class="field" value="${q.quoted_amount ?? ""}" placeholder="Leave blank for indicative only"></div>
+            <div class="grid gap-3 sm:grid-cols-2">
+              <div><label class="field-label" for="assignedTo">Assigned to</label><select id="assignedTo" class="field"><option value="">Unassigned</option>${data.users.map(u => `<option value="${u.id}" ${u.id === q.assigned_to ? "selected" : ""}>${esc(u.name)} (${esc(u.role)})</option>`).join("")}</select></div>
+              <div><label class="field-label" for="priority">Priority</label><select id="priority" class="field">${["low", "normal", "high", "urgent"].map(p => `<option ${p === (q.priority || "normal") ? "selected" : ""}>${p}</option>`).join("")}</select></div>
+              <div><label class="field-label" for="paymentStatus">Payment status</label><select id="paymentStatus" class="field">${["unpaid", "deposit_paid", "paid", "refunded"].map(p => `<option ${p === (q.payment_status || "unpaid") ? "selected" : ""}>${p}</option>`).join("")}</select></div>
+              <div><label class="field-label" for="depositAmount">Deposit (R)</label><input id="depositAmount" type="number" min="0" step="0.01" class="field" value="${q.deposit_amount ?? ""}"></div>
+              <div><label class="field-label" for="dueAt">Follow-up due date</label><input id="dueAt" type="date" class="field" value="${q.due_at || ""}"></div>
+              <div><label class="field-label" for="validUntil">Quote valid until</label><input id="validUntil" type="date" class="field" value="${q.valid_until || ""}"></div>
+            </div>
             <div><label class="field-label" for="adminNotes">Internal notes</label><textarea id="adminNotes" rows="3" class="field">${esc(q.admin_notes || "")}</textarea></div>
             <div><label class="field-label" for="eventNote">Message for the timeline / customer</label><input id="eventNote" class="field" placeholder="e.g. Rate confirmed with carrier"></div>
             <label class="flex items-center gap-2 text-sm"><input id="notify" type="checkbox" class="accent-green"> Email the customer about this update</label>
@@ -185,7 +202,46 @@
             ${data.events.map(e => `<li><b class="text-navy">${esc(statusLabel(e.status) || e.status)}</b><div class="text-xs text-muted">${esc(e.note || "")}${e.note ? " · " : ""}${esc(e.created_by || "")} · ${esc(e.created_at)}</div></li>`).join("")}
           </ol>
         </div>
+      </div>
+
+      <div class="card mt-4 p-5">
+        <h2 class="mb-3 font-head text-lg font-bold text-navy">Documents</h2>
+        <form id="documentUpload" class="mb-4 flex flex-wrap items-end gap-3">
+          <div><label class="field-label" for="docFile">File (max 10 MB)</label><input id="docFile" type="file" name="file" class="text-sm" required></div>
+          <div><label class="field-label" for="docKind">Type</label><select id="docKind" class="field">${["quote", "invoice", "customs", "pod", "other"].map(k => `<option>${k}</option>`).join("")}</select></div>
+          <div><label class="field-label" for="docVisibility">Visibility</label><select id="docVisibility" class="field"><option value="internal">Internal</option><option value="customer">Customer</option></select></div>
+          <button class="btn-outline !px-4 !py-2 text-xs">Upload</button>
+        </form>
+        <div class="grid gap-2">
+          ${data.documents.length ? data.documents.map(d => `<div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line px-3 py-2 text-sm">
+            <span><b class="text-navy">${esc(d.filename)}</b><small class="ml-2 text-xs text-muted">${esc(d.kind)} · ${Math.round((d.size_bytes || 0) / 1024)} KB · ${esc(d.uploaded_by || "")} · ${esc(d.created_at)}</small></span>
+            <span class="flex gap-3"><a class="text-xs font-semibold text-brand" href="/api/admin/documents/${d.id}/download">Download</a><button class="text-xs font-semibold text-red-600" data-delete-doc="${d.id}">Delete</button></span>
+          </div>`).join("") : '<p class="text-sm text-muted">No documents yet.</p>'}
+        </div>
       </div>`;
+
+    document.getElementById("documentUpload").addEventListener("submit", async event => {
+      event.preventDefault();
+      const file = document.getElementById("docFile").files[0];
+      if (!file) return;
+      const body = new FormData();
+      body.append("file", file);
+      body.append("kind", document.getElementById("docKind").value);
+      body.append("visibility", document.getElementById("docVisibility").value);
+      const res = await fetch(`/api/admin/quotes/${id}/documents`, { method: "POST", body });
+      const result = await res.json().catch(() => ({}));
+      if (!res.ok) return toast(result.error || "Upload failed.", true);
+      toast("Document uploaded.");
+      renderQuoteDetail(id);
+    });
+    view.querySelectorAll("[data-delete-doc]").forEach(button => button.addEventListener("click", async () => {
+      if (!confirm("Delete this document?")) return;
+      try {
+        await api(`/api/admin/documents/${button.dataset.deleteDoc}`, { method: "DELETE" });
+        toast("Document deleted.");
+        renderQuoteDetail(id);
+      } catch (err) { toast(err.message, true); }
+    }));
 
     document.getElementById("quoteUpdate").addEventListener("submit", async event => {
       event.preventDefault();
@@ -195,6 +251,12 @@
           body: JSON.stringify({
             status: document.getElementById("statusSelect").value,
             quotedAmount: document.getElementById("quotedAmount").value,
+            assignedTo: document.getElementById("assignedTo").value,
+            priority: document.getElementById("priority").value,
+            paymentStatus: document.getElementById("paymentStatus").value,
+            depositAmount: document.getElementById("depositAmount").value,
+            dueAt: document.getElementById("dueAt").value,
+            validUntil: document.getElementById("validUntil").value,
             adminNotes: document.getElementById("adminNotes").value,
             note: document.getElementById("eventNote").value,
             notify: document.getElementById("notify").checked
@@ -204,6 +266,143 @@
         renderQuoteDetail(id);
       } catch (err) { toast(err.message, true); }
     });
+  }
+
+  // ---------------- Customers ----------------
+  async function renderCustomers() {
+    const q = state.customerQuery || "";
+    const data = await api(`/api/admin/customers?q=${encodeURIComponent(q)}`);
+    view.innerHTML = `
+      <h1 class="mb-1 font-head text-2xl font-extrabold text-navy">Customers</h1>
+      <p class="mb-4 text-sm text-muted">Created automatically from quote requests; one record per customer.</p>
+      <div class="card mb-4 flex flex-wrap gap-3 p-3">
+        <input id="customerSearch" class="field max-w-sm" value="${esc(q)}" placeholder="Search name, company, email, phone…">
+        <button id="customerSearchBtn" class="btn-outline !px-5 !py-2 text-xs">Search</button>
+      </div>
+      ${data.customers.length ? `<div class="table-wrap"><table class="data-table"><thead><tr><th>Customer</th><th>Contact</th><th>Requests</th><th>Quoted value</th><th>Updated</th></tr></thead><tbody>
+        ${data.customers.map(c => `<tr data-customer-id="${c.id}">
+          <td><b>${esc(c.name)}</b><br><span class="text-xs text-muted">${esc(c.company || "")}</span></td>
+          <td class="text-xs">${esc(c.email || "")}<br>${esc(c.phone || "")}</td>
+          <td>${c.quote_count}</td>
+          <td class="whitespace-nowrap">${zar(c.quoted_value)}</td>
+          <td class="text-xs text-muted">${esc(c.updated_at)}</td>
+        </tr>`).join("")}
+      </tbody></table></div>` : `<div class="card p-6 text-sm text-muted">No customers yet.</div>`}`;
+    view.querySelectorAll("tr[data-customer-id]").forEach(row => row.addEventListener("click", () => { location.hash = `#/customers/${row.dataset.customerId}`; }));
+    const search = () => { state.customerQuery = document.getElementById("customerSearch").value.trim(); renderCustomers(); };
+    document.getElementById("customerSearchBtn").addEventListener("click", search);
+    document.getElementById("customerSearch").addEventListener("keydown", e => { if (e.key === "Enter") search(); });
+  }
+
+  async function renderCustomerDetail(id) {
+    const data = await api(`/api/admin/customers/${id}`);
+    const c = data.customer;
+    view.innerHTML = `
+      <a href="#/customers" class="mb-3 inline-block text-sm font-semibold text-brand">← Back to customers</a>
+      <div class="card p-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div><p class="text-[11px] font-bold uppercase tracking-wide text-muted">Customer #${c.id} · since ${esc(c.created_at)}</p><h1 class="font-head text-xl font-extrabold text-navy">${esc(c.name)}</h1></div>
+          <span class="badge">${data.quotes.length} request(s)</span>
+        </div>
+        <form id="customerForm" class="mt-5 grid gap-3 sm:grid-cols-2">
+          <div><label class="field-label" for="custName">Name</label><input id="custName" class="field" value="${esc(c.name || "")}"></div>
+          <div><label class="field-label" for="custCompany">Company</label><input id="custCompany" class="field" value="${esc(c.company || "")}"></div>
+          <div><label class="field-label" for="custEmail">Email</label><input id="custEmail" type="email" class="field" value="${esc(c.email || "")}"></div>
+          <div><label class="field-label" for="custPhone">Phone</label><input id="custPhone" class="field" value="${esc(c.phone || "")}"></div>
+          <div><label class="field-label" for="custAddress">Address</label><input id="custAddress" class="field" value="${esc(c.address || "")}"></div>
+          <div><label class="field-label" for="custCity">City</label><input id="custCity" class="field" value="${esc(c.city || "")}"></div>
+          <div class="sm:col-span-2"><label class="field-label" for="custNotes">Internal notes</label><textarea id="custNotes" rows="3" class="field">${esc(c.notes || "")}</textarea></div>
+          <button class="btn-primary justify-self-start">Save customer</button>
+        </form>
+      </div>
+      <h2 class="mb-3 mt-6 font-head text-lg font-bold text-navy">Requests</h2>
+      ${data.quotes.length ? `<div class="table-wrap"><table class="data-table"><thead><tr><th>Reference</th><th>Type</th><th>Service</th><th>Estimate</th><th>Quoted</th><th>Status</th><th>Date</th></tr></thead><tbody>
+        ${data.quotes.map(q => `<tr data-id="${q.id}"><td class="font-mono text-xs font-bold text-navy">${esc(q.reference)}</td><td>${esc(q.shipment_type)}</td><td>${q.service_option === "collect" ? "Collect" : "Drop-off"}</td><td>${zar(q.estimate_total)}</td><td>${zar(q.quoted_amount)}</td><td><span class="badge">${esc(statusLabel(q.status))}</span></td><td class="text-xs text-muted">${esc(q.created_at)}</td></tr>`).join("")}
+      </tbody></table></div>` : `<div class="card p-6 text-sm text-muted">No requests for this customer.</div>`}`;
+    bindTableRows();
+    document.getElementById("customerForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      try {
+        await api(`/api/admin/customers/${id}`, {
+          method: "PATCH",
+          body: JSON.stringify({
+            name: document.getElementById("custName").value,
+            company: document.getElementById("custCompany").value,
+            email: document.getElementById("custEmail").value,
+            phone: document.getElementById("custPhone").value,
+            address: document.getElementById("custAddress").value,
+            city: document.getElementById("custCity").value,
+            notes: document.getElementById("custNotes").value
+          })
+        });
+        toast("Customer saved.");
+        renderCustomerDetail(id);
+      } catch (err) { toast(err.message, true); }
+    });
+  }
+
+  // ---------------- Users & roles ----------------
+  async function renderUsers() {
+    if (!state.roles.length) {
+      const data = await api("/api/admin/users");
+      state.roles = data.roles;
+    }
+    const data = await api("/api/admin/users");
+    const edit = state.editUser;
+    view.innerHTML = `
+      <h1 class="mb-1 font-head text-2xl font-extrabold text-navy">Users &amp; roles</h1>
+      <p class="mb-4 text-sm text-muted">Staff accounts and what they can access. Admin-only area.</p>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Active</th><th>Last login</th><th></th></tr></thead><tbody>
+        ${data.users.map(u => `<tr><td><b>${esc(u.name)}</b></td><td class="text-xs">${esc(u.email)}</td><td><span class="badge">${esc(u.role)}</span></td><td>${yes(u.active)}</td><td class="text-xs text-muted">${esc(u.last_login || "Never")}</td><td><button class="text-xs font-semibold text-brand" data-edit-user="${u.id}">Edit</button></td></tr>`).join("")}
+      </tbody></table></div>
+      <div class="card mt-4 max-w-2xl p-5">
+        <h2 class="mb-3 font-head text-lg font-bold text-navy">${edit ? `Edit user #${edit.id}` : "Create user"}</h2>
+        <form id="userForm" class="grid gap-3 sm:grid-cols-2">
+          <input type="hidden" id="userId" value="${edit?.id || ""}">
+          <div><label class="field-label" for="userName">Name</label><input id="userName" class="field" value="${esc(edit?.name || "")}"></div>
+          <div><label class="field-label" for="userEmail">Email</label><input id="userEmail" type="email" class="field" value="${esc(edit?.email || "")}" ${edit ? "readonly" : ""}></div>
+          <div><label class="field-label" for="userRole">Role</label><select id="userRole" class="field">${state.roles.map(r => `<option ${r === (edit?.role || "sales") ? "selected" : ""}>${r}</option>`).join("")}</select></div>
+          <div><label class="field-label" for="userActive">Account</label><select id="userActive" class="field"><option value="1" ${!edit || edit.active ? "selected" : ""}>Active</option><option value="0" ${edit && !edit.active ? "selected" : ""}>Inactive</option></select></div>
+          <div class="sm:col-span-2"><label class="field-label" for="userPassword">${edit ? "New password (leave blank to keep)" : "Password (10+ characters)"}</label><input id="userPassword" type="password" class="field" autocomplete="new-password"></div>
+          <div class="flex gap-2"><button class="btn-primary">${edit ? "Save user" : "Create user"}</button>${edit ? '<button type="button" id="cancelUserEdit" class="btn-outline">Cancel</button>' : ""}</div>
+        </form>
+      </div>`;
+    view.querySelectorAll("[data-edit-user]").forEach(btn => btn.addEventListener("click", () => {
+      state.editUser = data.users.find(u => u.id === Number(btn.dataset.editUser));
+      renderUsers();
+    }));
+    document.getElementById("cancelUserEdit")?.addEventListener("click", () => { state.editUser = null; renderUsers(); });
+    document.getElementById("userForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const id = document.getElementById("userId").value;
+      const body = {
+        name: document.getElementById("userName").value,
+        role: document.getElementById("userRole").value,
+        active: document.getElementById("userActive").value === "1",
+        password: document.getElementById("userPassword").value || undefined
+      };
+      try {
+        if (id) {
+          await api(`/api/admin/users/${id}`, { method: "PATCH", body: JSON.stringify(body) });
+        } else {
+          await api("/api/admin/users", { method: "POST", body: JSON.stringify({ ...body, email: document.getElementById("userEmail").value, password: document.getElementById("userPassword").value }) });
+        }
+        state.editUser = null;
+        toast("User saved.");
+        renderUsers();
+      } catch (err) { toast(err.message, true); }
+    });
+  }
+
+  // ---------------- Audit log ----------------
+  async function renderAudit() {
+    const data = await api("/api/admin/audit?limit=200");
+    view.innerHTML = `
+      <h1 class="mb-1 font-head text-2xl font-extrabold text-navy">Audit log</h1>
+      <p class="mb-4 text-sm text-muted">Recent staff and system actions. Admin-only area.</p>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Entity</th><th>Details</th></tr></thead><tbody>
+        ${data.entries.map(e => `<tr><td class="whitespace-nowrap text-xs text-muted">${esc(e.created_at)}</td><td class="text-xs">${esc(e.actor || "")}</td><td><span class="badge">${esc(e.action)}</span></td><td class="text-xs">${esc(e.entity || "")}${e.entity_id ? ` #${esc(e.entity_id)}` : ""}</td><td class="max-w-[320px] truncate text-xs text-muted" title="${esc(e.details || "")}">${esc(e.details || "")}</td></tr>`).join("") || '<tr><td colspan="5" class="text-sm text-muted">No activity yet.</td></tr>'}
+      </tbody></table></div>`;
   }
 
   // ---------------- Settings ----------------
@@ -230,21 +429,26 @@
           <button class="btn-outline justify-self-start !px-4 !py-2 text-xs">Update password</button>
         </form>
       </div>`;
-    document.getElementById("settingsForm").addEventListener("submit", async event => {
-      event.preventDefault();
-      const updates = {};
-      try {
-        for (const key of keys) updates[key] = JSON.parse(event.target.elements[key].value);
-      } catch (err) {
-        toast("Invalid JSON: " + err.message, true);
-        return;
-      }
-      try {
-        await api("/api/admin/settings", { method: "PUT", body: JSON.stringify({ settings: updates }) });
-        toast("Settings saved.");
-        renderSettings();
-      } catch (err) { toast(err.message, true); }
-    });
+    const settingsForm = document.getElementById("settingsForm");
+    if (state.user.role !== "admin") {
+      settingsForm.remove(); // rates are admin-only; password change stays available
+    } else {
+      settingsForm.addEventListener("submit", async event => {
+        event.preventDefault();
+        const updates = {};
+        try {
+          for (const key of keys) updates[key] = JSON.parse(event.target.elements[key].value);
+        } catch (err) {
+          toast("Invalid JSON: " + err.message, true);
+          return;
+        }
+        try {
+          await api("/api/admin/settings", { method: "PUT", body: JSON.stringify({ settings: updates }) });
+          toast("Settings saved.");
+          renderSettings();
+        } catch (err) { toast(err.message, true); }
+      });
+    }
 
     document.getElementById("passwordForm").addEventListener("submit", async event => {
       event.preventDefault();

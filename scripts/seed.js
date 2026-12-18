@@ -4,6 +4,7 @@
 //        npm run seed -- --demo -> also add demo quote requests
 const { db } = require("../src/db");
 const { hashPassword } = require("../src/auth");
+const { upsertCustomer } = require("../src/customers");
 
 const email = (process.env.ADMIN_EMAIL || "admin@saprolo.co.za").toLowerCase();
 const password = process.env.ADMIN_PASSWORD || "ChangeMe123!";
@@ -63,5 +64,20 @@ if (process.argv.includes("--demo")) {
   }
   console.log(`Added ${demoRows.length} demo quote requests.`);
 }
+
+// Link existing quote requests to customer records.
+const unlinked = db.all("SELECT * FROM quotes WHERE customer_id IS NULL");
+for (const quote of unlinked) {
+  const customerId = upsertCustomer({
+    name: quote.contact_name,
+    company: quote.company,
+    email: quote.contact_email,
+    phone: quote.contact_phone,
+    address: quote.collection_address,
+    city: quote.collection_city
+  });
+  db.run("UPDATE quotes SET customer_id = ? WHERE id = ?", [customerId, quote.id]);
+}
+if (unlinked.length) console.log(`Linked ${unlinked.length} quote request(s) to customer records.`);
 
 db.close();

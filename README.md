@@ -117,8 +117,22 @@ Admin (session cookie):
 - `POST /api/admin/login`, `POST /api/admin/logout`, `GET /api/admin/me`
 - `GET /api/admin/quotes`, `GET /api/admin/quotes/:id`, `PATCH /api/admin/quotes/:id`
 - `GET /api/admin/stats`
+- `GET /api/admin/customers`, `GET /api/admin/customers/:id`, `PATCH /api/admin/customers/:id`
+- `GET /api/admin/users`, `POST /api/admin/users`, `PATCH /api/admin/users/:id` (admin only)
+- `GET /api/admin/audit` (admin only)
+- `GET /api/admin/quotes/:id/documents`, `POST /api/admin/quotes/:id/documents`
+- `GET /api/admin/documents/:id/download`, `DELETE /api/admin/documents/:id`
 - `GET /api/admin/settings`, `PUT /api/admin/settings`
 - `PATCH /api/admin/password`
+
+## Admin console
+
+- **Roles:** `admin`, `sales`, `operations`, `warehouse`, `readonly`. Admin-only areas are Users & roles, Audit log and rate settings.
+- **Quote desk:** status, formal quoted amount, assignment, priority, payment status, deposit, due date, quote validity, internal notes, customer email, timeline.
+- **Customers:** created automatically from quote requests and deduplicated by email (falling back to phone); editable contact details and internal notes.
+- **Documents:** upload PDF/images/Office/text files (max 10 MB) against a request, mark internal or customer-visible, download or delete. Files are stored in `data/uploads`, outside the public web root.
+- **Audit log:** logins, quote updates, settings changes, user changes and document activity.
+- **Users:** create staff accounts, change roles, deactivate accounts, reset passwords. At least one active admin is always enforced.
 
 ## Data model
 
@@ -149,7 +163,7 @@ benchmark scaling, backhaul discount and insurance minimum.
 ## Roadmap (from the client proposal)
 
 - Phase 2 – customer quote tool ✅
-- Phase 3 – admin dashboard, rate settings, status management ✅ (first version)
+- Phase 3 – admin dashboard, quote desk, customers, documents, RBAC, audit log, rate settings ✅ (foundation)
 - Phase 4 – collection scheduling, warehouse receiving, dispatch, proof of delivery
 - Phase 5 – more South African pickup cities and Mozambican destinations
 

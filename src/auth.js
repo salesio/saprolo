@@ -4,6 +4,7 @@ const { db } = require("./db");
 const SESSION_COOKIE = "sap_session";
 const SESSION_HOURS = 8;
 const SCRYPT_KEYLEN = 64;
+const ROLES = ["admin", "sales", "operations", "warehouse", "readonly"];
 
 function hashPassword(password, salt = crypto.randomBytes(16).toString("hex")) {
   const derived = crypto.scryptSync(String(password), salt, SCRYPT_KEYLEN).toString("hex");
@@ -55,6 +56,18 @@ function requireAuth(req, res, next) {
   next();
 }
 
+function requireRole(...roles) {
+  return (req, res, next) => {
+    const user = getUserFromRequest(req);
+    if (!user) return res.status(401).json({ error: "Authentication required." });
+    if (user.role !== "admin" && !roles.includes(user.role)) {
+      return res.status(403).json({ error: "You do not have permission to do that." });
+    }
+    req.user = user;
+    next();
+  };
+}
+
 function cookieOptions() {
   return {
     httpOnly: true,
@@ -67,11 +80,13 @@ function cookieOptions() {
 
 module.exports = {
   SESSION_COOKIE,
+  ROLES,
   hashPassword,
   verifyPassword,
   createSession,
   getUserFromRequest,
   destroySession,
   requireAuth,
+  requireRole,
   cookieOptions
 };
