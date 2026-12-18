@@ -53,6 +53,20 @@
     document.getElementById("resultAmount").textContent =
       `${zar(data.estimateTotal)} ${data.estimateIsFormal ? tr("trk_quoted", "(quoted)") : tr("trk_indicative", "(indicative estimate)")}`;
     document.getElementById("resultUpdated").textContent = data.updatedAt;
+
+    const stages = data.stages || [];
+    const shipmentIndex = stages.findIndex(stage => stage.key === data.shipmentStatus);
+    const quoteIndex = stages.findIndex(stage => stage.key === data.status);
+    const activeIndex = shipmentIndex >= 0 ? shipmentIndex : quoteIndex;
+    const percent = activeIndex >= 0 ? Math.round(((activeIndex + 1) / stages.length) * 100) : 0;
+    document.getElementById("trackStepper").innerHTML = `
+      <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wide text-muted"><span>${esc(tr("trk_progress", "Progress"))}</span><span>${activeIndex >= 0 ? `${activeIndex + 1} / ${stages.length}` : ""}</span></div>
+      <div class="mt-2 h-2 overflow-hidden rounded-full bg-line"><div class="h-full rounded-full bg-gradient-to-r from-brand to-green transition-all" style="width:${percent}%"></div></div>
+      <div class="mt-2 flex justify-between">${stages.map((stage, index) => `<span class="h-2.5 w-2.5 rounded-full ${index <= activeIndex ? "bg-green" : "bg-line"}" title="${esc(tr(`status_${stage.key}`, stage.label))}"></span>`).join("")}</div>
+      <p class="mt-2 text-sm font-semibold text-navy">${esc(activeIndex >= 0 ? tr(`status_${stages[activeIndex].key}`, stages[activeIndex].label) : data.statusLabel)}</p>
+      ${data.shipmentStatus === "on_hold" ? `<p class="mt-1 text-xs font-semibold text-amber-600">${esc(tr("status_on_hold", "On hold"))}</p>` : ""}
+      ${data.podReceiver ? `<p class="mt-2 text-xs text-muted">${esc(tr("trk_pod", "Received by"))}: <b>${esc(data.podReceiver)}</b>${data.deliveredAt ? ` · ${esc(data.deliveredAt)}` : ""}</p>` : ""}`;
+
     document.getElementById("timeline").innerHTML = data.timeline.slice().reverse().map((event, index) => `
       <li class="relative">
         <span class="absolute -left-[30px] top-1 grid h-4 w-4 place-items-center rounded-full ${index === 0 ? "bg-green ring-4 ring-green/20" : "bg-line"}"></span>

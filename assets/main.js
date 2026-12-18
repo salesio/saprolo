@@ -790,6 +790,11 @@ Object.assign(I18N.af, {
   accept_err: "Probeer weer.", accept_notfound: "Kwotasie nie gevind nie. Kyk die skakel of kontak SAPROLO."
 });
 
+// Tracking polish.
+Object.assign(I18N.en, { trk_help: "Need help with your shipment?", trk_help_link: "WhatsApp SAPROLO", trk_pod: "Received by" });
+Object.assign(I18N.pt, { trk_help: "Precisa de ajuda com o envio?", trk_help_link: "WhatsApp SAPROLO", trk_pod: "Recebido por" });
+Object.assign(I18N.af, { trk_help: "Hulp nodig met jou versending?", trk_help_link: "WhatsApp SAPROLO", trk_pod: "Ontvang deur" });
+
 let lang = localStorage.getItem("saprolo_lang");
 if (!I18N[lang]) lang = "en";
 const t = k => (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;

@@ -208,6 +208,23 @@ db.exec(`
     active INTEGER NOT NULL DEFAULT 1,
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
   );
+
+  CREATE TABLE IF NOT EXISTS notifications (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    quote_id INTEGER,
+    channel TEXT NOT NULL DEFAULT 'email',
+    template TEXT NOT NULL,
+    recipient TEXT,
+    subject TEXT,
+    body TEXT,
+    status TEXT NOT NULL DEFAULT 'queued',
+    error TEXT,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    sent_at TEXT,
+    FOREIGN KEY (quote_id) REFERENCES quotes(id) ON DELETE CASCADE
+  );
+
+  CREATE INDEX IF NOT EXISTS idx_notifications_quote ON notifications(quote_id);
 `);
 
 // Lightweight migrations for databases created by an earlier version.
@@ -236,6 +253,8 @@ ensureColumn("quotes", "sent_at", "TEXT");
 ensureColumn("quotes", "accepted_by", "TEXT");
 ensureColumn("quotes", "decline_reason", "TEXT");
 ensureColumn("users", "last_login", "TEXT");
+ensureColumn("sessions", "csrf_token", "TEXT");
+ensureColumn("quote_events", "visibility", "TEXT DEFAULT 'customer'");
 ensureColumn("documents", "mime_type", "TEXT");
 ensureColumn("documents", "size_bytes", "INTEGER");
 ensureColumn("documents", "visibility", "TEXT DEFAULT 'internal'");

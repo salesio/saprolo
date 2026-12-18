@@ -2,6 +2,7 @@ const crypto = require("crypto");
 const { db } = require("./db");
 
 const SESSION_COOKIE = "sap_session";
+const CSRF_COOKIE = "sap_csrf";
 const SESSION_HOURS = 8;
 const SCRYPT_KEYLEN = 64;
 const ROLES = ["admin", "sales", "operations", "warehouse", "readonly"];
@@ -23,10 +24,11 @@ function verifyPassword(password, stored) {
 function createSession(userId) {
   const token = crypto.randomBytes(32).toString("hex");
   const id = crypto.createHash("sha256").update(token).digest("hex");
+  const csrfToken = crypto.randomBytes(24).toString("hex");
   const expiresAt = Date.now() + SESSION_HOURS * 60 * 60 * 1000;
-  db.run("INSERT INTO sessions (id, user_id, expires_at) VALUES (?, ?, ?)", [id, userId, expiresAt]);
+  db.run("INSERT INTO sessions (id, user_id, expires_at, csrf_token) VALUES (?, ?, ?, ?)", [id, userId, expiresAt, csrfToken]);
   db.run("DELETE FROM sessions WHERE expires_at < ?", [Date.now()]);
-  return { token, expiresAt };
+  return { token, csrfToken, expiresAt };
 }
 
 function getUserFromRequest(req) {
@@ -68,18 +70,34 @@ function requireRole(...roles) {
   };
 }
 
-function cookieOptions() {
+function cookieOptions(overrides = {}) {
   return {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
     maxAge: SESSION_HOURS * 60 * 60 * 1000,
-    path: "/"
+    path: "/",
+    ...overrides
   };
+}
+
+// Double-submit CSRF check for cookie-authenticated admin writes.
+function csrfProtection(req, res, next) {
+  if (["GET", "HEAD", "OPTIONS"].includes(req.method)) return next();
+  if (req.path === "/login") return next();
+  const cookie = req.cookies?.[CSRF_COOKIE] || "";
+  const header = req.get("X-CSRF-Token") || "";
+  const a = Buffer.from(cookie);
+  const b = Buffer.from(header);
+  if (!a.length || a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+    return res.status(403).json({ error: "Invalid or missing CSRF token. Refresh the page and try again." });
+  }
+  next();
 }
 
 module.exports = {
   SESSION_COOKIE,
+  CSRF_COOKIE,
   ROLES,
   hashPassword,
   verifyPassword,
@@ -88,5 +106,6 @@ module.exports = {
   destroySession,
   requireAuth,
   requireRole,
+  csrfProtection,
   cookieOptions
 };

@@ -127,6 +127,9 @@ Admin (session cookie):
 - `PATCH /api/admin/quotes/:id/shipment`, `POST /api/admin/quotes/:id/collection`, `POST /api/admin/quotes/:id/milestone`, `POST /api/admin/quotes/:id/deliver`
 - `PATCH /api/admin/jobs/:id`
 - `GET /api/admin/fleet`, `POST/PATCH /api/admin/fleet/vehicles`, `POST/PATCH /api/admin/fleet/drivers`
+- `GET /api/admin/reports`, `GET /api/admin/reports/export.csv`
+- `POST /api/admin/notifications/:id/resend`
+- `GET /api/health`
 - `GET /api/admin/settings`, `PUT /api/admin/settings`
 - `PATCH /api/admin/password`
 
@@ -140,6 +143,9 @@ Admin (session cookie):
 - **Users:** create staff accounts, change roles, deactivate accounts, reset passwords. At least one active admin is always enforced.
 - **Fulfilment:** collection job scheduling with driver/vehicle, collection completion, warehouse receiving (weight, dimensions, storage location, discrepancies), dispatch details (vehicle, driver, seal), milestone updates, exception handling and proof of delivery (receiver, signature, notes, uploaded POD documents).
 - **Fleet:** vehicles and drivers with active/inactive management, used by collection and dispatch jobs.
+- **Notifications:** every customer email is logged with template, recipient, status and error; staff can resend from the request page.
+- **Reports:** date-range KPIs (requests, quoted/accepted value, conversion, average quote response, delivered, exceptions), status/month/destination/service breakdowns and CSV export.
+- **Tracking:** verified reference + email lookup, operational progress stepper, customer-safe timeline, POD receiver, and WhatsApp help link.
 
 ## Data model
 
@@ -160,6 +166,9 @@ benchmark scaling, backhaul discount and insurance minimum.
 ## Deployment notes
 
 - Run behind HTTPS; set `NODE_ENV=production` so session cookies are `Secure`.
+- Set `PUBLIC_URL` (e.g. `https://app.saprolo.co.za`) so quotation acceptance links in emails use the public address.
+- Back up the database regularly: `npm run backup` writes a consistent copy via `VACUUM INTO` (honours `DATA_DIR` / `BACKUP_DIR`). Schedule it with cron.
+- Admin writes use double-submit CSRF protection, the app sets a Content-Security-Policy and other security headers, uploads are MIME- and signature-checked, and admin sessions expire after 8 hours.
 - Set `PORT`, SMTP variables and a strong admin password in the environment.
 - Back up `data/saprolo.sqlite` (WAL mode). Do not serve the `data/` directory
   publicly – the Express app only serves the marketing pages, `assets/` and
@@ -173,6 +182,7 @@ benchmark scaling, backhaul discount and insurance minimum.
 - Phase 3 – admin dashboard, quote desk, customers, documents, RBAC, audit log, rate settings ✅ (foundation)
 - Phase 4 – collection scheduling, warehouse receiving, dispatch, proof of delivery ✅ (first version)
 - Phase 5 – more South African pickup cities and Mozambican destinations
+- Reporting, notification log, tracking polish and security hardening ✅
 
 Still to confirm with SAPROLO: final warehouse hours, collection coverage,
 Maputo delivery model, approved tariffs and volumetric divisor, insurance terms,

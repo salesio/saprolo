@@ -8,6 +8,7 @@ const { estimateQuote, round2 } = require("./src/pricing");
 const { roadKm, WAREHOUSE } = require("./src/locations");
 const {
   SESSION_COOKIE,
+  CSRF_COOKIE,
   hashPassword,
   verifyPassword,
   createSession,
@@ -15,6 +16,7 @@ const {
   destroySession,
   requireAuth,
   requireRole,
+  csrfProtection,
   ROLES,
   cookieOptions
 } = require("./src/auth");
@@ -22,7 +24,8 @@ const { sendMail } = require("./src/mailer");
 const { upsertCustomer } = require("./src/customers");
 const { normalizeLines } = require("./src/quote-lines");
 const { quotePdf } = require("./src/quote-pdf");
-const { canTransition } = require("./src/shipment");
+const { canTransition, OPERATIONAL_FLOW } = require("./src/shipment");
+const { notifyCustomer, resendNotification } = require("./src/notifications");
 
 const app = express();
 const ROOT = __dirname;
@@ -45,12 +48,47 @@ const upload = multer({
   }
 });
 
+// multer trusts the browser's MIME type, so also check the file signature.
+function fileSignatureValid(buffer, mimetype) {
+  const starts = bytes => bytes.every((byte, index) => buffer[index] === byte);
+  switch (mimetype) {
+    case "application/pdf": return buffer.slice(0, 5).toString() === "%PDF-";
+    case "image/png": return starts([0x89, 0x50, 0x4e, 0x47]);
+    case "image/jpeg": return starts([0xff, 0xd8, 0xff]);
+    case "image/webp": return buffer.slice(0, 4).toString() === "RIFF" && buffer.slice(8, 12).toString() === "WEBP";
+    case "application/msword":
+    case "application/vnd.ms-excel": return starts([0xd0, 0xcf, 0x11, 0xe0]);
+    case "application/vnd.openxmlformats-officedocument.wordprocessingml.document":
+    case "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": return starts([0x50, 0x4b]);
+    default: return true; // text/plain and text/csv
+  }
+}
+
 app.disable("x-powered-by");
+app.set("trust proxy", 1);
 app.use(express.json({ limit: "200kb" }));
 app.use((req, res, next) => {
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
   res.setHeader("X-Frame-Options", "DENY");
+  res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  res.setHeader("Content-Security-Policy", [
+    "default-src 'self'",
+    "img-src 'self' data: https://images.unsplash.com",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src https://fonts.gstatic.com",
+    "script-src 'self' 'unsafe-inline'",
+    "connect-src 'self'",
+    "frame-ancestors 'none'",
+    "base-uri 'self'",
+    "form-action 'self'"
+  ].join("; "));
+  next();
+});
+app.use((req, res, next) => {
+  if (!req.path.startsWith("/api")) return next();
+  const started = Date.now();
+  res.on("finish", () => console.log(`${req.method} ${req.originalUrl} ${res.statusCode} ${Date.now() - started}ms`));
   next();
 });
 
@@ -66,6 +104,8 @@ app.use((req, res, next) => {
   }
   next();
 });
+
+app.use("/api/admin", csrfProtection);
 
 // Very small in-memory rate limiter (per IP + bucket).
 const buckets = new Map();
@@ -138,17 +178,12 @@ function recordMilestone(req, quote, status, note, notify) {
   );
   db.run("UPDATE quotes SET status = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?", [status, quote.id]);
   const label = getSetting("statuses").find(s => s.key === status)?.label || status;
-  db.run("INSERT INTO quote_events (quote_id, status, note, created_by) VALUES (?, ?, ?, ?)", [
+  db.run("INSERT INTO quote_events (quote_id, status, note, created_by, visibility) VALUES (?, ?, ?, ?, 'customer')", [
     quote.id, status, text(note, 1000) || label, req.user?.email || "system"
   ]);
   audit(req, "shipment.milestone", "quote", quote.id, { from: shipment.status, to: status, note: text(note, 300) || undefined });
   if (notify) {
-    const customerMessage = getSetting("statuses").find(s => s.key === status)?.customer || label;
-    sendMail({
-      to: quote.contact_email,
-      subject: `SAPROLO update for ${quote.reference}: ${label}`,
-      text: `Hi ${quote.contact_name},\n\n${customerMessage}\n${note ? `\n${note}\n` : ""}\nReference: ${quote.reference}\n\nSAPROLO Procurement & Logistics`
-    }).catch(err => console.error("mail error", err));
+    notifyCustomer({ quote, template: "milestone", status, note }).catch(err => console.error("mail error", err));
   }
   return db.get("SELECT * FROM shipments WHERE id = ?", [shipment.id]);
 }
@@ -193,6 +228,11 @@ function publicConfig() {
 }
 
 // ---------------- Public API ----------------
+app.get("/api/health", (req, res) => {
+  db.get("SELECT 1 AS ok");
+  res.json({ ok: true, now: new Date().toISOString() });
+});
+
 app.get("/api/config", (req, res) => res.json(publicConfig()));
 
 app.post("/api/quotes", rateLimit("quote", 20, 10 * 60 * 1000), async (req, res) => {
@@ -238,9 +278,15 @@ app.post("/api/quotes", rateLimit("quote", 20, 10 * 60 * 1000), async (req, res)
     if (!(Number(b.widthCm) > 0)) errors.widthCm = "Width is required.";
     if (!(Number(b.heightCm) > 0)) errors.heightCm = "Height is required.";
     if (!(Number(b.weightKg) > 0)) errors.weightKg = "Weight is required.";
+    if (Number(b.qty) > 100000 || [b.lengthCm, b.widthCm, b.heightCm].some(v => Number(v) > 100000) || Number(b.weightKg) > 10000000) {
+      errors.size = "Shipment dimensions or weight are outside the supported range.";
+    }
   } else if (!(Number(b.tons) > 0)) {
     errors.tons = "Tonnage must be greater than zero.";
+  } else if (Number(b.tons) > 10000000) {
+    errors.tons = "Tonnage is outside the supported range.";
   }
+  if (Number(b.declaredValue) > 1e12) errors.declaredValue = "Declared value is outside the supported range.";
 
   if (Object.keys(errors).length) return res.status(400).json({ error: "Please check the highlighted fields.", errors });
 
@@ -307,7 +353,7 @@ app.post("/api/quotes", rateLimit("quote", 20, 10 * 60 * 1000), async (req, res)
     city: collectionCity
   });
   db.run("UPDATE quotes SET customer_id = ? WHERE id = ?", [customerId, quoteId]);
-  db.run("INSERT INTO quote_events (quote_id, status, note, created_by) VALUES (?, 'received', ?, 'customer')", [
+  db.run("INSERT INTO quote_events (quote_id, status, note, created_by, visibility) VALUES (?, 'received', ?, 'customer', 'customer')", [
     quoteId, "Quote request submitted from the website."
   ]);
 
@@ -323,10 +369,10 @@ app.post("/api/quotes", rateLimit("quote", 20, 10 * 60 * 1000), async (req, res)
   ].filter(Boolean).join("\n");
 
   Promise.allSettled([
-    sendMail({
-      to: contactEmail,
-      subject: `SAPROLO request received: ${reference}`,
-      text: `Hi ${contactName},\n\nThank you for your request. We received it and will review it shortly.\n\n${summary}\n\nSAPROLO Procurement & Logistics\n${company.phone}`
+    notifyCustomer({
+      quote: { id: quoteId, reference, contact_name: contactName, contact_email: contactEmail, service_option: serviceOption, destination },
+      template: "request_received",
+      extra: { estimate: estimate.subtotal }
     }),
     sendMail({
       to: company.email,
@@ -378,9 +424,10 @@ app.get("/api/track", rateLimit("track", 30, 10 * 60 * 1000), (req, res) => {
   if (!quote || quote.contact_email.toLowerCase() !== email) {
     return res.status(404).json({ error: "No shipment found for that reference and email." });
   }
-  const events = db.all("SELECT status, note, created_at FROM quote_events WHERE quote_id = ? ORDER BY id ASC", [quote.id]);
+  const events = db.all("SELECT status, note, created_at FROM quote_events WHERE quote_id = ? AND COALESCE(visibility, 'customer') = 'customer' ORDER BY id ASC", [quote.id]);
   const statuses = getSetting("statuses");
   const label = key => statuses.find(s => s.key === key)?.label || key;
+  const shipment = db.get("SELECT * FROM shipments WHERE quote_id = ?", [quote.id]);
   res.json({
     reference: quote.reference,
     status: quote.status,
@@ -396,6 +443,11 @@ app.get("/api/track", rateLimit("track", 30, 10 * 60 * 1000), (req, res) => {
     estimateIsFormal: quote.quoted_amount != null,
     createdAt: quote.created_at,
     updatedAt: quote.updated_at,
+    shipmentStatus: shipment?.status || "pending",
+    dispatchedAt: shipment?.dispatched_at || null,
+    deliveredAt: shipment?.delivered_at || null,
+    podReceiver: shipment?.pod_receiver || null,
+    stages: OPERATIONAL_FLOW.map(key => ({ key, label: label(key) })),
     timeline: events.map(e => ({ status: e.status, label: label(e.status), note: e.note, at: e.created_at }))
   });
 });
@@ -429,14 +481,16 @@ app.post("/api/admin/login", rateLimit("login", 10, 15 * 60 * 1000), (req, res) 
   db.run("UPDATE users SET last_login = CURRENT_TIMESTAMP WHERE id = ?", [user.id]);
   req.user = { id: user.id, email: user.email };
   audit(req, "login", "user", user.id);
-  const { token, expiresAt } = createSession(user.id);
+  const { token, csrfToken, expiresAt } = createSession(user.id);
   res.cookie(SESSION_COOKIE, token, cookieOptions());
+  res.cookie(CSRF_COOKIE, csrfToken, cookieOptions({ httpOnly: false }));
   res.json({ user: { id: user.id, email: user.email, name: user.name, role: user.role }, expiresAt });
 });
 
 app.post("/api/admin/logout", (req, res) => {
   destroySession(req);
   res.clearCookie(SESSION_COOKIE, { path: "/" });
+  res.clearCookie(CSRF_COOKIE, { path: "/" });
   res.json({ ok: true });
 });
 
@@ -497,8 +551,9 @@ app.get("/api/admin/quotes/:id", requireAuth, (req, res) => {
   const jobs = db.all("SELECT * FROM jobs WHERE quote_id = ? ORDER BY id DESC", [quote.id]);
   const vehicles = db.all("SELECT * FROM vehicles WHERE active = 1 ORDER BY name");
   const drivers = db.all("SELECT * FROM drivers WHERE active = 1 ORDER BY name");
+  const notifications = db.all("SELECT id, channel, template, recipient, subject, status, error, created_at, sent_at FROM notifications WHERE quote_id = ? ORDER BY id DESC", [quote.id]);
   res.json({
-    quote, events, statuses: getSetting("statuses"), documents, users, customer, versions, shipment, jobs, vehicles, drivers,
+    quote, events, statuses: getSetting("statuses"), documents, users, customer, versions, shipment, jobs, vehicles, drivers, notifications,
     acceptUrl: quote.accept_token ? `${baseUrl(req)}/accept.html?token=${quote.accept_token}` : null
   });
 });
@@ -544,20 +599,15 @@ app.patch("/api/admin/quotes/:id", requireRole("sales", "operations"), (req, res
   );
   if (Object.keys(changes).length || b.note) {
     const summary = Object.entries(changes).map(([k, [a, z]]) => `${k}: ${a ?? "–"} → ${z ?? "–"}`).join("; ");
-    db.run("INSERT INTO quote_events (quote_id, status, note, created_by) VALUES (?, ?, ?, ?)", [
-      id, status, text(b.note, 1000) || summary || null, req.user.email
+    db.run("INSERT INTO quote_events (quote_id, status, note, created_by, visibility) VALUES (?, ?, ?, ?, ?)", [
+      id, status, text(b.note, 1000) || summary || null, req.user.email, b.notify ? "customer" : "internal"
     ]);
   }
   audit(req, "quote.update", "quote", id, { changes, note: text(b.note, 500) || undefined });
 
   if (b.notify) {
-    const label = getSetting("statuses").find(s => s.key === status)?.label || status;
-    const customerMessage = getSetting("statuses").find(s => s.key === status)?.customer || "";
-    sendMail({
-      to: quote.contact_email,
-      subject: `SAPROLO update for ${quote.reference}: ${label}`,
-      text: `Hi ${quote.contact_name},\n\n${customerMessage}\n${quotedAmount != null ? `Quoted amount: ${money(quotedAmount)}\n` : ""}${b.note ? `\n${b.note}\n` : ""}\nReference: ${quote.reference}\n\nSAPROLO Procurement & Logistics`
-    }).catch(err => console.error("mail error", err));
+    notifyCustomer({ quote, template: "admin_message", status, note: text(b.note, 1000), extra: { quotedAmount } })
+      .catch(err => console.error("mail error", err));
   }
 
   res.json({ ok: true, quote: db.get("SELECT * FROM quotes WHERE id = ?", [id]) });
@@ -621,10 +671,10 @@ app.post("/api/admin/quotes/:id/send-quote", requireRole("sales", "operations"),
     const customer = quote.customer_id ? db.get("SELECT * FROM customers WHERE id = ?", [quote.customer_id]) : null;
     const subtotal = quote.quoted_amount ?? lines.reduce((sum, line) => sum + (Number(line.amount) || 0), 0);
     const pdf = await quotePdf({ quote: { ...quote, accept_token: token, valid_until: validUntil }, customer, company: getSetting("company"), lines, subtotal, acceptUrl });
-    const mail = await sendMail({
-      to: quote.contact_email,
-      subject: `SAPROLO quotation ${quote.reference}`,
-      text: `Hi ${quote.contact_name},\n\nPlease find your SAPROLO quotation ${quote.reference} attached.\n\nTotal: ${money(subtotal)} (excl. VAT and duties)\nValid until: ${validUntil || "to be confirmed"}\n\nAccept or decline online:\n${acceptUrl}\n\nSAPROLO Procurement & Logistics`,
+    const mail = await notifyCustomer({
+      quote,
+      template: "quote_sent",
+      extra: { total: subtotal, validUntil, acceptUrl },
       attachments: [{ filename: `${quote.reference}.pdf`, content: pdf }]
     });
     db.run("UPDATE quotes SET status = 'quote_sent', sent_at = CURRENT_TIMESTAMP, updated_at = CURRENT_TIMESTAMP WHERE id = ?", [id]);
@@ -664,18 +714,19 @@ app.post("/api/public/quotes/:token/respond", rateLimit("accept", 40, 10 * 60 * 
   const message = text(req.body?.message, 2000);
   if (decision === "accept") {
     db.run("UPDATE quotes SET accepted_at = CURRENT_TIMESTAMP, accepted_by = ?, status = 'awaiting_confirmation', updated_at = CURRENT_TIMESTAMP WHERE id = ?", [name, quote.id]);
-    db.run("INSERT INTO quote_events (quote_id, status, note, created_by) VALUES (?, 'awaiting_confirmation', ?, 'customer')", [
+    db.run("INSERT INTO quote_events (quote_id, status, note, created_by, visibility) VALUES (?, 'awaiting_confirmation', ?, 'customer', 'customer')", [
       quote.id, `Quotation accepted by ${name}.${message ? " " + message : ""}`
     ]);
   } else {
     db.run("UPDATE quotes SET declined_at = CURRENT_TIMESTAMP, decline_reason = ?, status = 'on_hold', updated_at = CURRENT_TIMESTAMP WHERE id = ?", [message || null, quote.id]);
-    db.run("INSERT INTO quote_events (quote_id, status, note, created_by) VALUES (?, 'on_hold', ?, 'customer')", [
+    db.run("INSERT INTO quote_events (quote_id, status, note, created_by, visibility) VALUES (?, 'on_hold', ?, 'customer', 'customer')", [
       quote.id, `Quotation declined by ${name}.${message ? " " + message : ""}`
     ]);
   }
   audit(req, decision === "accept" ? "quote.customer_accept" : "quote.customer_decline", "quote", quote.id, {
     actor: quote.contact_email, name, message: message || undefined
   });
+  notifyCustomer({ quote, template: decision === "accept" ? "customer_accepted" : "customer_declined" }).catch(() => {});
   res.json({ ok: true, decision });
 });
 
@@ -707,6 +758,7 @@ app.patch("/api/admin/password", requireAuth, (req, res) => {
   db.run("UPDATE users SET password_hash = ? WHERE id = ?", [hashPassword(next), user.id]);
   db.run("DELETE FROM sessions WHERE user_id = ?", [user.id]);
   res.clearCookie(SESSION_COOKIE, { path: "/" });
+  res.clearCookie(CSRF_COOKIE, { path: "/" });
   res.json({ ok: true, message: "Password changed. Please sign in again." });
 });
 
@@ -836,6 +888,14 @@ app.post("/api/admin/quotes/:id/deliver", requireRole("operations"), (req, res) 
   }
 });
 
+app.post("/api/admin/notifications/:id/resend", requireRole("sales", "operations"), async (req, res, next) => {
+  try {
+    const result = await resendNotification(Number(req.params.id));
+    audit(req, "notification.resend", "notification", Number(req.params.id), { status: result.status });
+    res.json({ ok: true, ...result });
+  } catch (err) { next(err); }
+});
+
 // ---------------- Fleet ----------------
 app.get("/api/admin/fleet", requireAuth, (req, res) => {
   res.json({
@@ -891,6 +951,68 @@ app.patch("/api/admin/fleet/drivers/:id", requireRole(), (req, res) => {
   ]);
   audit(req, "fleet.driver.update", "driver", driver.id, { fields: Object.keys(req.body || {}) });
   res.json({ ok: true });
+});
+
+// ---------------- Reports ----------------
+function reportRange(req) {
+  const dateOk = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v || ""));
+  const today = new Date().toISOString().slice(0, 10);
+  const defaultFrom = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10);
+  const from = dateOk(req.query.from) ? req.query.from : defaultFrom;
+  const to = dateOk(req.query.to) ? req.query.to : today;
+  return { from, to };
+}
+
+app.get("/api/admin/reports", requireAuth, (req, res) => {
+  const { from, to } = reportRange(req);
+  const where = "date(created_at) BETWEEN date(?) AND date(?)";
+  const params = [from, to];
+  const totals = db.get(
+    `SELECT COUNT(*) AS requests,
+            COALESCE(SUM(CASE WHEN quoted_amount IS NOT NULL THEN 1 ELSE 0 END), 0) AS quoted_count,
+            COALESCE(SUM(quoted_amount), 0) AS quoted_value,
+            COALESCE(SUM(CASE WHEN accepted_at IS NOT NULL THEN 1 ELSE 0 END), 0) AS accepted_count,
+            COALESCE(SUM(CASE WHEN accepted_at IS NOT NULL THEN COALESCE(quoted_amount, 0) ELSE 0 END), 0) AS accepted_value,
+            COALESCE(SUM(CASE WHEN status = 'delivered' THEN 1 ELSE 0 END), 0) AS delivered_count,
+            COALESCE(SUM(CASE WHEN status = 'on_hold' THEN 1 ELSE 0 END), 0) AS exceptions
+       FROM quotes WHERE ${where}`,
+    params
+  );
+  const avgResponse = db.get(
+    `SELECT AVG((julianday(sent_at) - julianday(created_at)) * 24) AS hours FROM quotes WHERE sent_at IS NOT NULL AND ${where}`,
+    params
+  );
+  res.json({
+    range: { from, to },
+    totals: {
+      ...totals,
+      conversion: totals.quoted_count ? Math.round((totals.accepted_count / totals.quoted_count) * 1000) / 10 : 0,
+      avg_response_hours: avgResponse.hours ? Math.round(avgResponse.hours * 10) / 10 : null
+    },
+    byStatus: db.all(`SELECT status, COUNT(*) AS count FROM quotes WHERE ${where} GROUP BY status ORDER BY count DESC`, params),
+    byMonth: db.all(`SELECT strftime('%Y-%m', created_at) AS month, COUNT(*) AS requests, COALESCE(SUM(quoted_amount), 0) AS quoted FROM quotes WHERE ${where} GROUP BY month ORDER BY month`, params),
+    byRoute: db.all(`SELECT destination, COUNT(*) AS requests, COALESCE(SUM(quoted_amount), 0) AS quoted FROM quotes WHERE ${where} GROUP BY destination ORDER BY requests DESC LIMIT 10`, params),
+    byService: db.all(`SELECT service_option, shipment_type, COUNT(*) AS requests FROM quotes WHERE ${where} GROUP BY service_option, shipment_type ORDER BY requests DESC`, params)
+  });
+});
+
+app.get("/api/admin/reports/export.csv", requireAuth, (req, res) => {
+  const { from, to } = reportRange(req);
+  const rows = db.all(
+    `SELECT reference, created_at, status, service_option, shipment_type, company, contact_name, contact_email, contact_phone,
+            collection_city, destination, route_km, collection_km, chargeable_weight, estimate_total, quoted_amount, payment_status
+       FROM quotes WHERE date(created_at) BETWEEN date(?) AND date(?) ORDER BY id DESC`,
+    [from, to]
+  );
+  const columns = ["reference", "created_at", "status", "service_option", "shipment_type", "company", "contact_name", "contact_email", "contact_phone", "collection_city", "destination", "route_km", "collection_km", "chargeable_weight", "estimate_total", "quoted_amount", "payment_status"];
+  const escape = value => {
+    const s = String(value ?? "");
+    return /[",\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
+  };
+  const csv = [columns.join(","), ...rows.map(row => columns.map(c => escape(row[c])).join(","))].join("\n");
+  res.setHeader("Content-Type", "text/csv; charset=utf-8");
+  res.setHeader("Content-Disposition", `attachment; filename="saprolo-quotes-${from}-to-${to}.csv"`);
+  res.send(csv);
 });
 
 // ---------------- Staff & roles ----------------
@@ -1002,6 +1124,14 @@ app.post("/api/admin/quotes/:id/documents", requireAuth, (req, res) => {
       return res.status(404).json({ error: "Quote not found." });
     }
     if (!req.file) return res.status(400).json({ error: "A file is required." });
+    const signature = Buffer.alloc(16);
+    const fd = fs.openSync(req.file.path, "r");
+    fs.readSync(fd, signature, 0, 16, 0);
+    fs.closeSync(fd);
+    if (!fileSignatureValid(signature, req.file.mimetype)) {
+      fs.unlinkSync(req.file.path);
+      return res.status(400).json({ error: "The file content does not match its type." });
+    }
     const kind = text(req.body?.kind, 40) || "other";
     if (!["quote", "invoice", "customs", "pod", "other"].includes(kind)) {
       fs.unlinkSync(req.file.path);
@@ -1044,10 +1174,20 @@ app.use((err, req, res, next) => {
 });
 
 if (require.main === module) {
-  app.listen(PORT, () => {
+  const server = app.listen(PORT, () => {
     console.log(`SAPROLO app running at http://localhost:${PORT}`);
     console.log(`Admin dashboard: http://localhost:${PORT}/admin/`);
   });
+  const shutdown = signal => {
+    console.log(`${signal} received, shutting down.`);
+    server.close(() => {
+      db.close();
+      process.exit(0);
+    });
+    setTimeout(() => process.exit(1), 8000).unref();
+  };
+  process.on("SIGTERM", () => shutdown("SIGTERM"));
+  process.on("SIGINT", () => shutdown("SIGINT"));
 }
 
 module.exports = app;

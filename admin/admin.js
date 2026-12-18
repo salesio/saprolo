@@ -1,6 +1,6 @@
 /* SAPROLO operations dashboard (single-page, hash routed). */
 (() => {
-  const state = { user: null, settings: null, quotes: [], stats: null, quote: null, events: [], roles: [], editUser: null, filter: { status: "", q: "" } };
+  const state = { user: null, settings: null, quotes: [], stats: null, quote: null, events: [], roles: [], editUser: null, reportRange: null, filter: { status: "", q: "" } };
   const loginView = document.getElementById("loginView");
   const appView = document.getElementById("appView");
   const view = document.getElementById("view");
@@ -9,6 +9,8 @@
   const esc = v => String(v ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
   const zar = n => n == null ? "–" : "R " + Number(n).toLocaleString("en-ZA", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const yes = v => v ? "Yes" : "No";
+  const getCookie = name => document.cookie.split("; ").find(row => row.startsWith(name + "="))?.split("=").slice(1).join("=") || "";
+  const csrf = () => getCookie("sap_csrf");
 
   function toast(message, bad = false) {
     toastEl.textContent = message;
@@ -20,7 +22,7 @@
   async function api(url, options = {}) {
     const res = await fetch(url, {
       credentials: "same-origin",
-      headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+      headers: { "Content-Type": "application/json", "X-CSRF-Token": csrf(), ...(options.headers || {}) },
       ...options
     });
     let data = {};
@@ -68,6 +70,7 @@
       else if (hash === "#/customers") await renderCustomers();
       else if (hash.startsWith("#/customers/")) await renderCustomerDetail(Number(hash.split("/")[2]));
       else if (hash === "#/fleet") await renderFleet();
+      else if (hash === "#/reports") await renderReports();
       else if (hash === "#/users") await renderUsers();
       else if (hash === "#/audit") await renderAudit();
       else if (hash === "#/settings") await renderSettings();
@@ -315,7 +318,25 @@
             <span class="flex gap-3"><a class="text-xs font-semibold text-brand" href="/api/admin/documents/${d.id}/download">Download</a><button class="text-xs font-semibold text-red-600" data-delete-doc="${d.id}">Delete</button></span>
           </div>`).join("") : '<p class="text-sm text-muted">No documents yet.</p>'}
         </div>
+      </div>
+
+      <div class="card mt-4 p-5">
+        <h2 class="mb-3 font-head text-lg font-bold text-navy">Notifications</h2>
+        <div class="grid gap-2">
+          ${data.notifications.length ? data.notifications.map(n => `<div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line px-3 py-2 text-sm">
+            <span><b class="text-navy">${esc(n.subject)}</b><br><small class="text-xs text-muted">${esc(n.template)} · ${esc(n.recipient)} · <span class="badge">${esc(n.status)}</span> · ${esc(n.created_at)}${n.error ? ` · ${esc(n.error)}` : ""}</small></span>
+            <button class="text-xs font-semibold text-brand" data-resend="${n.id}">Resend</button>
+          </div>`).join("") : '<p class="text-sm text-muted">No notifications yet.</p>'}
+        </div>
       </div>`;
+
+    view.querySelectorAll("[data-resend]").forEach(button => button.addEventListener("click", async () => {
+      try {
+        await api(`/api/admin/notifications/${button.dataset.resend}/resend`, { method: "POST", body: "{}" });
+        toast("Notification resent.");
+        renderQuoteDetail(id);
+      } catch (err) { toast(err.message, true); }
+    }));
 
     const lineRowsEl = document.getElementById("quoteLineRows");
     const updateBuilderTotal = () => {
@@ -445,7 +466,7 @@
       body.append("file", file);
       body.append("kind", document.getElementById("docKind").value);
       body.append("visibility", document.getElementById("docVisibility").value);
-      const res = await fetch(`/api/admin/quotes/${id}/documents`, { method: "POST", body });
+      const res = await fetch(`/api/admin/quotes/${id}/documents`, { method: "POST", body, headers: { "X-CSRF-Token": csrf() } });
       const result = await res.json().catch(() => ({}));
       if (!res.ok) return toast(result.error || "Upload failed.", true);
       toast("Document uploaded.");
@@ -702,6 +723,57 @@
       </tbody></table></div>`;
   }
 
+  // ---------------- Reports ----------------
+  async function renderReports() {
+    const params = new URLSearchParams();
+    if (state.reportRange?.from) params.set("from", state.reportRange.from);
+    if (state.reportRange?.to) params.set("to", state.reportRange.to);
+    const data = await api(`/api/admin/reports?${params}`);
+    state.reportRange = data.range;
+    const totals = data.totals;
+    const maxMonth = Math.max(1, ...data.byMonth.map(m => m.requests));
+    const maxRoute = Math.max(1, ...data.byRoute.map(r => r.requests));
+    const exportUrl = `/api/admin/reports/export.csv?from=${encodeURIComponent(data.range.from)}&to=${encodeURIComponent(data.range.to)}`;
+    view.innerHTML = `
+      <h1 class="mb-1 font-head text-2xl font-extrabold text-navy">Reports</h1>
+      <p class="mb-4 text-sm text-muted">Pipeline, conversion and operational performance for the selected period.</p>
+      <form id="reportFilter" class="card mb-4 flex flex-wrap items-end gap-3 p-3">
+        <div><label class="field-label" for="reportFrom">From</label><input id="reportFrom" type="date" class="field" value="${esc(data.range.from)}"></div>
+        <div><label class="field-label" for="reportTo">To</label><input id="reportTo" type="date" class="field" value="${esc(data.range.to)}"></div>
+        <button class="btn-outline !px-5 !py-2.5 text-xs">Apply</button>
+        <a href="${exportUrl}" class="btn-primary !px-5 !py-2.5 text-xs">Export CSV →</a>
+      </form>
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="stat-card"><small>Requests</small><b>${totals.requests}</b></div>
+        <div class="stat-card"><small>Quoted value</small><b>${zar(totals.quoted_value)}</b></div>
+        <div class="stat-card"><small>Accepted value</small><b>${zar(totals.accepted_value)}</b></div>
+        <div class="stat-card"><small>Conversion</small><b>${totals.conversion}%</b></div>
+        <div class="stat-card"><small>Avg. quote response</small><b>${totals.avg_response_hours != null ? totals.avg_response_hours + " h" : "–"}</b></div>
+        <div class="stat-card"><small>Delivered</small><b>${totals.delivered_count}</b></div>
+        <div class="stat-card"><small>Exceptions</small><b>${totals.exceptions}</b></div>
+        <div class="stat-card"><small>Quoted requests</small><b>${totals.quoted_count}</b></div>
+      </div>
+      <div class="mt-4 grid gap-4 lg:grid-cols-2">
+        <div class="card p-5"><h2 class="mb-3 font-head text-lg font-bold text-navy">Requests by status</h2>
+          <div class="grid gap-2">${data.byStatus.length ? data.byStatus.map(s => `<div class="flex items-center justify-between text-sm"><span>${esc(statusLabel(s.status))}</span><b>${s.count}</b></div>`).join("") : '<p class="text-sm text-muted">No requests in this period.</p>'}</div>
+        </div>
+        <div class="card p-5"><h2 class="mb-3 font-head text-lg font-bold text-navy">Requests by month</h2>
+          <div class="grid gap-2">${data.byMonth.length ? data.byMonth.map(m => `<div class="grid grid-cols-[64px_1fr_34px] items-center gap-2 text-xs"><span class="text-muted">${esc(m.month)}</span><div class="h-2 rounded bg-line"><div class="h-2 rounded bg-brand" style="width:${Math.round((m.requests / maxMonth) * 100)}%"></div></div><b class="text-right">${m.requests}</b></div>`).join("") : '<p class="text-sm text-muted">No requests in this period.</p>'}</div>
+        </div>
+        <div class="card p-5"><h2 class="mb-3 font-head text-lg font-bold text-navy">Top destinations</h2>
+          <div class="grid gap-2">${data.byRoute.length ? data.byRoute.map(r => `<div class="grid grid-cols-[110px_1fr_70px] items-center gap-2 text-xs"><span class="truncate text-muted" title="${esc(r.destination)}">${esc(r.destination)}</span><div class="h-2 rounded bg-line"><div class="h-2 rounded bg-green" style="width:${Math.round((r.requests / maxRoute) * 100)}%"></div></div><b class="text-right">${r.requests}</b></div>`).join("") : '<p class="text-sm text-muted">No requests in this period.</p>'}</div>
+        </div>
+        <div class="card p-5"><h2 class="mb-3 font-head text-lg font-bold text-navy">Service mix</h2>
+          <div class="grid gap-2">${data.byService.length ? data.byService.map(s => `<div class="flex items-center justify-between text-sm"><span>${s.service_option === "collect" ? "Collection" : "Warehouse drop-off"} · ${esc(s.shipment_type)}</span><b>${s.requests}</b></div>`).join("") : '<p class="text-sm text-muted">No requests in this period.</p>'}</div>
+        </div>
+      </div>`;
+    document.getElementById("reportFilter").addEventListener("submit", event => {
+      event.preventDefault();
+      state.reportRange = { from: document.getElementById("reportFrom").value, to: document.getElementById("reportTo").value };
+      renderReports();
+    });
+  }
+
   // ---------------- Settings ----------------
   async function renderSettings() {
     const data = await api("/api/admin/settings");
@@ -786,7 +858,7 @@
   });
 
   document.getElementById("logoutBtn").addEventListener("click", async () => {
-    await fetch("/api/admin/logout", { method: "POST" });
+    await fetch("/api/admin/logout", { method: "POST", headers: { "X-CSRF-Token": csrf() } });
     showLogin();
   });
 
