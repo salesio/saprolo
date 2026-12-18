@@ -1,8 +1,8 @@
 # SAPROLO Freight Booking & Cost Estimation System
 
 Web app for SAPROLO Procurement & Logistics: a customer booking wizard with a
-server-side pricing engine, quote requests, an operations dashboard and public
-shipment tracking.
+server-side pricing engine, quote requests, an operations Command Center and
+public shipment tracking.
 
 Phase 1 corridor: **Johannesburg, South Africa → Maputo, Mozambique**, with the
 Johannesburg warehouse as the consolidation and dispatch point.
@@ -56,10 +56,11 @@ test/pricing.test.js      Pricing tests (npm test)
 
 quote.html                Customer booking wizard
 tracking.html             Public tracking page
-admin/index.html          Operations dashboard (login, queue, settings)
+admin/index.html          Operations Command Center shell (login, sidebar, topbar)
+assets/admin.css          Command Center design system layered over Tailwind
 assets/booking.js         Wizard logic + live estimate
 assets/tracking.js        Tracking page logic
-admin/admin.js            Dashboard SPA
+admin/admin.js            Command Center SPA
 assets/main.js            Shared marketing header/footer/i18n/calculator
 ```
 
@@ -134,6 +135,8 @@ Admin (session cookie):
 - `PATCH /api/admin/password`
 
 ## Admin console
+
+The admin area is a responsive **Operations Command Center**: dark navy sidebar with grouped navigation, sticky breadcrumb top bar, a mobile off-canvas drawer, split-screen login, a live operations dashboard (KPI cards, six-month volume chart, pipeline mix and recent requests) and dedicated workspaces for every stage of the quote-to-delivery lifecycle.
 
 - **Roles:** `admin`, `sales`, `operations`, `warehouse`, `readonly`. Admin-only areas are Users & roles, Audit log and rate settings.
 - **Quote desk:** editable line items with cost/margin, version history, branded PDF quotation, email send, secure customer accept/decline page, status, assignment, priority, payment status, deposit, due date, quote validity, internal notes and timeline.

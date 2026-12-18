@@ -795,6 +795,10 @@ Object.assign(I18N.en, { trk_help: "Need help with your shipment?", trk_help_lin
 Object.assign(I18N.pt, { trk_help: "Precisa de ajuda com o envio?", trk_help_link: "WhatsApp SAPROLO", trk_pod: "Recebido por" });
 Object.assign(I18N.af, { trk_help: "Hulp nodig met jou versending?", trk_help_link: "WhatsApp SAPROLO", trk_pod: "Ontvang deur" });
 
+Object.assign(I18N.en, { ft_staff: "Staff login" });
+Object.assign(I18N.pt, { ft_staff: "Acesso da equipa" });
+Object.assign(I18N.af, { ft_staff: "Personeel-aanmelding" });
+
 let lang = localStorage.getItem("saprolo_lang");
 if (!I18N[lang]) lang = "en";
 const t = k => (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
@@ -839,7 +843,7 @@ document.getElementById("footer").outerHTML = `
     <div><h4 data-i18n="ft_serv">Services</h4><ul><li><a href="services.html#sourcing" data-i18n="f1_t">Procurement &amp; Sourcing</a></li><li><a href="services.html#shopping" data-i18n="f2_t">Shopping Logistics</a></li><li><a href="services.html#freight" data-i18n="f3_t">Cross-Border Freight</a></li><li><a href="services.html#consolidation" data-i18n="f4_t">Cargo Consolidation</a></li><li><a href="services.html#warehousing" data-i18n="f5_t">Warehousing &amp; Storage</a></li><li><a href="services.html#customs" data-i18n="f6_t">Customs &amp; Import Support</a></li></ul></div>
     <div><h4 data-i18n="ft_touch">Get in touch</h4><ul><li>${flagZA}128 11th Street, Parkmore, Sandton, JHB, 2196</li><li>${flagMZ}<span data-i18n="city_maputo">Maputo, Mozambique</span></li><li>${icPhone}<a href="tel:+27717629659">(+27) 71 762 9659</a> / <a href="tel:+27115348554">(011) 534 8554</a></li><li>${icMail}<a href="mailto:info@saprolo.co.za">info@saprolo.co.za</a></li></ul></div>
   </div>
-  <div class="bottom"><span>© ${new Date().getFullYear()} SAPROLO Procurement & Logistics. <span data-i18n="ft_rights">All rights reserved.</span></span><span><span data-i18n="ft_pow">Powered by</span> <b>Clapsa</b> · <span data-i18n="ft_made">Made by</span> <a href="https://salesio.github.io/portifolio/" target="_blank" rel="noopener"><b style="color:#d8ff3e">Salésio Machava</b></a></span></div>
+  <div class="bottom"><span>© ${new Date().getFullYear()} SAPROLO Procurement & Logistics. <span data-i18n="ft_rights">All rights reserved.</span></span><span><a class="staff-link" href="admin/" data-i18n="ft_staff">Staff login</a> · <span data-i18n="ft_pow">Powered by</span> <b>Clapsa</b> · <span data-i18n="ft_made">Made by</span> <a href="https://salesio.github.io/portifolio/" target="_blank" rel="noopener"><b style="color:#d8ff3e">Salésio Machava</b></a></span></div>
 </div></footer>`;
 
 // Keep the phone action bar out of the first screen, then show it on scroll.

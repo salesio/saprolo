@@ -403,3 +403,7 @@ section[id]{scroll-margin-top:96px}
   .hero .stats b{font-size:1.35rem}
   .hero .stats span{font-size:.68rem}
 }
+
+/* The service strip sits in normal flow now that it no longer follows the hero. */
+.features{margin-top:0}
+@media(max-width:760px){.features{margin-top:0}}
