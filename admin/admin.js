@@ -142,6 +142,13 @@
     state.quote = q;
     const statuses = data.statuses || state.settings.statuses;
     const detail = (label, value) => value ? `<div><dt class="text-[11px] font-bold uppercase tracking-wide text-muted">${esc(label)}</dt><dd class="text-sm font-semibold text-ink">${esc(value)}</dd></div>` : "";
+    const lineRow = (line = {}) => `<div class="grid gap-2 rounded-xl border border-line p-3 sm:grid-cols-[1fr_90px_120px_120px_auto]" data-quote-line>
+      <input data-field="description" class="field" placeholder="Description" value="${esc(line.description || "")}">
+      <input data-field="qty" type="number" min="0.01" step="0.01" class="field" placeholder="Qty" value="${line.qty ?? 1}">
+      <input data-field="unitPrice" type="number" min="0" step="0.01" class="field" placeholder="Unit R" value="${line.unitPrice ?? ""}">
+      <input data-field="cost" type="number" min="0" step="0.01" class="field" placeholder="Cost R" value="${line.cost ?? ""}">
+      <button type="button" class="text-xs font-semibold text-red-600" data-remove-line>Remove</button>
+    </div>`;
     view.innerHTML = `
       <a href="#/quotes" class="mb-3 inline-block text-sm font-semibold text-brand">← Back to requests</a>
       <div class="card p-5">
@@ -205,6 +212,29 @@
       </div>
 
       <div class="card mt-4 p-5">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-head text-lg font-bold text-navy">Quote builder</h2>
+          <span class="badge">v${q.quote_version || 0}</span>
+        </div>
+        <div id="quoteLineRows" class="grid gap-2">
+          ${(q.quote_lines?.length ? q.quote_lines : [{}]).map(lineRow).join("")}
+        </div>
+        <button type="button" id="addQuoteLine" class="mt-2 text-xs font-semibold text-brand">+ Add line</button>
+        <div class="mt-4 flex flex-wrap items-end justify-between gap-3">
+          <div class="min-w-[220px] flex-1"><label class="field-label" for="quoteNote">Version note (internal)</label><input id="quoteNote" class="field" placeholder="e.g. Rate confirmed with carrier"></div>
+          <div class="text-right"><small class="text-[11px] font-bold uppercase tracking-wide text-muted">Quote total</small><div id="quoteBuilderTotal" class="font-head text-xl font-extrabold text-navy">R 0.00</div></div>
+        </div>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <button type="button" id="saveQuoteVersion" class="btn-primary !px-5 !py-2.5 text-xs">Save version</button>
+          <a href="/api/admin/quotes/${q.id}/quote.pdf" class="btn-outline !px-5 !py-2.5 text-xs ${q.quote_lines?.length ? "" : "pointer-events-none opacity-50"}">Download PDF</a>
+          <button type="button" id="sendQuote" class="btn-outline !px-5 !py-2.5 text-xs">Send to customer</button>
+        </div>
+        ${data.acceptUrl ? `<p class="mt-3 break-all text-xs text-muted">Customer link: <a class="font-semibold text-brand" href="${esc(data.acceptUrl)}" target="_blank" rel="noopener">${esc(data.acceptUrl)}</a></p>` : ""}
+        <h3 class="mb-2 mt-5 font-head text-base font-bold text-navy">Version history</h3>
+        ${data.versions.length ? `<div class="overflow-x-auto"><table class="data-table !min-w-0"><thead><tr><th>Version</th><th>Total</th><th>Note</th><th>By</th><th>Date</th></tr></thead><tbody>${data.versions.map(v => `<tr><td>v${v.version}</td><td>${zar(v.total)}</td><td class="text-xs">${esc(v.note || "")}</td><td class="text-xs">${esc(v.created_by || "")}</td><td class="text-xs text-muted">${esc(v.created_at)}</td></tr>`).join("")}</tbody></table></div>` : '<p class="text-sm text-muted">No saved versions yet.</p>'}
+      </div>
+
+      <div class="card mt-4 p-5">
         <h2 class="mb-3 font-head text-lg font-bold text-navy">Documents</h2>
         <form id="documentUpload" class="mb-4 flex flex-wrap items-end gap-3">
           <div><label class="field-label" for="docFile">File (max 10 MB)</label><input id="docFile" type="file" name="file" class="text-sm" required></div>
@@ -219,6 +249,56 @@
           </div>`).join("") : '<p class="text-sm text-muted">No documents yet.</p>'}
         </div>
       </div>`;
+
+    const lineRowsEl = document.getElementById("quoteLineRows");
+    const updateBuilderTotal = () => {
+      const total = [...lineRowsEl.querySelectorAll("[data-quote-line]")].reduce((sum, row) => {
+        const qty = Number(row.querySelector('[data-field="qty"]').value) || 0;
+        const price = Number(row.querySelector('[data-field="unitPrice"]').value) || 0;
+        return sum + qty * price;
+      }, 0);
+      document.getElementById("quoteBuilderTotal").textContent = zar(total);
+    };
+    lineRowsEl.addEventListener("input", updateBuilderTotal);
+    lineRowsEl.addEventListener("click", event => {
+      if (!event.target.matches("[data-remove-line]")) return;
+      if (lineRowsEl.querySelectorAll("[data-quote-line]").length > 1) event.target.closest("[data-quote-line]").remove();
+      updateBuilderTotal();
+    });
+    document.getElementById("addQuoteLine").addEventListener("click", () => {
+      lineRowsEl.insertAdjacentHTML("beforeend", lineRow());
+      updateBuilderTotal();
+    });
+    updateBuilderTotal();
+
+    document.getElementById("saveQuoteVersion").addEventListener("click", async () => {
+      const lines = [...lineRowsEl.querySelectorAll("[data-quote-line]")].map(row => ({
+        description: row.querySelector('[data-field="description"]').value,
+        qty: row.querySelector('[data-field="qty"]').value,
+        unitPrice: row.querySelector('[data-field="unitPrice"]').value,
+        cost: row.querySelector('[data-field="cost"]').value
+      }));
+      try {
+        const result = await api(`/api/admin/quotes/${id}/quote`, {
+          method: "PATCH",
+          body: JSON.stringify({ lines, note: document.getElementById("quoteNote").value, validUntil: document.getElementById("validUntil").value })
+        });
+        toast(`Version v${result.version} saved.`);
+        renderQuoteDetail(id);
+      } catch (err) { toast(err.message, true); }
+    });
+
+    document.getElementById("sendQuote").addEventListener("click", async () => {
+      if (!confirm("Send this quotation to the customer?")) return;
+      try {
+        const result = await api(`/api/admin/quotes/${id}/send-quote`, {
+          method: "POST",
+          body: JSON.stringify({ validUntil: document.getElementById("validUntil").value })
+        });
+        toast(result.mailQueued ? "Quotation emailed." : `Marked sent. ${result.mailNote || ""}`);
+        renderQuoteDetail(id);
+      } catch (err) { toast(err.message, true); }
+    });
 
     document.getElementById("documentUpload").addEventListener("submit", async event => {
       event.preventDefault();

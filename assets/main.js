@@ -755,6 +755,41 @@ Object.assign(I18N.af, {
   ab_m_d: "Om oorgrens-inkopies en handel eenvoudig, betroubaar, diskreet en bekostigbaar te maak, van verkryging tot aflewering."
 });
 
+// Public quotation acceptance page.
+Object.assign(I18N.en, {
+  accept_tag: "Quotation", accept_h1: "Review your quotation", accept_p: "Please review the details and accept or decline online.",
+  accept_reference: "Reference", accept_valid: "Valid until", accept_desc: "Description", accept_qty: "Qty", accept_unit: "Unit", accept_amount: "Amount",
+  accept_total: "Total (excl. VAT)", accept_note: "VAT, import duties and customs charges are excluded unless stated. SAPROLO confirms the final charges after reviewing the shipment.",
+  accept_name: "Your name", accept_message: "Message (optional)", accept_btn: "Accept quotation", accept_decline: "Decline",
+  accept_accepted: "Quotation accepted", accept_declined: "Quotation declined",
+  accept_thanks: "Thank you. SAPROLO will contact you to confirm the next steps.",
+  accept_decline_thanks: "Your response has been recorded. SAPROLO will contact you.",
+  accept_confirm_accept: "Accept this quotation?", accept_confirm_decline: "Decline this quotation?",
+  accept_err: "Please try again.", accept_notfound: "Quotation not found. Check the link or contact SAPROLO."
+});
+Object.assign(I18N.pt, {
+  accept_tag: "Cotação", accept_h1: "Reveja a sua cotação", accept_p: "Reveja os detalhes e aceite ou recuse online.",
+  accept_reference: "Referência", accept_valid: "Válida até", accept_desc: "Descrição", accept_qty: "Qtd", accept_unit: "Unitário", accept_amount: "Valor",
+  accept_total: "Total (sem IVA)", accept_note: "IVA, direitos de importação e encargos aduaneiros não incluídos, salvo indicação. A SAPROLO confirma os valores finais após rever o envio.",
+  accept_name: "O seu nome", accept_message: "Mensagem (opcional)", accept_btn: "Aceitar cotação", accept_decline: "Recusar",
+  accept_accepted: "Cotação aceite", accept_declined: "Cotação recusada",
+  accept_thanks: "Obrigado. A SAPROLO entrará em contacto para confirmar os próximos passos.",
+  accept_decline_thanks: "A sua resposta foi registada. A SAPROLO entrará em contacto.",
+  accept_confirm_accept: "Aceitar esta cotação?", accept_confirm_decline: "Recusar esta cotação?",
+  accept_err: "Tente novamente.", accept_notfound: "Cotação não encontrada. Verifique o link ou contacte a SAPROLO."
+});
+Object.assign(I18N.af, {
+  accept_tag: "Kwotasie", accept_h1: "Hersien jou kwotasie", accept_p: "Hersien die besonderhede en aanvaar of weier aanlyn.",
+  accept_reference: "Verwysing", accept_valid: "Geldig tot", accept_desc: "Beskrywing", accept_qty: "Aantal", accept_unit: "Eenheid", accept_amount: "Bedrag",
+  accept_total: "Totaal (BTW uitgesluit)", accept_note: "BTW, invoerbelasting en doeanekoste uitgesluit tensy vermeld. SAPROLO bevestig die finale koste ná hersiening.",
+  accept_name: "Jou naam", accept_message: "Boodskap (opsioneel)", accept_btn: "Aanvaar kwotasie", accept_decline: "Weier",
+  accept_accepted: "Kwotasie aanvaar", accept_declined: "Kwotasie geweier",
+  accept_thanks: "Dankie. SAPROLO sal kontak om die volgende stappe te bevestig.",
+  accept_decline_thanks: "Jou antwoord is aangeteken. SAPROLO sal kontak.",
+  accept_confirm_accept: "Aanvaar hierdie kwotasie?", accept_confirm_decline: "Weier hierdie kwotasie?",
+  accept_err: "Probeer weer.", accept_notfound: "Kwotasie nie gevind nie. Kyk die skakel of kontak SAPROLO."
+});
+
 let lang = localStorage.getItem("saprolo_lang");
 if (!I18N[lang]) lang = "en";
 const t = k => (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
@@ -1248,6 +1283,7 @@ function applyLang(newLang){
   window.refreshBookingWizard?.();
   window.refreshBookingApp?.();
   window.refreshTrackingApp?.();
+  window.refreshAcceptApp?.();
   document.querySelectorAll("form.calc").forEach(f => {
     if (f.querySelector(".result.show")) renderCalcResult(f);
   });

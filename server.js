@@ -20,6 +20,8 @@ const {
 } = require("./src/auth");
 const { sendMail } = require("./src/mailer");
 const { upsertCustomer } = require("./src/customers");
+const { normalizeLines } = require("./src/quote-lines");
+const { quotePdf } = require("./src/quote-pdf");
 
 const app = express();
 const ROOT = __dirname;
@@ -85,7 +87,7 @@ function rateLimit(bucket, max, windowMs) {
 // ---------------- Static website ----------------
 app.use("/assets", express.static(path.join(ROOT, "assets")));
 app.use("/admin", express.static(path.join(ROOT, "admin")));
-const pages = ["index.html", "about.html", "services.html", "contact.html", "quote.html", "tracking.html"];
+const pages = ["index.html", "about.html", "services.html", "contact.html", "quote.html", "tracking.html", "accept.html"];
 for (const page of pages) {
   app.get(`/${page}`, (req, res) => res.sendFile(path.join(ROOT, page)));
 }
@@ -100,6 +102,9 @@ const text = (v, max = 500) => String(v ?? "").trim().slice(0, max);
 const bool = v => (v === true || v === "true" || v === 1 || v === "1" ? 1 : 0);
 const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v || ""));
 const money = n => `R ${Number(n || 0).toLocaleString("en-ZA", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+const baseUrl = req => process.env.PUBLIC_URL || `${req.headers["x-forwarded-proto"] || req.protocol}://${req.get("host")}`;
+const parseLines = value => { try { return value ? JSON.parse(value) : null; } catch { return null; } };
 
 function audit(req, action, entity, entityId, details) {
   const actor = req.user?.email || details?.actor || "system";
@@ -432,7 +437,12 @@ app.get("/api/admin/quotes/:id", requireAuth, (req, res) => {
   const documents = db.all("SELECT id, kind, filename, mime_type, size_bytes, uploaded_by, created_at FROM documents WHERE quote_id = ? ORDER BY id DESC", [quote.id]);
   const users = db.all("SELECT id, name, email, role FROM users WHERE active = 1 ORDER BY name");
   const customer = quote.customer_id ? db.get("SELECT id, name, company, email, phone FROM customers WHERE id = ?", [quote.customer_id]) : null;
-  res.json({ quote, events, statuses: getSetting("statuses"), documents, users, customer });
+  const versions = db.all("SELECT id, version, subtotal, total, note, created_by, created_at FROM quote_versions WHERE quote_id = ? ORDER BY version DESC", [quote.id]);
+  quote.quote_lines = parseLines(quote.quote_lines);
+  res.json({
+    quote, events, statuses: getSetting("statuses"), documents, users, customer, versions,
+    acceptUrl: quote.accept_token ? `${baseUrl(req)}/accept.html?token=${quote.accept_token}` : null
+  });
 });
 
 app.patch("/api/admin/quotes/:id", requireRole("sales", "operations"), (req, res) => {
@@ -493,6 +503,122 @@ app.patch("/api/admin/quotes/:id", requireRole("sales", "operations"), (req, res
   }
 
   res.json({ ok: true, quote: db.get("SELECT * FROM quotes WHERE id = ?", [id]) });
+});
+
+// ---------------- Quote desk: versions, PDF, send, acceptance ----------------
+app.patch("/api/admin/quotes/:id/quote", requireRole("sales", "operations"), (req, res) => {
+  const id = Number(req.params.id);
+  const quote = db.get("SELECT * FROM quotes WHERE id = ?", [id]);
+  if (!quote) return res.status(404).json({ error: "Not found." });
+  let normalized;
+  try {
+    normalized = normalizeLines(req.body?.lines);
+  } catch (err) {
+    return res.status(400).json({ error: err.message });
+  }
+  const version = Number(quote.quote_version || 0) + 1;
+  const note = text(req.body?.note, 1000) || null;
+  const validUntil = req.body?.validUntil !== undefined ? (text(req.body.validUntil, 20) || null) : quote.valid_until;
+  db.run(
+    `UPDATE quotes SET quote_lines = ?, quoted_amount = ?, quote_version = ?, valid_until = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?`,
+    [JSON.stringify(normalized.lines), normalized.subtotal, version, validUntil, id]
+  );
+  db.run(
+    `INSERT INTO quote_versions (quote_id, version, lines, subtotal, total, note, created_by) VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    [id, version, JSON.stringify(normalized.lines), normalized.subtotal, normalized.subtotal, note, req.user.email]
+  );
+  db.run("INSERT INTO quote_events (quote_id, status, note, created_by) VALUES (?, ?, ?, ?)", [
+    id, quote.status, `Quote version v${version} saved: ${money(normalized.subtotal)}`, req.user.email
+  ]);
+  audit(req, "quote.version", "quote", id, { version, subtotal: normalized.subtotal, margin: normalized.margin });
+  res.json({ ok: true, version, subtotal: normalized.subtotal, margin: normalized.margin });
+});
+
+app.get("/api/admin/quotes/:id/quote.pdf", requireAuth, async (req, res, next) => {
+  try {
+    const quote = db.get("SELECT * FROM quotes WHERE id = ?", [Number(req.params.id)]);
+    if (!quote) return res.status(404).json({ error: "Not found." });
+    const lines = parseLines(quote.quote_lines);
+    if (!lines?.length) return res.status(400).json({ error: "Save a quote version first." });
+    const customer = quote.customer_id ? db.get("SELECT * FROM customers WHERE id = ?", [quote.customer_id]) : null;
+    const subtotal = quote.quoted_amount ?? lines.reduce((sum, line) => sum + (Number(line.amount) || 0), 0);
+    const pdf = await quotePdf({ quote, customer, company: getSetting("company"), lines, subtotal, acceptUrl: quote.accept_token ? `${baseUrl(req)}/accept.html?token=${quote.accept_token}` : null });
+    res.setHeader("Content-Type", "application/pdf");
+    res.setHeader("Content-Disposition", `attachment; filename="${quote.reference}.pdf"`);
+    res.send(pdf);
+  } catch (err) { next(err); }
+});
+
+app.post("/api/admin/quotes/:id/send-quote", requireRole("sales", "operations"), async (req, res, next) => {
+  try {
+    const id = Number(req.params.id);
+    const quote = db.get("SELECT * FROM quotes WHERE id = ?", [id]);
+    if (!quote) return res.status(404).json({ error: "Not found." });
+    const lines = parseLines(quote.quote_lines);
+    if (!lines?.length) return res.status(400).json({ error: "Save a quote version before sending." });
+    const token = quote.accept_token || crypto.randomBytes(24).toString("hex");
+    const validUntil = req.body?.validUntil !== undefined ? (text(req.body.validUntil, 20) || quote.valid_until) : quote.valid_until;
+    db.run("UPDATE quotes SET accept_token = ?, valid_until = ? WHERE id = ?", [token, validUntil, id]);
+    const acceptUrl = `${baseUrl(req)}/accept.html?token=${token}`;
+    const customer = quote.customer_id ? db.get("SELECT * FROM customers WHERE id = ?", [quote.customer_id]) : null;
+    const subtotal = quote.quoted_amount ?? lines.reduce((sum, line) => sum + (Number(line.amount) || 0), 0);
+    const pdf = await quotePdf({ quote: { ...quote, accept_token: token, valid_until: validUntil }, customer, company: getSetting("company"), lines, subtotal, acceptUrl });
+    const mail = await sendMail({
+      to: quote.contact_email,
+      subject: `SAPROLO quotation ${quote.reference}`,
+      text: `Hi ${quote.contact_name},\n\nPlease find your SAPROLO quotation ${quote.reference} attached.\n\nTotal: ${money(subtotal)} (excl. VAT and duties)\nValid until: ${validUntil || "to be confirmed"}\n\nAccept or decline online:\n${acceptUrl}\n\nSAPROLO Procurement & Logistics`,
+      attachments: [{ filename: `${quote.reference}.pdf`, content: pdf }]
+    });
+    db.run("UPDATE quotes SET status = 'quote_sent', sent_at = CURRENT_TIMESTAMP, updated_at = CURRENT_TIMESTAMP WHERE id = ?", [id]);
+    db.run("INSERT INTO quote_events (quote_id, status, note, created_by) VALUES (?, 'quote_sent', ?, ?)", [
+      id, `Quotation sent to ${quote.contact_email}.`, req.user.email
+    ]);
+    audit(req, "quote.send", "quote", id, { subtotal, validUntil, mailQueued: mail.queued });
+    res.json({ ok: true, acceptUrl, mailQueued: mail.queued, mailNote: mail.reason || null });
+  } catch (err) { next(err); }
+});
+
+// ---------------- Public quote acceptance ----------------
+app.get("/api/public/quotes/:token", rateLimit("accept", 40, 10 * 60 * 1000), (req, res) => {
+  const quote = db.get("SELECT * FROM quotes WHERE accept_token = ?", [text(req.params.token, 100)]);
+  if (!quote) return res.status(404).json({ error: "Quotation not found." });
+  const customer = quote.customer_id ? db.get("SELECT name, company FROM customers WHERE id = ?", [quote.customer_id]) : null;
+  const lines = parseLines(quote.quote_lines) || [];
+  res.json({
+    quote: {
+      reference: quote.reference, status: quote.status, quote_version: quote.quote_version,
+      contact_name: quote.contact_name, company: quote.company, destination: quote.destination,
+      valid_until: quote.valid_until, quoted_amount: quote.quoted_amount,
+      accepted_at: quote.accepted_at, declined_at: quote.declined_at, sent_at: quote.sent_at
+    },
+    customer,
+    lines,
+    subtotal: quote.quoted_amount ?? lines.reduce((sum, line) => sum + (Number(line.amount) || 0), 0)
+  });
+});
+
+app.post("/api/public/quotes/:token/respond", rateLimit("accept", 40, 10 * 60 * 1000), (req, res) => {
+  const quote = db.get("SELECT * FROM quotes WHERE accept_token = ?", [text(req.params.token, 100)]);
+  if (!quote) return res.status(404).json({ error: "Quotation not found." });
+  if (quote.accepted_at || quote.declined_at) return res.status(409).json({ error: "This quotation has already been answered." });
+  const decision = req.body?.decision === "decline" ? "decline" : "accept";
+  const name = text(req.body?.name, 160) || quote.contact_name;
+  const message = text(req.body?.message, 2000);
+  if (decision === "accept") {
+    db.run("UPDATE quotes SET accepted_at = CURRENT_TIMESTAMP, accepted_by = ?, status = 'awaiting_confirmation', updated_at = CURRENT_TIMESTAMP WHERE id = ?", [name, quote.id]);
+    db.run("INSERT INTO quote_events (quote_id, status, note, created_by) VALUES (?, 'awaiting_confirmation', ?, 'customer')", [
+      quote.id, `Quotation accepted by ${name}.${message ? " " + message : ""}`
+    ]);
+  } else {
+    db.run("UPDATE quotes SET declined_at = CURRENT_TIMESTAMP, decline_reason = ?, status = 'on_hold', updated_at = CURRENT_TIMESTAMP WHERE id = ?", [message || null, quote.id]);
+    db.run("INSERT INTO quote_events (quote_id, status, note, created_by) VALUES (?, 'on_hold', ?, 'customer')", [
+      quote.id, `Quotation declined by ${name}.${message ? " " + message : ""}`
+    ]);
+  }
+  audit(req, decision === "accept" ? "quote.customer_accept" : "quote.customer_decline", "quote", quote.id, {
+    actor: quote.contact_email, name, message: message || undefined
+  });
+  res.json({ ok: true, decision });
 });
 
 app.get("/api/admin/settings", requireAuth, (req, res) => {

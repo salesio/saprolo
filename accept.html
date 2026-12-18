@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Quotation | SAPROLO</title>
+<meta name="description" content="Review and accept your SAPROLO quotation online.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/tailwind.css">
+</head>
+<body data-page="accept" class="bg-soft">
+<div id="header"></div>
+<section class="bg-gradient-to-r from-navy to-brand py-12 text-white">
+  <div class="mx-auto w-[calc(100%-3rem)] max-w-4xl">
+    <span class="mb-2 inline-flex items-center gap-2 rounded-full bg-lime/15 px-3 py-1 text-[11px] font-bold uppercase tracking-[.14em] text-lime" data-i18n="accept_tag">Quotation</span>
+    <h1 class="font-head text-3xl font-extrabold text-white md:text-4xl" data-i18n="accept_h1">Review your quotation</h1>
+    <p class="mt-2 max-w-2xl text-blue-100" data-i18n="accept_p">Please review the details and accept or decline online.</p>
+  </div>
+</section>
+
+<main class="mx-auto w-[calc(100%-3rem)] max-w-4xl py-10">
+  <p id="acceptLoading" class="card p-6 text-sm text-muted">Loading…</p>
+  <div id="acceptError" class="hidden rounded-2xl border border-red-200 bg-red-50 p-5 text-sm text-red-700"></div>
+  <div id="acceptContent" class="hidden"></div>
+</main>
+
+<div id="footer"></div>
+<script src="assets/main.js"></script>
+<script src="assets/accept.js"></script>
+</body>
+</html>

@@ -122,13 +122,15 @@ Admin (session cookie):
 - `GET /api/admin/audit` (admin only)
 - `GET /api/admin/quotes/:id/documents`, `POST /api/admin/quotes/:id/documents`
 - `GET /api/admin/documents/:id/download`, `DELETE /api/admin/documents/:id`
+- `PATCH /api/admin/quotes/:id/quote`, `GET /api/admin/quotes/:id/quote.pdf`, `POST /api/admin/quotes/:id/send-quote`
+- `GET /api/public/quotes/:token`, `POST /api/public/quotes/:token/respond`
 - `GET /api/admin/settings`, `PUT /api/admin/settings`
 - `PATCH /api/admin/password`
 
 ## Admin console
 
 - **Roles:** `admin`, `sales`, `operations`, `warehouse`, `readonly`. Admin-only areas are Users & roles, Audit log and rate settings.
-- **Quote desk:** status, formal quoted amount, assignment, priority, payment status, deposit, due date, quote validity, internal notes, customer email, timeline.
+- **Quote desk:** editable line items with cost/margin, version history, branded PDF quotation, email send, secure customer accept/decline page, status, assignment, priority, payment status, deposit, due date, quote validity, internal notes and timeline.
 - **Customers:** created automatically from quote requests and deduplicated by email (falling back to phone); editable contact details and internal notes.
 - **Documents:** upload PDF/images/Office/text files (max 10 MB) against a request, mark internal or customer-visible, download or delete. Files are stored in `data/uploads`, outside the public web root.
 - **Audit log:** logins, quote updates, settings changes, user changes and document activity.
@@ -162,7 +164,7 @@ benchmark scaling, backhaul discount and insurance minimum.
 
 ## Roadmap (from the client proposal)
 
-- Phase 2 – customer quote tool ✅
+- Phase 2 – customer quote tool ✅; admin quote desk with versions, PDF and online acceptance ✅
 - Phase 3 – admin dashboard, quote desk, customers, documents, RBAC, audit log, rate settings ✅ (foundation)
 - Phase 4 – collection scheduling, warehouse receiving, dispatch, proof of delivery
 - Phase 5 – more South African pickup cities and Mozambican destinations

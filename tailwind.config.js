@@ -4,9 +4,11 @@ module.exports = {
     "./index.html",
     "./quote.html",
     "./tracking.html",
+    "./accept.html",
     "./admin/**/*.html",
     "./assets/booking.js",
     "./assets/tracking.js",
+    "./assets/accept.js",
     "./admin/**/*.js"
   ],
   corePlugins: {

@@ -15,12 +15,12 @@ if (process.env.SMTP_HOST) {
 
 const from = process.env.MAIL_FROM || `SAPROLO <${getSetting("company").email}>`;
 
-async function sendMail({ to, subject, text, replyTo }) {
+async function sendMail({ to, subject, text, replyTo, attachments }) {
   if (!transporter) {
-    console.log(`\n[mail:dev] To: ${to}\nSubject: ${subject}\n${text}\n`);
+    console.log(`\n[mail:dev] To: ${to}\nSubject: ${subject}\n${text}\n${attachments?.length ? `Attachments: ${attachments.map(a => a.filename).join(", ")}\n` : ""}`);
     return { queued: false, reason: "SMTP not configured; printed to server log." };
   }
-  await transporter.sendMail({ from, to, subject, text, replyTo });
+  await transporter.sendMail({ from, to, subject, text, replyTo, attachments });
   return { queued: true };
 }
 
