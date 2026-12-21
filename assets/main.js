@@ -10,6 +10,8 @@ const links = [
 
 const flagZA = `<svg class="flag-sm" viewBox="0 0 36 24"><rect width="36" height="12" fill="#E03C31"/><rect y="12" width="36" height="12" fill="#001489"/><path d="M0,0 L16,12 L0,24 Z" fill="#000"/><path d="M0,2.5 L12.5,12 L0,21.5" fill="none" stroke="#FFB81C" stroke-width="2.5"/><path d="M0,0 L14,12 L0,24 M13,12 H36" fill="none" stroke="#fff" stroke-width="6.5"/><path d="M0,0 L14,12 L0,24 M13,12 H36" fill="none" stroke="#007749" stroke-width="4"/></svg>`;
 const flagMZ = `<svg class="flag-sm" viewBox="0 0 36 24"><rect width="36" height="8" fill="#007168"/><rect y="8" width="36" height="8" fill="#000"/><rect y="16" width="36" height="8" fill="#FCE100"/><rect y="7" width="36" height="1.5" fill="#fff"/><rect y="15.5" width="36" height="1.5" fill="#fff"/><polygon points="0,0 16,12 0,24" fill="#D21034"/><polygon points="5.5,7.5 6.6,10.8 10,10.8 7.2,12.8 8.3,16 5.5,14 2.7,16 3.8,12.8 1,10.8 4.4,10.8" fill="#FCE100"/></svg>`;
+const flagGB = `<svg class="flag-sm" viewBox="0 0 36 24" aria-hidden="true" focusable="false"><rect width="36" height="24" fill="#012169"/><path d="M0,0 L36,24 M36,0 L0,24" stroke="#fff" stroke-width="5"/><path d="M0,0 L36,24 M36,0 L0,24" stroke="#C8102E" stroke-width="2.4"/><path d="M18,0 V24 M0,12 H36" stroke="#fff" stroke-width="8"/><path d="M18,0 V24 M0,12 H36" stroke="#C8102E" stroke-width="4.6"/></svg>`;
+const flagPT = `<svg class="flag-sm" viewBox="0 0 36 24" aria-hidden="true" focusable="false"><rect width="14.4" height="24" fill="#006600"/><rect x="14.4" width="21.6" height="24" fill="#FF0000"/><circle cx="14.4" cy="12" r="5.6" fill="#FFE600"/><circle cx="14.4" cy="12" r="4.3" fill="none" stroke="#006600" stroke-width=".7"/><path d="M14.4,6.4 V17.6 M8.8,12 H20 M10.5,8.1 L18.3,15.9 M18.3,8.1 L10.5,15.9" stroke="#006600" stroke-width=".6" fill="none"/><path d="M11.3,10.1 H17.5 V14.4 C17.5,16.6 14.4,18 14.4,18 C14.4,18 11.3,16.6 11.3,14.4 Z" fill="#fff" stroke="#006600" stroke-width=".5"/><path d="M12.6,11.3 H16.2 V14.3 C16.2,15.8 14.4,16.8 14.4,16.8 C14.4,16.8 12.6,15.8 12.6,14.3 Z" fill="#D21034"/><circle cx="14.4" cy="13.4" r=".9" fill="#fff" stroke="#006600" stroke-width=".35"/></svg>`;
 
 const I18N = {
   en: {
@@ -821,9 +823,9 @@ document.getElementById("header").outerHTML = `
   <nav class="main" id="nav">${links.map(([h,k])=>`<a href="${h}" class="${h.startsWith(page)?"active":""}" data-i18n="${k}">${t(k)}</a>`).join("")}</nav>
   <div class="head-right">
     <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" data-lang="en">EN</button>
-      <button type="button" data-lang="pt">PT</button>
-      <button type="button" data-lang="af">AF</button>
+      <button type="button" data-lang="en" aria-label="English" title="English">${flagGB}</button>
+      <button type="button" data-lang="pt" aria-label="Português" title="Português">${flagPT}</button>
+      <button type="button" data-lang="af" aria-label="Afrikaans" title="Afrikaans">${flagZA}</button>
     </div>
     <a class="btn btn-primary" href="quote.html" data-i18n="nav_cta">Request a Quote →</a>
     <button class="burger" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
