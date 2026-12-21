@@ -293,7 +293,7 @@
     const waiting = stats.byStatus.filter(s => ["received", "pending", "under_review"].includes(s.status)).reduce((sum, s) => sum + s.count, 0);
     const hour = new Date().getHours();
     const greeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
-    const firstName = String(state.user.name || "team").trim().split(/\s+/)[0] || "team";
+    const displayName = String(state.user.name || "team").trim() || "team";
     const longDate = new Intl.DateTimeFormat("en-ZA", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date());
 
     const months = [];
@@ -343,7 +343,7 @@
         </svg>
         <div class="hero-copy">
           <span class="hero-pill"><span class="live-dot"></span> Live operations · JHB ⇄ Maputo</span>
-          <h1>${esc(greeting)}, ${esc(firstName)}.</h1>
+          <h1>${esc(greeting)}, ${esc(displayName)}.</h1>
           <p>${esc(longDate)} · ${waiting ? `${waiting} request${waiting === 1 ? "" : "s"} waiting for triage.` : "Your queue is clear. Here is the latest across the corridor."}</p>
         </div>
         <div class="hero-actions">
