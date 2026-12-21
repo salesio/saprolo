@@ -12,6 +12,7 @@
     "seed": "node scripts/seed.js",
     "backup": "node scripts/backup.js",
     "test": "node --test",
+    "test:php": "php php/tests/parity.php",
     "build:css": "tailwindcss -i src/tailwind.css -o assets/tailwind.css --minify",
     "watch:css": "tailwindcss -i src/tailwind.css -o assets/tailwind.css --watch"
   },

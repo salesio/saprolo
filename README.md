@@ -9,10 +9,11 @@ Johannesburg warehouse as the consolidation and dispatch point.
 
 ## Stack
 
-- **Node.js 20 + Express 5** – web server and API
-- **SQLite** via `node-sqlite3-wasm` – no native build tools required
+- **Node.js 20 + Express 5** (reference/demo server, `server.js`)
+- **SQLite** via `node-sqlite3-wasm` (Node demo) or **MySQL/MariaDB** via PDO (PHP production)
+- **PHP 8.1+ port** under `php/` – production backend for shared hosting with no Node.js support; same `/api/...` contract, pricing engine, PDF generator and SMTP mailer
 - **Tailwind CSS 3.4** – styling for the app screens (the original marketing pages keep `assets/style.css`)
-- **Nodemailer** – optional SMTP email; without SMTP, messages are printed to the server log
+- **Nodemailer** (Node) / pure-PHP SMTP client (PHP) – optional SMTP email; without SMTP, messages are printed to the server log
 - Vanilla JS on the front end (no framework)
 
 ## Quick start
@@ -62,6 +63,15 @@ assets/booking.js         Wizard logic + live estimate
 assets/tracking.js        Tracking page logic
 admin/admin.js            Command Center SPA
 assets/main.js            Shared marketing header/footer/i18n/calculator
+
+php/index.php             PHP API front controller (router, security headers, CSRF)
+php/routes/public.php     Public API endpoints (/api/health, config, estimate, quotes, track, contact)
+php/routes/admin.php      Admin API endpoints (auth, quotes, quote desk, ops, fleet, reports, users, audit)
+php/lib/                  Pricing, locations, quote lines, shipments, DB, auth, customers, mailer, PDF, defaults
+php/schema.sql            MySQL schema (15 tables)
+php/install.php           CLI/web installer: schema, default settings, first admin user
+php/config.php            Config loader (config.local.php or SAPROLO_CONFIG + env overrides)
+php/tests/parity.php      PHP parity tests for pricing, quote lines, shipment rules and formatting
 ```
 
 ## Service model
@@ -160,13 +170,130 @@ documents in the next phase.
 ## Tests
 
 ```bash
-npm test
+npm test               # Node pricing/quote-line/auth/shipment + API tests
+npm run test:php       # PHP parity tests (no database required)
 ```
 
-Covers chargeable weight, separate collection leg, border allowance, bulk
-benchmark scaling, backhaul discount and insurance minimum.
+The PHP parity suite covers chargeable weight, separate collection line, border
+allowance, bulk benchmark scaling, backhaul discount, insurance minimum,
+destination delivery left pending, quote-line totals/margins, shipment
+transitions and number formatting. The PHP API has also been verified end to end
+against MariaDB/MySQL (public quote submission, tracking, admin login/CSRF,
+roles, quote desk, PDF, accept/decline, documents, fulfilment, fleet, reports,
+CSV export, settings, users, audit log and password change).
 
-## Deployment notes
+## PHP + MySQL deployment (shared hosting)
+
+This is the production setup for Afrihost GoldHome / cPanel hosting without
+Node.js. The static site stays in `public_html`, the PHP backend and uploaded
+documents live outside the web root, and the admin SPA is served from
+`public_html/admin/`.
+
+```
+/home/<account>/saprolo-backend/     contents of php/ (outside public_html)
+/home/<account>/saprolo-data/        runtime data + uploads/ (outside public_html)
+/home/<account>/public_html/         static site, admin/, assets/
+/home/<account>/public_html/admin/   admin/index.html + admin/admin.js
+/home/<account>/public_html/api/     index.php gateway -> backend/index.php
+```
+
+### 1. Configuration
+
+Copy `php/` to `saprolo-backend/` and create `saprolo-backend/config.local.php`
+(not committed; ignored by git):
+
+```php
+<?php
+declare(strict_types=1);
+
+return [
+    'db' => [
+        'host' => 'localhost',
+        'port' => 3306,
+        'name' => '<cpanel_db_name>',
+        'user' => '<cpanel_db_user>',
+        'pass' => '<db_password>',
+        'charset' => 'utf8mb4',
+    ],
+    'data_dir' => '/home/<account>/saprolo-data',
+    'public_url' => 'https://saprolo.co.za',
+    'smtp' => [
+        'host' => 'mail.saprolo.co.za',
+        'port' => 587,
+        'secure' => 'tls',
+        'user' => 'noreply@saprolo.co.za',
+        'pass' => '<mailbox_password>',
+        'from' => 'SAPROLO <noreply@saprolo.co.za>',
+        'timeout' => 15,
+        'fallback_to_mail' => false,
+    ],
+];
+```
+
+Environment variables (`SAPROLO_DB_HOST`, `SAPROLO_DB_NAME`, `SAPROLO_DB_USER`,
+`SAPROLO_DB_PASS`, `SAPROLO_DATA_DIR`, `SAPROLO_PUBLIC_URL`, `SAPROLO_SMTP_*`,
+`SAPROLO_CONFIG`) can override parts of the file.
+
+### 2. Gateway and rewrite
+
+`public_html/api/index.php`:
+
+```php
+<?php
+declare(strict_types=1);
+
+define('SAPROLO_APP', true);
+require '/home/<account>/saprolo-backend/index.php';
+```
+
+Add to `public_html/.htaccess` (keep the cPanel-generated blocks intact):
+
+```apache
+# BEGIN SAPROLO API
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^api(/.*)?$ api/index.php [QSA,L]
+</IfModule>
+# END SAPROLO API
+```
+
+Upload the admin SPA files (`admin/index.html`, `admin/admin.js`) to
+`public_html/admin/`. The public pages are already deployed in `public_html`.
+
+### 3. Install / seed
+
+From a shell on the server (or any server with PHP CLI and access to the DB):
+
+```bash
+SAPROLO_ADMIN_EMAIL=admin@saprolo.co.za \
+SAPROLO_ADMIN_PASSWORD='<strong-password>' \
+SAPROLO_ADMIN_NAME='SAPROLO Admin' \
+php php/install.php
+```
+
+`install.php` creates all tables, seeds the five default settings and creates
+the first admin user. It is safe to re-run for schema/settings. If you only have
+web access, add a temporary `'install_token' => '<random-token>'` to
+`config.local.php`, expose `install.php` through a one-time gateway (or a
+protected file under `api/`), POST JSON
+`{"adminEmail","adminPassword","adminName"}` with the token, then delete the
+gateway and `install.php` and remove the token from config.
+
+### 4. Hosting notes
+
+- Use PHP 8.1+ (the GoldHome account runs PHP 8.5 via `ea-php85`); extensions
+  needed: `pdo_mysql`, `mbstring`, `openssl` (plus `fileinfo` recommended).
+- Upload limit in the app is 10 MB. Ensure PHP `upload_max_filesize` is at least
+  12M and `post_max_size` at least 16M (`public_html/.user.ini` on GoldHome).
+- Keep `saprolo-backend/` and `saprolo-data/` outside `public_html`. Files in
+  `saprolo-data/uploads` are served only through authenticated download routes.
+- `config.local.php` holds DB and SMTP credentials and is git-ignored; never
+  commit it.
+- Back up the MySQL database from cPanel (phpMyAdmin export / cPanel Backup)
+  and keep a copy of `saprolo-data/uploads`.
+
+## Node deployment notes
 
 - Run behind HTTPS; set `NODE_ENV=production` so session cookies are `Secure`.
 - Set `PUBLIC_URL` (e.g. `https://app.saprolo.co.za`) so quotation acceptance links in emails use the public address.
@@ -177,7 +304,7 @@ benchmark scaling, backhaul discount and insurance minimum.
   publicly – the Express app only serves the marketing pages, `assets/` and
   `admin/`.
 - The original GitHub Pages static site can still serve the marketing pages, but
-  the booking, tracking and admin features need the Node server.
+  the booking, tracking and admin features need the backend.
 
 ## Roadmap (from the client proposal)
 

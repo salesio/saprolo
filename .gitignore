@@ -5,3 +5,5 @@ data/backups/
 .env
 *.log
 .DS_Store
+php/config.local.php
+php/data/
