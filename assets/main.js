@@ -726,6 +726,32 @@ Object.assign(I18N.af, {
   sv6_c1: "Invoer- en uitvoerdokumente", sv6_c2: "Doeaneklaring-koördinasie", sv6_c3: "Leiding oor belasting en permitte", sv6_btn: "Kry 'n kwotasie →"
 });
 
+// Two-line service menu titles for the quote hub.
+Object.assign(I18N.en, {
+  f1a: "Procurement", f1b: "& Sourcing",
+  f2a: "Shopping", f2b: "Logistics",
+  f3a: "Cross-Border", f3b: "Freight",
+  f4a: "Cargo", f4b: "Consolidation",
+  f5a: "Warehousing", f5b: "& Storage",
+  f6a: "Customs & Import", f6b: "Support"
+});
+Object.assign(I18N.pt, {
+  f1a: "Procurement e", f1b: "Sourcing",
+  f2a: "Shopping", f2b: "Logistics",
+  f3a: "Frete", f3b: "transfronteiriço",
+  f4a: "Consolidação", f4b: "de carga",
+  f5a: "Armazenagem", f5b: "e storage",
+  f6a: "Apoio aduaneiro", f6b: "e de importação"
+});
+Object.assign(I18N.af, {
+  f1a: "Verkryging en", f1b: "sourcing",
+  f2a: "Winkel-", f2b: "logistiek",
+  f3a: "Oorgrens", f3b: "vrag",
+  f4a: "Vrag", f4b: "konsolidasie",
+  f5a: "Pakhuis", f5b: "en berging",
+  f6a: "Doeane- en", f6b: "invoerhulp"
+});
+
 // Premium brand voice for shared marketing copy.
 Object.assign(I18N.en, {
   qt_tag: "Private freight service", qt_h1: "Plan your shipment with SAPROLO",

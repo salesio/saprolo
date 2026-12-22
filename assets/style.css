@@ -464,3 +464,28 @@ section[id]{scroll-margin-top:96px}
   .sq-dialog{max-height:96vh;border-radius:18px}
   .sq-head,.sq-tabs,.sq-body{padding-left:1rem;padding-right:1rem}
 }
+
+/* Inline service hub: service menu on top, selected service form panel below */
+#service-quote{scroll-margin-top:84px}
+.svc-layout{display:flex;flex-direction:column;gap:1.25rem}
+.svc-menu{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+.svc-menu .svc-menu-item{position:relative;display:flex;flex-direction:column;align-items:center;gap:.55rem;width:100%;padding:1.5rem 1.2rem 1.25rem;border-radius:16px;background:#fff;border:1.5px solid var(--line);text-align:center;cursor:pointer;font:inherit;color:inherit;transition:.2s}
+.svc-menu .svc-menu-item:hover{border-color:var(--green);transform:translateY(-2px)}
+.svc-menu .svc-menu-item:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.svc-menu .svc-menu-item.active{background:#fff;border-color:var(--green);box-shadow:var(--shadow);color:inherit}
+.svc-menu-ic{width:44px;height:44px;flex:0 0 auto;display:grid;place-items:center;border-radius:12px;background:#eefaf0;border:1.5px solid #cdeed1;color:var(--green)}
+.svc-menu-ic svg{width:22px;height:22px}
+.svc-menu .svc-menu-item:hover .svc-menu-ic,.svc-menu .svc-menu-item.active .svc-menu-ic{background:var(--grad);color:#fff;border-color:transparent}
+.svc-menu-txt{flex:1;min-width:0}
+.svc-menu-txt b{display:block;margin-inline:auto;color:var(--navy);font-family:"Plus Jakarta Sans",sans-serif;font-size:1.02rem;line-height:1.3}
+.svc-menu-line{display:block}
+.svc-menu-txt small{display:block;max-width:36ch;margin-inline:auto;color:var(--muted);font-size:.82rem;font-weight:400;line-height:1.45;margin-top:.35rem;text-wrap:balance}
+.svc-menu-num{position:absolute;top:.9rem;right:1rem;font-family:"Plus Jakarta Sans",sans-serif;font-size:.75rem;font-weight:800;color:var(--muted)}
+.svc-menu-cta{margin-top:.45rem;font-size:.82rem;font-weight:700;color:var(--blue)}
+.svc-menu .svc-menu-item:hover .svc-menu-cta,.svc-menu .svc-menu-item.active .svc-menu-cta{color:var(--green)}
+.svc-panel-box{background:#fff;border:1.5px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:1.6rem;scroll-margin-top:84px}
+.svc-panel-head{margin-bottom:1.4rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.svc-panel-head small{color:var(--green);font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.svc-panel-head h3{font-family:"Plus Jakarta Sans",sans-serif;font-size:1.5rem;font-weight:800;color:var(--navy);margin-top:.25rem}
+@media(max-width:900px){.svc-menu{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.svc-menu{grid-template-columns:1fr}.svc-panel-box{padding:1rem}}

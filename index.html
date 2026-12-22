@@ -20,7 +20,7 @@
 <meta name="twitter:image" content="https://salesio.github.io/saprolo/assets/og-hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="stylesheet" href="assets/style.css?v=20261222-hub">
+<link rel="stylesheet" href="assets/style.css?v=20261222-inline">
 <link rel="stylesheet" href="assets/tailwind.css">
 </head>
 <body data-page="index">
@@ -60,7 +60,7 @@
   </div>
 </div></section>
 
-<!-- SERVICE QUOTE HUB (RIGHT AFTER HERO) -->
+<!-- SERVICE QUOTE HUB (INLINE MENU + PANEL) -->
 <section class="svc-hub" id="service-quote">
   <div class="container">
     <div class="head center">
@@ -69,226 +69,52 @@
       <p data-i18n="sq_p">Select any SAPROLO service below to open its tailored request form.</p>
     </div>
 
-    <div class="svc-grid">
-      <button type="button" class="svc-card" data-open-service="sourcing">
-        <div>
-          <div class="svc-card-top">
-            <div class="svc-card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>
-            <span class="svc-card-num">01</span>
-          </div>
-          <h3 data-i18n="f1_t">Procurement &amp; Sourcing</h3>
-          <p data-i18n="f1_d">We find suppliers, request quotes and buy on your behalf.</p>
-        </div>
-        <span class="svc-card-cta" data-i18n="sq_card_cta">Start request →</span>
+    <div class="svc-layout">
+      <div class="svc-menu" role="tablist" aria-label="SAPROLO Services">
+      <button type="button" class="svc-menu-item sq-tab" role="tab" aria-selected="false" data-service="sourcing">
+        <span class="svc-menu-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+        <span class="svc-menu-txt"><b><span class="svc-menu-line" data-i18n="f1a">Procurement</span><span class="svc-menu-line" data-i18n="f1b">&amp; Sourcing</span></b><small data-i18n="f1_d">We find suppliers, request quotes and buy on your behalf.</small></span>
+        <span class="svc-menu-cta" data-i18n="sq_card_cta">Start request →</span>
+        <span class="svc-menu-num">01</span>
       </button>
-
-      <button type="button" class="svc-card" data-open-service="shopping">
-        <div>
-          <div class="svc-card-top">
-            <div class="svc-card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
-            <span class="svc-card-num">02</span>
-          </div>
-          <h3 data-i18n="f2_t">Shopping Logistics</h3>
-          <p data-i18n="f2_d">We shop in South Africa, receive, store and deliver to Mozambique.</p>
-        </div>
-        <span class="svc-card-cta" data-i18n="sq_card_cta">Start request →</span>
+      <button type="button" class="svc-menu-item sq-tab" role="tab" aria-selected="false" data-service="shopping">
+        <span class="svc-menu-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
+        <span class="svc-menu-txt"><b><span class="svc-menu-line" data-i18n="f2a">Shopping</span><span class="svc-menu-line" data-i18n="f2b">Logistics</span></b><small data-i18n="f2_d">We shop in South Africa, receive, store and deliver to Mozambique.</small></span>
+        <span class="svc-menu-cta" data-i18n="sq_card_cta">Start request →</span>
+        <span class="svc-menu-num">02</span>
       </button>
-
-      <button type="button" class="svc-card" data-open-service="freight">
-        <div>
-          <div class="svc-card-top">
-            <div class="svc-card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
-            <span class="svc-card-num">03</span>
-          </div>
-          <h3 data-i18n="f3_t">Cross-Border Freight</h3>
-          <p data-i18n="f3_d">Road freight and deliveries between South Africa and Mozambique.</p>
-        </div>
-        <span class="svc-card-cta" data-i18n="sq_card_cta">Start request →</span>
+      <button type="button" class="svc-menu-item sq-tab active" role="tab" aria-selected="true" data-service="freight">
+        <span class="svc-menu-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span>
+        <span class="svc-menu-txt"><b><span class="svc-menu-line" data-i18n="f3a">Cross-Border</span><span class="svc-menu-line" data-i18n="f3b">Freight</span></b><small data-i18n="f3_d">Road freight and deliveries between South Africa and Mozambique.</small></span>
+        <span class="svc-menu-cta" data-i18n="sq_card_cta">Start request →</span>
+        <span class="svc-menu-num">03</span>
       </button>
-
-      <button type="button" class="svc-card" data-open-service="consolidation">
-        <div>
-          <div class="svc-card-top">
-            <div class="svc-card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div>
-            <span class="svc-card-num">04</span>
-          </div>
-          <h3 data-i18n="f4_t">Cargo Consolidation</h3>
-          <p data-i18n="f4_d">Purchases from different suppliers combined into one shipment.</p>
-        </div>
-        <span class="svc-card-cta" data-i18n="sq_card_cta">Start request →</span>
+      <button type="button" class="svc-menu-item sq-tab" role="tab" aria-selected="false" data-service="consolidation">
+        <span class="svc-menu-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+        <span class="svc-menu-txt"><b><span class="svc-menu-line" data-i18n="f4a">Cargo</span><span class="svc-menu-line" data-i18n="f4b">Consolidation</span></b><small data-i18n="f4_d">Purchases from different suppliers combined into one shipment.</small></span>
+        <span class="svc-menu-cta" data-i18n="sq_card_cta">Start request →</span>
+        <span class="svc-menu-num">04</span>
       </button>
-
-      <button type="button" class="svc-card" data-open-service="warehousing">
-        <div>
-          <div class="svc-card-top">
-            <div class="svc-card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M7 21v-8h10v8"/><path d="M7 17h10"/></svg></div>
-            <span class="svc-card-num">05</span>
-          </div>
-          <h3 data-i18n="f5_t">Warehousing &amp; Storage</h3>
-          <p data-i18n="f5_d">Temporary storage, receiving, stock management and dispatch.</p>
-        </div>
-        <span class="svc-card-cta" data-i18n="sq_card_cta">Start request →</span>
+      <button type="button" class="svc-menu-item sq-tab" role="tab" aria-selected="false" data-service="warehousing">
+        <span class="svc-menu-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M7 21v-8h10v8"/><path d="M7 17h10"/></svg></span>
+        <span class="svc-menu-txt"><b><span class="svc-menu-line" data-i18n="f5a">Warehousing</span><span class="svc-menu-line" data-i18n="f5b">&amp; Storage</span></b><small data-i18n="f5_d">Temporary storage, receiving, stock management and dispatch.</small></span>
+        <span class="svc-menu-cta" data-i18n="sq_card_cta">Start request →</span>
+        <span class="svc-menu-num">05</span>
       </button>
-
-      <button type="button" class="svc-card" data-open-service="customs">
-        <div>
-          <div class="svc-card-top">
-            <div class="svc-card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></svg></div>
-            <span class="svc-card-num">06</span>
-          </div>
-          <h3 data-i18n="f6_t">Customs &amp; Import Support</h3>
-          <p data-i18n="f6_d">Import documentation and customs-clearance coordination.</p>
-        </div>
-        <span class="svc-card-cta" data-i18n="sq_card_cta">Start request →</span>
+      <button type="button" class="svc-menu-item sq-tab" role="tab" aria-selected="false" data-service="customs">
+        <span class="svc-menu-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></svg></span>
+        <span class="svc-menu-txt"><b><span class="svc-menu-line" data-i18n="f6a">Customs &amp; Import</span><span class="svc-menu-line" data-i18n="f6b">Support</span></b><small data-i18n="f6_d">Import documentation and customs-clearance coordination.</small></span>
+        <span class="svc-menu-cta" data-i18n="sq_card_cta">Start request →</span>
+        <span class="svc-menu-num">06</span>
       </button>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT SAPROLO (MOVED FROM ABOUT PAGE) -->
-<section class="pad" id="about">
-  <div class="container split">
-    <div class="reveal">
-      <span class="tag" data-i18n="ab_who_tag">Who we are</span>
-      <h2 style="font-size:2.4rem;margin-bottom:1rem" data-i18n="ab_who_h2">Your procurement &amp; logistics partner</h2>
-      <p style="color:var(--muted);margin-bottom:1rem" data-i18n="ab_who_p1">SAPROLO is a procurement and logistics company operating between South Africa and Mozambique. We help businesses, projects and individuals source products, move them safely across the border and deliver them where they're needed.</p>
-      <p style="color:var(--muted)" data-i18n="ab_who_p2">Our work is built around the Maputo Development Corridor, one of the busiest trade routes in Southern Africa, linking Gauteng to the Port of Maputo.</p>
-      <ul class="checks">
-        <li data-i18n="ab_c1">Reliable, transparent and on time</li>
-        <li data-i18n="ab_c2">Local teams on both sides of the border</li>
-        <li data-i18n="ab_c3">Powered by Clapsa</li>
-      </ul>
-    </div>
-    <img class="reveal" src="assets/photos/port.jpg" alt="Port containers and logistics operations">
-  </div>
-
-  <div class="container" style="margin-top:3.5rem">
-    <div class="statband reveal">
-      <div><b>2</b><span data-i18n="ab_st1">Countries served</span></div>
-      <div><b>19+</b><span data-i18n="ab_st2">Cities covered</span></div>
-      <div><b>6</b><span data-i18n="ab_st3">Connected services</span></div>
-      <div><b>1</b><span data-i18n="ab_st4">Point of accountability</span></div>
-    </div>
-  </div>
-
-  <div class="container" style="margin-top:4rem">
-    <div class="head center reveal"><span class="tag" data-i18n="ab_val_tag">Our values</span><h2 data-i18n="ab_val_h2">How we work</h2></div>
-    <div class="grid g2" style="margin-bottom:1.6rem">
-      <div class="card vcard reveal"><span class="num">01</span><h3 data-i18n="ab_m_t">Mission</h3><p data-i18n="ab_m_d">To make cross-border trade between South Africa and Mozambique simple, reliable and affordable, from sourcing to delivery.</p></div>
-      <div class="card vcard reveal"><span class="num">02</span><h3 data-i18n="ab_v_t">Vision</h3><p data-i18n="ab_v_d">To be the most trusted procurement and logistics partner on the Maputo Corridor.</p></div>
-    </div>
-    <div class="grid g4">
-      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><h3 data-i18n="ab_v1_t">Delivery first</h3><p data-i18n="ab_v1_d">Measured by what is delivered, not what is promised.</p></div>
-      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg></div><h3 data-i18n="ab_v2_t">Ownership</h3><p data-i18n="ab_v2_d">One team owns the outcome, start to finish.</p></div>
-      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div><h3 data-i18n="ab_v3_t">Transparency</h3><p data-i18n="ab_v3_d">Clear prices and honest timelines.</p></div>
-      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div><h3 data-i18n="ab_v4_t">Safety</h3><p data-i18n="ab_v4_d">Your cargo, handled with care and insured.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- PRIVATE CLIENT CONCIERGE -->
-<section class="pad bg-soft" id="private"><div class="container"><div class="private-band reveal">
-  <div>
-    <span class="tag" data-i18n="pc_tag">Private client service</span>
-    <h2 data-i18n="pc_h2">For clients who expect five-star convenience</h2>
-    <p data-i18n="pc_p">You may not know Johannesburg, the suppliers, or who to trust with your purchases. That is our job. We shop, verify, consolidate, clear and deliver to your door in Mozambique while you deal with one coordinator.</p>
-    <ul class="checks">
-      <li data-i18n="pc_c1">We go where you'd rather not: suppliers and warehouses in Johannesburg</li>
-      <li data-i18n="pc_c2">Discreet handling of high-value purchases</li>
-      <li data-i18n="pc_c3">Consolidated shipments from multiple stores and suppliers</li>
-      <li data-i18n="pc_c4">Customs, insurance and delivery coordinated for you</li>
-    </ul>
-    <a class="btn btn-gold" href="https://wa.me/27717629659" target="_blank" rel="noopener" data-i18n="pc_btn">Speak to a coordinator →</a>
-  </div>
-  <aside class="private-card">
-    <h3 data-i18n="pc_card_title">One coordinator. Complete discretion.</h3>
-    <p data-i18n="pc_card_text">From your first WhatsApp message to proof of delivery, the same team owns your order.</p>
-    <ul>
-      <li data-i18n="pc_card1">Sandton &amp; Cape Town shopping</li>
-      <li data-i18n="pc_card2">Secure storage in Johannesburg</li>
-      <li data-i18n="pc_card3">Delivery throughout Mozambique</li>
-    </ul>
-  </aside>
-</div></div></section>
-
-<!-- WHY SAPROLO -->
-<section class="pad"><div class="container split">
-  <img class="reveal" src="assets/photos/truck-road.jpg" alt="Cross-border freight truck on the N4">
-  <div class="reveal">
-    <span class="tag" data-i18n="why_tag">Why SAPROLO</span>
-    <h2 style="font-size:2.4rem;margin-bottom:1rem" data-i18n="why_h2">When supply stops, business stops.</h2>
-    <p style="color:var(--muted)" data-i18n="why_p">A missing part or a delayed load costs money every hour. We take care of finding, buying and moving what you need, so you can focus on running your business.</p>
-    <ul class="checks">
-      <li data-i18n="why_c1">We understand your operation before we quote</li>
-      <li data-i18n="why_c2">Customs clearing at Lebombo / Ressano Garcia handled</li>
-      <li data-i18n="why_c3">Free drop-off at our warehouse, or we collect</li>
-      <li data-i18n="why_c4">Measured by what we deliver, not what we promise</li>
-    </ul>
-    <a class="btn btn-primary" href="#service-quote" data-i18n="sq_tag">Request a quote →</a>
-  </div>
-</div></section>
-
-<!-- HOW IT WORKS -->
-<section class="pad bg-soft"><div class="container">
-  <div class="head center reveal"><span class="tag" data-i18n="how_tag">How it works</span><h2 data-i18n="how_h2">From request to doorstep</h2></div>
-  <div class="grid g4">
-    <div class="card reveal"><span class="num">01</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3 data-i18n="s1_t">Request</h3><p data-i18n="s1_d">Tell us what you need, or get an instant estimate.</p></div>
-    <div class="card reveal"><span class="num">02</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div><h3 data-i18n="s2_t">Source</h3><p data-i18n="s2_d">We find, verify and buy the goods for you.</p></div>
-    <div class="card reveal"><span class="num">03</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><h3 data-i18n="s3_t">Ship &amp; clear</h3><p data-i18n="s3_d">Road freight, documents and border clearing.</p></div>
-    <div class="card reveal"><span class="num">04</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><h3 data-i18n="s4_t">Deliver</h3><p data-i18n="s4_d">To your door or site, with proof of delivery.</p></div>
-  </div>
-</div></section>
-
-<!-- MAPUTO CORRIDOR -->
-<section class="pad"><div class="container"><div class="corridor reveal">
-  <div class="head"><span class="tag" style="color:var(--lime)" data-i18n="cor_tag">The Maputo Corridor</span><h2 data-i18n="cor_h2">The shortest route from Gauteng to the sea</h2><p data-i18n="cor_p">We run along one of Southern Africa's busiest trade routes, the N4, which links South Africa's industrial heartland to the Port of Maputo.</p></div>
-  <div class="track">
-    <div class="stop"><i>1</i><b>Johannesburg</b><small data-i18n="st1">Gauteng hub</small></div>
-    <div class="stop"><i>2</i><b>Mbombela</b><small data-i18n="st2">N4 toll route</small></div>
-    <div class="stop"><i>3</i><b>Lebombo</b><small data-i18n="st3">SA border post</small></div>
-    <div class="stop"><i>4</i><b>Ressano Garcia</b><small data-i18n="st4">MZ border post</small></div>
-    <div class="stop"><i>5</i><b>Maputo</b><small data-i18n="st5">Port &amp; city</small></div>
-  </div>
-  <div class="facts"><div><b>≈ 500 km</b><span data-i18n="fc1">Johannesburg to Maputo by road</span></div><div><b data-i18n="fc2_b">1 border</b><span data-i18n="fc2">Clearing handled for you</span></div><div><b data-i18n="fc3_b">Port access</b><span data-i18n="fc3">Deep-water Port of Maputo</span></div></div>
-</div></div></section>
-
-<!-- INDUSTRIES & COMPLIANCE -->
-<section class="pad bg-soft"><div class="container split" style="align-items:start">
-  <div class="reveal"><span class="tag" data-i18n="ind_tag">Industries</span><h2 style="font-size:2.2rem;margin-bottom:1.5rem" data-i18n="ind_h2">What we move</h2>
-    <div class="chiplist"><span data-i18n="in1">Construction materials</span><span data-i18n="in2">Mining equipment</span><span data-i18n="in3">Electrical &amp; solar</span><span data-i18n="in4">Agriculture</span><span data-i18n="in5">Vehicle parts</span><span data-i18n="in6">Food &amp; beverage</span><span data-i18n="in7">PPE &amp; tools</span><span data-i18n="in8">Retail stock</span><span data-i18n="in9">Machinery</span></div></div>
-  <div class="reveal"><span class="tag" data-i18n="cmp_tag">Compliance</span><h2 style="font-size:2.2rem;margin-bottom:1.5rem" data-i18n="cmp_h2">Paperwork, sorted</h2>
-    <div class="chiplist"><span data-i18n="cm1">Customs clearing</span><span data-i18n="cm2">Import &amp; export documents</span><span data-i18n="cm3">Contra Marca (MZ)</span><span data-i18n="cm4">SADC certificates</span><span data-i18n="cm5">Permits</span><span data-i18n="cm6">Duty &amp; duty-free</span><span data-i18n="cm7">Cargo insurance</span></div></div>
-</div></section>
-
-<!-- FINAL CTA -->
-<section class="cta-photo"><div class="container reveal">
-  <h2 data-i18n="cta_h2">Tell us what you need. We'll handle the rest.</h2>
-  <p data-i18n="cta_p">Get a solution and a price. No obligation.</p>
-  <div class="actions"><button type="button" class="btn btn-primary" data-open-service="freight" data-i18n="cta_b1">Request a Quote →</button><a class="btn btn-ghost" href="https://wa.me/27717629659" target="_blank" rel="noopener"><svg class="ic-inl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span data-i18n="cta_b2">WhatsApp us</span></a></div>
-</div></section>
-
-<!-- SERVICE QUOTE MODAL (ALL 6 SERVICES DIVIDED IN SECTIONS) -->
-<div class="sq-modal" id="serviceQuoteModal" role="dialog" aria-modal="true" aria-labelledby="sqModalTitle" hidden>
-  <div class="sq-dialog">
-    <div class="sq-head">
-      <div class="sq-head-title">
-        <small data-i18n="sq_modal_kicker">SAPROLO Quote Desk</small>
-        <h2 id="sqModalTitle" data-i18n="sq_modal_title">Service Quote Request</h2>
       </div>
-      <button type="button" class="sq-close" data-sq-close aria-label="Close">×</button>
-    </div>
 
-    <div class="sq-tabs" role="tablist" aria-label="SAPROLO Services">
-      <button type="button" class="sq-tab" role="tab" data-service="sourcing" data-i18n="f1_t">Procurement &amp; Sourcing</button>
-      <button type="button" class="sq-tab" role="tab" data-service="shopping" data-i18n="f2_t">Shopping Logistics</button>
-      <button type="button" class="sq-tab active" role="tab" data-service="freight" data-i18n="f3_t">Cross-Border Freight</button>
-      <button type="button" class="sq-tab" role="tab" data-service="consolidation" data-i18n="f4_t">Cargo Consolidation</button>
-      <button type="button" class="sq-tab" role="tab" data-service="warehousing" data-i18n="f5_t">Warehousing &amp; Storage</button>
-      <button type="button" class="sq-tab" role="tab" data-service="customs" data-i18n="f6_t">Customs &amp; Import Support</button>
-    </div>
-
-    <div class="sq-body">
-      <!-- PANEL 1: PROCUREMENT & SOURCING -->
+      <div class="svc-panel-box">
+        <div class="svc-panel-head">
+          <small data-i18n="sq_modal_kicker">SAPROLO Quote Desk</small>
+          <h3 id="sqPanelTitle">Cross-Border Freight</h3>
+        </div>
+<!-- PANEL 1: PROCUREMENT & SOURCING -->
       <div class="sq-panel" data-service="sourcing" hidden>
         <form class="sq-service-form sq-svc-shell" data-service="sourcing" novalidate>
           <div class="sq-svc-steps">
@@ -689,12 +515,135 @@
           <div class="sq-confirm" hidden></div>
         </form>
       </div>
+      </div>
     </div>
   </div>
-</div>
+</section>
+
+<!-- ABOUT SAPROLO (MOVED FROM ABOUT PAGE) -->
+<section class="pad" id="about">
+  <div class="container split">
+    <div class="reveal">
+      <span class="tag" data-i18n="ab_who_tag">Who we are</span>
+      <h2 style="font-size:2.4rem;margin-bottom:1rem" data-i18n="ab_who_h2">Your procurement &amp; logistics partner</h2>
+      <p style="color:var(--muted);margin-bottom:1rem" data-i18n="ab_who_p1">SAPROLO is a procurement and logistics company operating between South Africa and Mozambique. We help businesses, projects and individuals source products, move them safely across the border and deliver them where they're needed.</p>
+      <p style="color:var(--muted)" data-i18n="ab_who_p2">Our work is built around the Maputo Development Corridor, one of the busiest trade routes in Southern Africa, linking Gauteng to the Port of Maputo.</p>
+      <ul class="checks">
+        <li data-i18n="ab_c1">Reliable, transparent and on time</li>
+        <li data-i18n="ab_c2">Local teams on both sides of the border</li>
+        <li data-i18n="ab_c3">Powered by Clapsa</li>
+      </ul>
+    </div>
+    <img class="reveal" src="assets/photos/port.jpg" alt="Port containers and logistics operations">
+  </div>
+
+  <div class="container" style="margin-top:3.5rem">
+    <div class="statband reveal">
+      <div><b>2</b><span data-i18n="ab_st1">Countries served</span></div>
+      <div><b>19+</b><span data-i18n="ab_st2">Cities covered</span></div>
+      <div><b>6</b><span data-i18n="ab_st3">Connected services</span></div>
+      <div><b>1</b><span data-i18n="ab_st4">Point of accountability</span></div>
+    </div>
+  </div>
+
+  <div class="container" style="margin-top:4rem">
+    <div class="head center reveal"><span class="tag" data-i18n="ab_val_tag">Our values</span><h2 data-i18n="ab_val_h2">How we work</h2></div>
+    <div class="grid g2" style="margin-bottom:1.6rem">
+      <div class="card vcard reveal"><span class="num">01</span><h3 data-i18n="ab_m_t">Mission</h3><p data-i18n="ab_m_d">To make cross-border trade between South Africa and Mozambique simple, reliable and affordable, from sourcing to delivery.</p></div>
+      <div class="card vcard reveal"><span class="num">02</span><h3 data-i18n="ab_v_t">Vision</h3><p data-i18n="ab_v_d">To be the most trusted procurement and logistics partner on the Maputo Corridor.</p></div>
+    </div>
+    <div class="grid g4">
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><h3 data-i18n="ab_v1_t">Delivery first</h3><p data-i18n="ab_v1_d">Measured by what is delivered, not what is promised.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg></div><h3 data-i18n="ab_v2_t">Ownership</h3><p data-i18n="ab_v2_d">One team owns the outcome, start to finish.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div><h3 data-i18n="ab_v3_t">Transparency</h3><p data-i18n="ab_v3_d">Clear prices and honest timelines.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div><h3 data-i18n="ab_v4_t">Safety</h3><p data-i18n="ab_v4_d">Your cargo, handled with care and insured.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVATE CLIENT CONCIERGE -->
+<section class="pad bg-soft" id="private"><div class="container"><div class="private-band reveal">
+  <div>
+    <span class="tag" data-i18n="pc_tag">Private client service</span>
+    <h2 data-i18n="pc_h2">For clients who expect five-star convenience</h2>
+    <p data-i18n="pc_p">You may not know Johannesburg, the suppliers, or who to trust with your purchases. That is our job. We shop, verify, consolidate, clear and deliver to your door in Mozambique while you deal with one coordinator.</p>
+    <ul class="checks">
+      <li data-i18n="pc_c1">We go where you'd rather not: suppliers and warehouses in Johannesburg</li>
+      <li data-i18n="pc_c2">Discreet handling of high-value purchases</li>
+      <li data-i18n="pc_c3">Consolidated shipments from multiple stores and suppliers</li>
+      <li data-i18n="pc_c4">Customs, insurance and delivery coordinated for you</li>
+    </ul>
+    <a class="btn btn-gold" href="https://wa.me/27717629659" target="_blank" rel="noopener" data-i18n="pc_btn">Speak to a coordinator →</a>
+  </div>
+  <aside class="private-card">
+    <h3 data-i18n="pc_card_title">One coordinator. Complete discretion.</h3>
+    <p data-i18n="pc_card_text">From your first WhatsApp message to proof of delivery, the same team owns your order.</p>
+    <ul>
+      <li data-i18n="pc_card1">Sandton &amp; Cape Town shopping</li>
+      <li data-i18n="pc_card2">Secure storage in Johannesburg</li>
+      <li data-i18n="pc_card3">Delivery throughout Mozambique</li>
+    </ul>
+  </aside>
+</div></div></section>
+
+<!-- WHY SAPROLO -->
+<section class="pad"><div class="container split">
+  <img class="reveal" src="assets/photos/truck-road.jpg" alt="Cross-border freight truck on the N4">
+  <div class="reveal">
+    <span class="tag" data-i18n="why_tag">Why SAPROLO</span>
+    <h2 style="font-size:2.4rem;margin-bottom:1rem" data-i18n="why_h2">When supply stops, business stops.</h2>
+    <p style="color:var(--muted)" data-i18n="why_p">A missing part or a delayed load costs money every hour. We take care of finding, buying and moving what you need, so you can focus on running your business.</p>
+    <ul class="checks">
+      <li data-i18n="why_c1">We understand your operation before we quote</li>
+      <li data-i18n="why_c2">Customs clearing at Lebombo / Ressano Garcia handled</li>
+      <li data-i18n="why_c3">Free drop-off at our warehouse, or we collect</li>
+      <li data-i18n="why_c4">Measured by what we deliver, not what we promise</li>
+    </ul>
+    <a class="btn btn-primary" href="#service-quote" data-i18n="sq_tag">Request a quote →</a>
+  </div>
+</div></section>
+
+<!-- HOW IT WORKS -->
+<section class="pad bg-soft"><div class="container">
+  <div class="head center reveal"><span class="tag" data-i18n="how_tag">How it works</span><h2 data-i18n="how_h2">From request to doorstep</h2></div>
+  <div class="grid g4">
+    <div class="card reveal"><span class="num">01</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3 data-i18n="s1_t">Request</h3><p data-i18n="s1_d">Tell us what you need, or get an instant estimate.</p></div>
+    <div class="card reveal"><span class="num">02</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div><h3 data-i18n="s2_t">Source</h3><p data-i18n="s2_d">We find, verify and buy the goods for you.</p></div>
+    <div class="card reveal"><span class="num">03</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><h3 data-i18n="s3_t">Ship &amp; clear</h3><p data-i18n="s3_d">Road freight, documents and border clearing.</p></div>
+    <div class="card reveal"><span class="num">04</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><h3 data-i18n="s4_t">Deliver</h3><p data-i18n="s4_d">To your door or site, with proof of delivery.</p></div>
+  </div>
+</div></section>
+
+<!-- MAPUTO CORRIDOR -->
+<section class="pad"><div class="container"><div class="corridor reveal">
+  <div class="head"><span class="tag" style="color:var(--lime)" data-i18n="cor_tag">The Maputo Corridor</span><h2 data-i18n="cor_h2">The shortest route from Gauteng to the sea</h2><p data-i18n="cor_p">We run along one of Southern Africa's busiest trade routes, the N4, which links South Africa's industrial heartland to the Port of Maputo.</p></div>
+  <div class="track">
+    <div class="stop"><i>1</i><b>Johannesburg</b><small data-i18n="st1">Gauteng hub</small></div>
+    <div class="stop"><i>2</i><b>Mbombela</b><small data-i18n="st2">N4 toll route</small></div>
+    <div class="stop"><i>3</i><b>Lebombo</b><small data-i18n="st3">SA border post</small></div>
+    <div class="stop"><i>4</i><b>Ressano Garcia</b><small data-i18n="st4">MZ border post</small></div>
+    <div class="stop"><i>5</i><b>Maputo</b><small data-i18n="st5">Port &amp; city</small></div>
+  </div>
+  <div class="facts"><div><b>≈ 500 km</b><span data-i18n="fc1">Johannesburg to Maputo by road</span></div><div><b data-i18n="fc2_b">1 border</b><span data-i18n="fc2">Clearing handled for you</span></div><div><b data-i18n="fc3_b">Port access</b><span data-i18n="fc3">Deep-water Port of Maputo</span></div></div>
+</div></div></section>
+
+<!-- INDUSTRIES & COMPLIANCE -->
+<section class="pad bg-soft"><div class="container split" style="align-items:start">
+  <div class="reveal"><span class="tag" data-i18n="ind_tag">Industries</span><h2 style="font-size:2.2rem;margin-bottom:1.5rem" data-i18n="ind_h2">What we move</h2>
+    <div class="chiplist"><span data-i18n="in1">Construction materials</span><span data-i18n="in2">Mining equipment</span><span data-i18n="in3">Electrical &amp; solar</span><span data-i18n="in4">Agriculture</span><span data-i18n="in5">Vehicle parts</span><span data-i18n="in6">Food &amp; beverage</span><span data-i18n="in7">PPE &amp; tools</span><span data-i18n="in8">Retail stock</span><span data-i18n="in9">Machinery</span></div></div>
+  <div class="reveal"><span class="tag" data-i18n="cmp_tag">Compliance</span><h2 style="font-size:2.2rem;margin-bottom:1.5rem" data-i18n="cmp_h2">Paperwork, sorted</h2>
+    <div class="chiplist"><span data-i18n="cm1">Customs clearing</span><span data-i18n="cm2">Import &amp; export documents</span><span data-i18n="cm3">Contra Marca (MZ)</span><span data-i18n="cm4">SADC certificates</span><span data-i18n="cm5">Permits</span><span data-i18n="cm6">Duty &amp; duty-free</span><span data-i18n="cm7">Cargo insurance</span></div></div>
+</div></section>
+
+<!-- FINAL CTA -->
+<section class="cta-photo"><div class="container reveal">
+  <h2 data-i18n="cta_h2">Tell us what you need. We'll handle the rest.</h2>
+  <p data-i18n="cta_p">Get a solution and a price. No obligation.</p>
+  <div class="actions"><button type="button" class="btn btn-primary" data-open-service="freight" data-i18n="cta_b1">Request a Quote →</button><a class="btn btn-ghost" href="https://wa.me/27717629659" target="_blank" rel="noopener"><svg class="ic-inl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span data-i18n="cta_b2">WhatsApp us</span></a></div>
+</div></section>
 
 <div id="footer"></div>
-<script src="assets/main.js?v=20261222-hub"></script>
+<script src="assets/main.js?v=20261222-inline"></script>
 <script src="assets/booking.js?v=20261222-hub"></script>
-<script src="assets/service-quote.js?v=20261222-hubfix"></script>
+<script src="assets/service-quote.js?v=20261222-inline"></script>
 </body></html>

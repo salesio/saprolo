@@ -9,7 +9,7 @@
 
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const tr = (k, fb) => (typeof t === "function" && t(k) !== k ? t(k) : fb);
-  const titleEl = document.getElementById("sqModalTitle");
+  const titleEl = document.getElementById("sqPanelTitle") || document.getElementById("sqModalTitle");
 
   const SERVICE_NAMES = {
     sourcing: () => tr("f1_t", "Procurement & Sourcing"),
@@ -37,13 +37,17 @@
     if (service === "freight") window.refreshBookingWizard?.();
   }
 
-  function openModal(service) {
-    if (!modal) return;
+  function selectAndShow(service) {
     selectService(service || "freight");
-    modal.hidden = false;
-    document.body.style.overflow = "hidden";
-    const body = modal.querySelector(".sq-body");
-    if (body) body.scrollTop = 0;
+    if (modal) {
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+      const body = modal.querySelector(".sq-body");
+      if (body) body.scrollTop = 0;
+      return;
+    }
+    // Inline layout: bring the hub (menu on top, panel below) into view.
+    document.getElementById("service-quote")?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function closeModal() {
@@ -55,12 +59,18 @@
   hubTriggers.forEach(btn => {
     btn.addEventListener("click", e => {
       e.preventDefault();
-      openModal(btn.dataset.openService);
+      selectAndShow(btn.dataset.openService);
     });
   });
 
   tabs.forEach(tab => {
-    tab.addEventListener("click", () => selectService(tab.dataset.service));
+    tab.addEventListener("click", () => {
+      selectService(tab.dataset.service);
+      // On small screens the panel sits below the menu list; bring it into view.
+      if (window.matchMedia("(max-width: 900px)").matches) {
+        document.querySelector(".svc-panel-box")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
   });
 
   if (modal) {
@@ -186,7 +196,6 @@
   // Support deep-link ?service=... on quote.html or index.html
   const qsService = new URLSearchParams(location.search).get("service");
   if (qsService && SERVICE_NAMES[qsService]) {
-    if (modal) openModal(qsService);
-    else selectService(qsService);
+    selectAndShow(qsService);
   }
 })();
