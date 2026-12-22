@@ -406,8 +406,8 @@
         <p class="mt-2 text-sm text-muted">${esc(tr("book_received_text", "Thank you. SAPROLO will review your shipment and send a formal quotation."))}</p>
         <p class="mt-3 text-sm"><b>${esc(tr("bk_reference", "Reference"))}:</b> <span class="font-mono text-navy">${esc(data.reference)}</span></p>
         <p class="mt-1 text-sm"><b>${esc(tr("book_estimate_label", "Indicative estimate"))}:</b> ${zar(data.estimate.subtotal)} <span class="text-muted">${esc(tr("book_subject_confirm", ""))}</span></p>
-        <p class="mt-3 text-xs text-muted">${esc(tr("book_keep_reference", "Keep your reference."))}</p>
-        <a class="btn-primary mt-4" href="tracking.html?reference=${encodeURIComponent(data.reference)}">${esc(tr("book_track_request", "Track this request →"))}</a>`;
+        <p class="mt-3 text-xs text-muted">${esc(tr("book_keep_reference", "Keep your reference. We will send tracking and quote updates directly to your email."))}</p>
+        <a class="btn-primary mt-4" href="https://wa.me/27717629659?text=${encodeURIComponent(`Hi SAPROLO, I submitted freight quote ${data.reference}.`)}" target="_blank" rel="noopener">${esc(tr("cta_b2", "WhatsApp us"))}</a>`;
       confirmation.classList.remove("hidden");
       confirmation.scrollIntoView({ behavior: "smooth", block: "center" });
     } catch {

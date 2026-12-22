@@ -100,6 +100,31 @@ test("public quote submission and tracking work", async () => {
   assert.equal(wrongEmail.status, 404);
 });
 
+test("service quote form submissions reach the contact endpoint", async () => {
+  const ok = await request(app).post("/api/contact").send({
+    name: "Test User",
+    email: "svc@test.local",
+    phone: "+27 82 000 0000",
+    service: "Cargo Consolidation",
+    message: "Service: Cargo Consolidation\nsuppliersCount: 3\npackages: 6 boxes"
+  });
+  assert.equal(ok.status, 200);
+  assert.equal(ok.body.ok, true);
+
+  const bad = await request(app).post("/api/contact").send({ name: "", email: "not-an-email", message: "" });
+  assert.equal(bad.status, 400);
+});
+
+test("retired about and tracking pages redirect to the home page", async () => {
+  const about = await request(app).get("/about.html");
+  assert.equal(about.status, 301);
+  assert.equal(about.headers.location, "/index.html#about");
+
+  const track = await request(app).get("/tracking.html");
+  assert.equal(track.status, 301);
+  assert.equal(track.headers.location, "/index.html");
+});
+
 test("reports aggregate the submitted request", async () => {
   const res = await agent.get("/api/admin/reports");
   assert.equal(res.status, 200);

@@ -55,14 +55,18 @@ src/tailwind.css          Tailwind input (components)
 scripts/seed.js           Admin user + demo data
 test/pricing.test.js      Pricing tests (npm test)
 
-quote.html                Customer booking wizard
-tracking.html             Public tracking page
+index.html                Home page: hero, service quote hub + modal, About section
+quote.html                Get a Quote page: all-services tabs (freight = booking wizard)
 admin/index.html          Operations Command Center shell (login, sidebar, topbar)
 assets/admin.css          Command Center design system layered over Tailwind
-assets/booking.js         Wizard logic + live estimate
-assets/tracking.js        Tracking page logic
+assets/booking.js         Freight wizard logic + live estimate
+assets/service-quote.js   Service tabs/modal + per-service multi-step quote forms (/api/contact)
 admin/admin.js            Command Center SPA
 assets/main.js            Shared marketing header/footer/i18n/calculator
+
+Retired pages: about.html → index.html#about and tracking.html → index.html (301s in
+server.js). Public tracking was removed; tracking info is sent to clients by email and
+the /api/track endpoint remains for that.
 
 php/index.php             PHP API front controller (router, security headers, CSRF)
 php/routes/public.php     Public API endpoints (/api/health, config, estimate, quotes, track, contact)

@@ -3,11 +3,9 @@ module.exports = {
   content: [
     "./index.html",
     "./quote.html",
-    "./tracking.html",
     "./accept.html",
-    "./admin/**/*.html",
     "./assets/booking.js",
-    "./assets/tracking.js",
+    "./assets/service-quote.js",
     "./assets/accept.js",
     "./admin/**/*.js"
   ],

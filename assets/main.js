@@ -1,10 +1,14 @@
 const page = document.body.dataset.page;
 const links = [
   ["index.html", "nav_home"],
-  ["about.html", "nav_about"],
+  ["services.html", "nav_services"],
+  ["contact.html", "nav_contact"]
+];
+const footerLinks = [
+  ["index.html", "nav_home"],
+  ["index.html#about", "nav_about"],
   ["services.html", "nav_services"],
   ["quote.html", "nav_quote"],
-  ["tracking.html", "nav_track"],
   ["contact.html", "nav_contact"]
 ];
 
@@ -801,6 +805,168 @@ Object.assign(I18N.en, { ft_staff: "Staff login" });
 Object.assign(I18N.pt, { ft_staff: "Acesso da equipa" });
 Object.assign(I18N.af, { ft_staff: "Personeel-aanmelding" });
 
+Object.assign(I18N.en, {
+  sq_tag: "Request a quote",
+  sq_h2: "Choose the service you need",
+  sq_p: "Select any SAPROLO service below to open its tailored request form.",
+  sq_card_cta: "Start request →",
+  sq_modal_kicker: "SAPROLO Quote Desk",
+  sq_modal_title: "Service Quote Request",
+  sq_step1: "1. Service details",
+  sq_step2: "2. Delivery & contact",
+  sq_next: "Continue →",
+  sq_back: "← Back",
+  sq_submit: "Send request →",
+  sq_sending: "Sending...",
+  sq_done_h3: "Request received",
+  sq_done_p: "Thank you. Our team has received your service request and will reply shortly.",
+  sq_done_new: "Submit another request",
+  sq_wa: "Chat on WhatsApp",
+  sq_err_required: "Please complete the required fields before continuing.",
+  sq_sourcing_item: "What do you need us to source?",
+  sq_sourcing_item_ph: "Product name, brand, model, or technical specs",
+  sq_sourcing_qty: "Quantity / volume",
+  sq_sourcing_budget: "Estimated budget (ZAR, optional)",
+  sq_sourcing_supplier: "Preferred supplier or store (optional)",
+  sq_sourcing_dest: "Delivery destination in Mozambique",
+  sq_shop_stores: "Stores or websites in South Africa",
+  sq_shop_stores_ph: "e.g. Sandton City, Builders, Makro, Takealot...",
+  sq_shop_items: "Items / shopping list or links",
+  sq_shop_items_ph: "List items, sizes, colours or paste links",
+  sq_shop_val: "Estimated purchase value (ZAR)",
+  sq_shop_pay: "Purchasing arrangement",
+  sq_shop_pay1: "I will pay the store directly (SAPROLO collects)",
+  sq_shop_pay2: "SAPROLO buys on my behalf (concierge)",
+  sq_cons_count: "Number of suppliers / orders",
+  sq_cons_packages: "Estimated boxes / pallets",
+  sq_cons_ready: "Expected ready date",
+  sq_cons_notes: "Supplier names & order details",
+  sq_wh_duration: "Storage duration",
+  sq_wh_d1: "1 – 7 days (transit staging)",
+  sq_wh_d2: "1 – 4 weeks",
+  sq_wh_d3: "1+ month (ongoing stock)",
+  sq_wh_space: "Space / pallets needed",
+  sq_wh_cargo: "Goods to be stored",
+  sq_wh_handling: "Handling requirements",
+  sq_cust_dir: "Corridor direction",
+  sq_cust_d1: "South Africa → Mozambique (Lebombo / Ressano Garcia)",
+  sq_cust_d2: "Mozambique → South Africa",
+  sq_cust_docs: "Documents / support needed",
+  sq_cust_doc1: "Import / export customs clearing",
+  sq_cust_doc2: "Contra Marca (MZ)",
+  sq_cust_doc3: "SADC Certificate of Origin",
+  sq_cust_doc4: "Permits / tariff guidance",
+  sq_cust_cargo: "Cargo category & commercial invoice value"
+});
+
+Object.assign(I18N.pt, {
+  sq_tag: "Pedir cotação",
+  sq_h2: "Escolha o serviço que precisa",
+  sq_p: "Selecione qualquer serviço SAPROLO abaixo para abrir o formulário específico.",
+  sq_card_cta: "Iniciar pedido →",
+  sq_modal_kicker: "Balcão de Cotações SAPROLO",
+  sq_modal_title: "Pedido de Cotação",
+  sq_step1: "1. Detalhes do serviço",
+  sq_step2: "2. Entrega e contacto",
+  sq_next: "Continuar →",
+  sq_back: "← Voltar",
+  sq_submit: "Enviar pedido →",
+  sq_sending: "A enviar...",
+  sq_done_h3: "Pedido recebido",
+  sq_done_p: "Obrigado. A nossa equipa recebeu o seu pedido e responderá em breve.",
+  sq_done_new: "Enviar outro pedido",
+  sq_wa: "Falar no WhatsApp",
+  sq_err_required: "Preencha os campos obrigatórios antes de continuar.",
+  sq_sourcing_item: "O que precisa que procuremos?",
+  sq_sourcing_item_ph: "Produto, marca, modelo ou especificações técnicas",
+  sq_sourcing_qty: "Quantidade / volume",
+  sq_sourcing_budget: "Orçamento estimado (ZAR, opcional)",
+  sq_sourcing_supplier: "Fornecedor ou loja preferida (opcional)",
+  sq_sourcing_dest: "Destino de entrega em Moçambique",
+  sq_shop_stores: "Lojas ou sites na África do Sul",
+  sq_shop_stores_ph: "ex.: Sandton City, Builders, Makro, Takealot...",
+  sq_shop_items: "Lista de compras ou links",
+  sq_shop_items_ph: "Liste os artigos, tamanhos, cores ou cole links",
+  sq_shop_val: "Valor estimado das compras (ZAR)",
+  sq_shop_pay: "Forma de compra",
+  sq_shop_pay1: "Pago diretamente à loja (SAPROLO recolhe)",
+  sq_shop_pay2: "SAPROLO compra em meu nome (concierge)",
+  sq_cons_count: "Número de fornecedores / encomendas",
+  sq_cons_packages: "Caixas / paletes estimadas",
+  sq_cons_ready: "Data prevista de disponibilidade",
+  sq_cons_notes: "Nomes dos fornecedores e detalhes",
+  sq_wh_duration: "Duração da armazenagem",
+  sq_wh_d1: "1 – 7 dias (trânsito)",
+  sq_wh_d2: "1 – 4 semanas",
+  sq_wh_d3: "1+ mês (stock contínuo)",
+  sq_wh_space: "Espaço / paletes necessárias",
+  sq_wh_cargo: "Mercadoria a armazenar",
+  sq_wh_handling: "Requisitos de manuseamento",
+  sq_cust_dir: "Sentido do corredor",
+  sq_cust_d1: "África do Sul → Moçambique (Lebombo / Ressano Garcia)",
+  sq_cust_d2: "Moçambique → África do Sul",
+  sq_cust_docs: "Documentos / apoio necessário",
+  sq_cust_doc1: "Desembaraço aduaneiro imp./exp.",
+  sq_cust_doc2: "Contra Marca (MZ)",
+  sq_cust_doc3: "Certificado de Origem SADC",
+  sq_cust_doc4: "Licenças e pauta aduaneira",
+  sq_cust_cargo: "Categoria da carga e valor da fatura"
+});
+
+Object.assign(I18N.af, {
+  sq_tag: "Kry 'n kwotasie",
+  sq_h2: "Kies die diens wat jy benodig",
+  sq_p: "Kies enige SAPROLO-diens hieronder om sy pasgemaakte vorm oop te maak.",
+  sq_card_cta: "Begin versoek →",
+  sq_modal_kicker: "SAPROLO Kwotasietoonbank",
+  sq_modal_title: "Dienskwotasieversoek",
+  sq_step1: "1. Diensbesonderhede",
+  sq_step2: "2. Aflewering & kontak",
+  sq_next: "Gaan voort →",
+  sq_back: "← Terug",
+  sq_submit: "Stuur versoek →",
+  sq_sending: "Stuur tans...",
+  sq_done_h3: "Versoek ontvang",
+  sq_done_p: "Dankie. Ons span het jou diensversoek ontvang en sal binnekort antwoord.",
+  sq_done_new: "Stuur nog 'n versoek",
+  sq_wa: "Gesels op WhatsApp",
+  sq_err_required: "Voltooi asseblief die verpligte velde voordat jy voortgaan.",
+  sq_sourcing_item: "Wat moet ons vir jou verkry?",
+  sq_sourcing_item_ph: "Produknaam, handelsmerk, model of spesifikasies",
+  sq_sourcing_qty: "Hoeveelheid / volume",
+  sq_sourcing_budget: "Geskatte begroting (ZAR, opsioneel)",
+  sq_sourcing_supplier: "Voorkeurverskaffer of winkel (opsioneel)",
+  sq_sourcing_dest: "Afleweringsbestemming in Mosambiek",
+  sq_shop_stores: "Winkels of webwerwe in Suid-Afrika",
+  sq_shop_stores_ph: "bv. Sandton City, Builders, Makro, Takealot...",
+  sq_shop_items: "Inkopielys of skakels",
+  sq_shop_items_ph: "Lys items, groottes, kleure of plak skakels",
+  sq_shop_val: "Geskatte aankoopwaarde (ZAR)",
+  sq_shop_pay: "Aankoopreëling",
+  sq_shop_pay1: "Ek betaal die winkel self (SAPROLO tel op)",
+  sq_shop_pay2: "SAPROLO koop namens my (concierge)",
+  sq_cons_count: "Aantal verskaffers / bestellings",
+  sq_cons_packages: "Geskatte bokse / palette",
+  sq_cons_ready: "Verwagte gereedheidsdatum",
+  sq_cons_notes: "Verskaffersname & bestellingsbesonderhede",
+  sq_wh_duration: "Bergingsduur",
+  sq_wh_d1: "1 – 7 dae (deurgang)",
+  sq_wh_d2: "1 – 4 weke",
+  sq_wh_d3: "1+ maand (deurlopende voorraad)",
+  sq_wh_space: "Spasie / palette benodig",
+  sq_wh_cargo: "Goedere wat geberg moet word",
+  sq_wh_handling: "Hanteringsvereistes",
+  sq_cust_dir: "Korridorrigting",
+  sq_cust_d1: "Suid-Afrika → Mosambiek (Lebombo / Ressano Garcia)",
+  sq_cust_d2: "Mosambiek → Suid-Afrika",
+  sq_cust_docs: "Dokumente / ondersteuning benodig",
+  sq_cust_doc1: "Invoer- / uitvoer-doeaneklaring",
+  sq_cust_doc2: "Contra Marca (MZ)",
+  sq_cust_doc3: "SAOG-oorsprongsertifikaat",
+  sq_cust_doc4: "Permitte & tariefleiding",
+  sq_cust_cargo: "Vragkategorie & kommersiële faktuurwaarde"
+});
+
 let lang = localStorage.getItem("saprolo_lang");
 if (!I18N[lang]) lang = "en";
 const t = k => (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
@@ -820,20 +986,20 @@ document.getElementById("header").outerHTML = `
 </div></div>
 <header class="site"><div class="container">
   <a class="brand" href="index.html"><img src="assets/logo.jpg" alt="SAPROLO Procurement & Logistics"></a>
-  <nav class="main" id="nav">${links.map(([h,k])=>`<a href="${h}" class="${h.startsWith(page)?"active":""}" data-i18n="${k}">${t(k)}</a>`).join("")}</nav>
+  <nav class="main" id="nav">${links.map(([h,k])=>`<a href="${h}" class="${h.startsWith(page)?"active":""}" data-i18n="${k}">${t(k)}</a>`).join("")}<a href="quote.html" class="nav-mobile-only ${page==="quote"?"active":""}" data-i18n="nav_quote">${t("nav_quote")}</a></nav>
   <div class="head-right">
     <div class="lang-switch" role="group" aria-label="Language">
       <button type="button" data-lang="en" aria-label="English" title="English">${flagGB}</button>
       <button type="button" data-lang="pt" aria-label="Português" title="Português">${flagPT}</button>
       <button type="button" data-lang="af" aria-label="Afrikaans" title="Afrikaans">${flagZA}</button>
     </div>
-    <a class="btn btn-primary" href="quote.html" data-i18n="nav_cta">Request a Quote →</a>
+    <a class="btn btn-primary" href="quote.html" data-i18n="nav_quote">Get a Quote</a>
     <button class="burger" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
   </div>
 </div></header>
 <div class="mobile-bar">
-  <a href="quote.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span data-i18n="mb_book">Book</span></a>
-  <a href="tracking.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="mb_track">Track</span></a>
+  <a href="quote.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span data-i18n="mb_book">Quote</span></a>
+  <a href="services.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span data-i18n="nav_services">Services</span></a>
   <a href="https://wa.me/27717629659" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span data-i18n="mb_whatsapp">WhatsApp</span></a>
 </div>`;
 
@@ -841,7 +1007,7 @@ document.getElementById("footer").outerHTML = `
 <footer><div class="container">
   <div class="cols">
     <div><img class="flogo" src="assets/logo.jpg" alt="SAPROLO"><p data-i18n="ft_desc">Sourcing, supply, logistics and delivery between South Africa and Mozambique. On time, every time.</p>${socialLinks}</div>
-    <div><h4 data-i18n="ft_comp">Company</h4><ul>${links.map(([h,k])=>`<li><a href="${h}" data-i18n="${k}">${t(k)}</a></li>`).join("")}</ul></div>
+    <div><h4 data-i18n="ft_comp">Company</h4><ul>${footerLinks.map(([h,k])=>`<li><a href="${h}" data-i18n="${k}">${t(k)}</a></li>`).join("")}</ul></div>
     <div><h4 data-i18n="ft_serv">Services</h4><ul><li><a href="services.html#sourcing" data-i18n="f1_t">Procurement &amp; Sourcing</a></li><li><a href="services.html#shopping" data-i18n="f2_t">Shopping Logistics</a></li><li><a href="services.html#freight" data-i18n="f3_t">Cross-Border Freight</a></li><li><a href="services.html#consolidation" data-i18n="f4_t">Cargo Consolidation</a></li><li><a href="services.html#warehousing" data-i18n="f5_t">Warehousing &amp; Storage</a></li><li><a href="services.html#customs" data-i18n="f6_t">Customs &amp; Import Support</a></li></ul></div>
     <div><h4 data-i18n="ft_touch">Get in touch</h4><ul><li>${flagZA}128 11th Street, Parkmore, Sandton, JHB, 2196</li><li>${flagMZ}<span data-i18n="city_maputo">Maputo, Mozambique</span></li><li>${icPhone}<a href="tel:+27717629659">(+27) 71 762 9659</a> / <a href="tel:+27115348554">(011) 534 8554</a></li><li>${icMail}<a href="mailto:info@saprolo.co.za">info@saprolo.co.za</a></li></ul></div>
   </div>

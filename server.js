@@ -128,10 +128,12 @@ function rateLimit(bucket, max, windowMs) {
 // ---------------- Static website ----------------
 app.use("/assets", express.static(path.join(ROOT, "assets")));
 app.use("/admin", express.static(path.join(ROOT, "admin")));
-const pages = ["index.html", "about.html", "services.html", "contact.html", "quote.html", "tracking.html", "accept.html"];
+const pages = ["index.html", "services.html", "contact.html", "quote.html", "accept.html"];
 for (const page of pages) {
   app.get(`/${page}`, (req, res) => res.sendFile(path.join(ROOT, page)));
 }
+app.get("/about.html", (req, res) => res.redirect(301, "/index.html#about"));
+app.get("/tracking.html", (req, res) => res.redirect(301, "/index.html"));
 app.get("/", (req, res) => {
   // Optional: send the root to the booking app (useful for client demos).
   if (process.env.LANDING_REDIRECT) return res.redirect(302, process.env.LANDING_REDIRECT);

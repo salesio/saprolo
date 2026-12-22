@@ -2,16 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Freight Quote & Booking | SAPROLO</title>
-<meta name="description" content="Get a cross-border freight estimate and request a booking between Johannesburg and Maputo. Deliver to our warehouse or ask us to collect.">
+<title>Get a Quote | SAPROLO</title>
+<meta name="description" content="Request a quote for any SAPROLO service: procurement & sourcing, shopping logistics, cross-border freight, cargo consolidation, warehousing or customs support between South Africa and Mozambique.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="SAPROLO Procurement & Logistics">
-<meta property="og:title" content="Freight Quote & Booking | SAPROLO"><meta property="og:description" content="Instant cross-border freight estimate and booking request.">
+<meta property="og:title" content="Get a Quote | SAPROLO"><meta property="og:description" content="One quote desk for all six SAPROLO services, with an instant freight estimate.">
 <meta property="og:url" content="https://salesio.github.io/saprolo/quote.html"><meta property="og:image" content="https://salesio.github.io/saprolo/assets/og-hero.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://salesio.github.io/saprolo/assets/og-hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="stylesheet" href="assets/style.css?v=20261221-flags">
+<link rel="stylesheet" href="assets/style.css?v=20261222-hub">
 <link rel="stylesheet" href="assets/tailwind.css">
 </head>
 <body data-page="quote" class="bg-soft">
@@ -26,7 +26,115 @@
 </section>
 
 <main class="mx-auto w-[calc(100%-3rem)] max-w-7xl py-10">
-  <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
+  <div class="sq-tabs mb-6 rounded-2xl border border-line" role="tablist" aria-label="SAPROLO Services">
+    <button type="button" class="sq-tab" role="tab" data-service="sourcing" data-i18n="f1_t">Procurement &amp; Sourcing</button>
+    <button type="button" class="sq-tab" role="tab" data-service="shopping" data-i18n="f2_t">Shopping Logistics</button>
+    <button type="button" class="sq-tab active" role="tab" data-service="freight" data-i18n="f3_t">Cross-Border Freight</button>
+    <button type="button" class="sq-tab" role="tab" data-service="consolidation" data-i18n="f4_t">Cargo Consolidation</button>
+    <button type="button" class="sq-tab" role="tab" data-service="warehousing" data-i18n="f5_t">Warehousing &amp; Storage</button>
+    <button type="button" class="sq-tab" role="tab" data-service="customs" data-i18n="f6_t">Customs &amp; Import Support</button>
+  </div>
+
+  <!-- PANEL: SOURCING -->
+  <div class="sq-panel card p-5 shadow-card md:p-7" data-service="sourcing" hidden>
+    <form class="sq-service-form sq-svc-shell" data-service="sourcing" novalidate>
+      <div class="sq-svc-steps"><span class="active" data-i18n="sq_step1">1. Service details</span><span data-i18n="sq_step2">2. Delivery &amp; contact</span></div>
+      <div class="sq-step" data-step="1">
+        <div class="row"><div class="f"><label data-i18n="sq_sourcing_item">What do you need us to source?</label><textarea name="item" rows="3" required data-i18n-placeholder="sq_sourcing_item_ph" placeholder="Product name, brand, model, or technical specs"></textarea></div></div>
+        <div class="row r2"><div class="f"><label data-i18n="sq_sourcing_qty">Quantity / volume</label><input name="quantity" required placeholder="e.g. 20 units / 2 pallets"></div><div class="f"><label data-i18n="sq_sourcing_budget">Estimated budget (ZAR, optional)</label><input name="budget" placeholder="e.g. R 25,000"></div></div>
+        <div class="row"><div class="f"><label data-i18n="sq_sourcing_supplier">Preferred supplier or store (optional)</label><input name="supplier" placeholder="e.g. Builders, OEM supplier in JHB"></div></div>
+        <div class="sq-actions"><span></span><button type="button" class="btn btn-primary" data-sq-next data-i18n="sq_next">Continue →</button></div>
+      </div>
+      <div class="sq-step" data-step="2" hidden>
+        <div class="row r2"><div class="f"><label data-i18n="sq_sourcing_dest">Delivery destination in Mozambique</label><input name="destination" required value="Maputo, Mozambique"></div><div class="f"><label data-i18n="cf_name">Name</label><input name="name" required autocomplete="name"></div></div>
+        <div class="row r2"><div class="f"><label data-i18n="cf_phone">Phone</label><input name="phone" type="tel" required autocomplete="tel"></div><div class="f"><label data-i18n="cf_email">Email</label><input name="email" type="email" required autocomplete="email"></div></div>
+        <div class="sq-actions"><button type="button" class="btn btn-ghost-dark" data-sq-back data-i18n="sq_back">← Back</button><button type="submit" class="btn btn-primary" data-i18n="sq_submit">Send request →</button></div>
+      </div>
+      <p class="sq-error" hidden style="color:#b42318;font-size:.85rem;margin-top:.75rem"></p>
+      <div class="sq-confirm" hidden></div>
+    </form>
+  </div>
+
+  <!-- PANEL: SHOPPING -->
+  <div class="sq-panel card p-5 shadow-card md:p-7" data-service="shopping" hidden>
+    <form class="sq-service-form sq-svc-shell" data-service="shopping" novalidate>
+      <div class="sq-svc-steps"><span class="active" data-i18n="sq_step1">1. Service details</span><span data-i18n="sq_step2">2. Delivery &amp; contact</span></div>
+      <div class="sq-step" data-step="1">
+        <div class="row"><div class="f"><label data-i18n="sq_shop_stores">Stores or websites in South Africa</label><input name="stores" required data-i18n-placeholder="sq_shop_stores_ph" placeholder="e.g. Sandton City, Builders, Makro, Takealot..."></div></div>
+        <div class="row"><div class="f"><label data-i18n="sq_shop_items">Items / shopping list or links</label><textarea name="items" rows="3" required data-i18n-placeholder="sq_shop_items_ph" placeholder="List items, sizes, colours or paste links"></textarea></div></div>
+        <div class="row r2"><div class="f"><label data-i18n="sq_shop_val">Estimated purchase value (ZAR)</label><input name="estimatedValue" type="number" min="0" placeholder="5000"></div><div class="f"><label data-i18n="sq_shop_pay">Purchasing arrangement</label><select name="arrangement"><option value="Client pays store directly" data-i18n="sq_shop_pay1">I will pay the store directly (SAPROLO collects)</option><option value="SAPROLO buys on behalf" data-i18n="sq_shop_pay2">SAPROLO buys on my behalf (concierge)</option></select></div></div>
+        <div class="sq-actions"><span></span><button type="button" class="btn btn-primary" data-sq-next data-i18n="sq_next">Continue →</button></div>
+      </div>
+      <div class="sq-step" data-step="2" hidden>
+        <div class="row r2"><div class="f"><label data-i18n="sq_sourcing_dest">Delivery destination in Mozambique</label><input name="destination" required value="Maputo, Mozambique"></div><div class="f"><label data-i18n="cf_name">Name</label><input name="name" required autocomplete="name"></div></div>
+        <div class="row r2"><div class="f"><label data-i18n="cf_phone">Phone</label><input name="phone" type="tel" required autocomplete="tel"></div><div class="f"><label data-i18n="cf_email">Email</label><input name="email" type="email" required autocomplete="email"></div></div>
+        <div class="sq-actions"><button type="button" class="btn btn-ghost-dark" data-sq-back data-i18n="sq_back">← Back</button><button type="submit" class="btn btn-primary" data-i18n="sq_submit">Send request →</button></div>
+      </div>
+      <p class="sq-error" hidden style="color:#b42318;font-size:.85rem;margin-top:.75rem"></p>
+      <div class="sq-confirm" hidden></div>
+    </form>
+  </div>
+
+  <!-- PANEL: CONSOLIDATION -->
+  <div class="sq-panel card p-5 shadow-card md:p-7" data-service="consolidation" hidden>
+    <form class="sq-service-form sq-svc-shell" data-service="consolidation" novalidate>
+      <div class="sq-svc-steps"><span class="active" data-i18n="sq_step1">1. Service details</span><span data-i18n="sq_step2">2. Delivery &amp; contact</span></div>
+      <div class="sq-step" data-step="1">
+        <div class="row r2"><div class="f"><label data-i18n="sq_cons_count">Number of suppliers / orders</label><input name="suppliersCount" type="number" min="2" value="2" required></div><div class="f"><label data-i18n="sq_cons_packages">Estimated boxes / pallets</label><input name="packages" required placeholder="e.g. 6 boxes / 2 pallets"></div></div>
+        <div class="row r2"><div class="f"><label data-i18n="sq_cons_ready">Expected ready date</label><input name="readyDate" type="date"></div><div class="f"><label data-i18n="sq_sourcing_dest">Delivery destination in Mozambique</label><input name="destination" required value="Maputo, Mozambique"></div></div>
+        <div class="row"><div class="f"><label data-i18n="sq_cons_notes">Supplier names &amp; order details</label><textarea name="details" rows="3" required placeholder="List suppliers and whether goods will be delivered to Jet Park or need collection"></textarea></div></div>
+        <div class="sq-actions"><span></span><button type="button" class="btn btn-primary" data-sq-next data-i18n="sq_next">Continue →</button></div>
+      </div>
+      <div class="sq-step" data-step="2" hidden>
+        <div class="row r2"><div class="f"><label data-i18n="cf_name">Name</label><input name="name" required autocomplete="name"></div><div class="f"><label data-i18n="cf_phone">Phone</label><input name="phone" type="tel" required autocomplete="tel"></div></div>
+        <div class="row"><div class="f"><label data-i18n="cf_email">Email</label><input name="email" type="email" required autocomplete="email"></div></div>
+        <div class="sq-actions"><button type="button" class="btn btn-ghost-dark" data-sq-back data-i18n="sq_back">← Back</button><button type="submit" class="btn btn-primary" data-i18n="sq_submit">Send request →</button></div>
+      </div>
+      <p class="sq-error" hidden style="color:#b42318;font-size:.85rem;margin-top:.75rem"></p>
+      <div class="sq-confirm" hidden></div>
+    </form>
+  </div>
+
+  <!-- PANEL: WAREHOUSING -->
+  <div class="sq-panel card p-5 shadow-card md:p-7" data-service="warehousing" hidden>
+    <form class="sq-service-form sq-svc-shell" data-service="warehousing" novalidate>
+      <div class="sq-svc-steps"><span class="active" data-i18n="sq_step1">1. Service details</span><span data-i18n="sq_step2">2. Delivery &amp; contact</span></div>
+      <div class="sq-step" data-step="1">
+        <div class="row r2"><div class="f"><label data-i18n="sq_wh_duration">Storage duration</label><select name="duration"><option value="1-7 days" data-i18n="sq_wh_d1">1 – 7 days (transit staging)</option><option value="1-4 weeks" data-i18n="sq_wh_d2">1 – 4 weeks</option><option value="1+ month" data-i18n="sq_wh_d3">1+ month (ongoing stock)</option></select></div><div class="f"><label data-i18n="sq_wh_space">Space / pallets needed</label><input name="space" required placeholder="e.g. 4 pallets / 10 m²"></div></div>
+        <div class="row"><div class="f"><label data-i18n="sq_wh_cargo">Goods to be stored</label><textarea name="cargo" rows="2" required placeholder="Describe goods, packaging and approximate weight"></textarea></div></div>
+        <div class="row"><div class="f"><label data-i18n="sq_wh_handling">Handling requirements</label><input name="handling" placeholder="Forklift, pallet wrapping, dispatch schedule..."></div></div>
+        <div class="sq-actions"><span></span><button type="button" class="btn btn-primary" data-sq-next data-i18n="sq_next">Continue →</button></div>
+      </div>
+      <div class="sq-step" data-step="2" hidden>
+        <div class="row r2"><div class="f"><label data-i18n="cf_name">Name</label><input name="name" required autocomplete="name"></div><div class="f"><label data-i18n="cf_phone">Phone</label><input name="phone" type="tel" required autocomplete="tel"></div></div>
+        <div class="row"><div class="f"><label data-i18n="cf_email">Email</label><input name="email" type="email" required autocomplete="email"></div></div>
+        <div class="sq-actions"><button type="button" class="btn btn-ghost-dark" data-sq-back data-i18n="sq_back">← Back</button><button type="submit" class="btn btn-primary" data-i18n="sq_submit">Send request →</button></div>
+      </div>
+      <p class="sq-error" hidden style="color:#b42318;font-size:.85rem;margin-top:.75rem"></p>
+      <div class="sq-confirm" hidden></div>
+    </form>
+  </div>
+
+  <!-- PANEL: CUSTOMS -->
+  <div class="sq-panel card p-5 shadow-card md:p-7" data-service="customs" hidden>
+    <form class="sq-service-form sq-svc-shell" data-service="customs" novalidate>
+      <div class="sq-svc-steps"><span class="active" data-i18n="sq_step1">1. Service details</span><span data-i18n="sq_step2">2. Delivery &amp; contact</span></div>
+      <div class="sq-step" data-step="1">
+        <div class="row r2"><div class="f"><label data-i18n="sq_cust_dir">Corridor direction</label><select name="direction"><option value="SA to MZ (Lebombo / Ressano Garcia)" data-i18n="sq_cust_d1">South Africa → Mozambique (Lebombo / Ressano Garcia)</option><option value="MZ to SA" data-i18n="sq_cust_d2">Mozambique → South Africa</option></select></div><div class="f"><label data-i18n="sq_cust_docs">Documents / support needed</label><select name="supportType"><option value="Import / export customs clearing" data-i18n="sq_cust_doc1">Import / export customs clearing</option><option value="Contra Marca (MZ)" data-i18n="sq_cust_doc2">Contra Marca (MZ)</option><option value="SADC Certificate of Origin" data-i18n="sq_cust_doc3">SADC Certificate of Origin</option><option value="Permits / tariff guidance" data-i18n="sq_cust_doc4">Permits / tariff guidance</option></select></div></div>
+        <div class="row"><div class="f"><label data-i18n="sq_cust_cargo">Cargo category &amp; commercial invoice value</label><textarea name="cargoDetails" rows="3" required placeholder="Describe goods, HS code if known, and invoice value"></textarea></div></div>
+        <div class="sq-actions"><span></span><button type="button" class="btn btn-primary" data-sq-next data-i18n="sq_next">Continue →</button></div>
+      </div>
+      <div class="sq-step" data-step="2" hidden>
+        <div class="row r2"><div class="f"><label data-i18n="cf_name">Name</label><input name="name" required autocomplete="name"></div><div class="f"><label data-i18n="cf_phone">Phone</label><input name="phone" type="tel" required autocomplete="tel"></div></div>
+        <div class="row"><div class="f"><label data-i18n="cf_email">Email</label><input name="email" type="email" required autocomplete="email"></div></div>
+        <div class="sq-actions"><button type="button" class="btn btn-ghost-dark" data-sq-back data-i18n="sq_back">← Back</button><button type="submit" class="btn btn-primary" data-i18n="sq_submit">Send request →</button></div>
+      </div>
+      <p class="sq-error" hidden style="color:#b42318;font-size:.85rem;margin-top:.75rem"></p>
+      <div class="sq-confirm" hidden></div>
+    </form>
+  </div>
+
+  <div class="sq-panel grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px]" data-service="freight">
     <!-- ============ FORM ============ -->
     <div class="card p-5 shadow-card md:p-7">
       <ol id="progress" class="mb-7 grid grid-cols-5 gap-1 text-center text-[10px] font-semibold text-muted md:text-[11px]">
@@ -229,7 +337,8 @@
 </main>
 
 <div id="footer"></div>
-<script src="assets/main.js?v=20261221-flags"></script>
-<script src="assets/booking.js"></script>
+<script src="assets/main.js?v=20261222-hub"></script>
+<script src="assets/booking.js?v=20261222-hub"></script>
+<script src="assets/service-quote.js?v=20261222-hubfix"></script>
 </body>
 </html>
