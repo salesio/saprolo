@@ -20,7 +20,7 @@
 <meta name="twitter:image" content="https://salesio.github.io/saprolo/assets/og-hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="stylesheet" href="assets/style.css?v=20261222-table">
+<link rel="stylesheet" href="assets/style.css?v=20261222-video">
 <link rel="stylesheet" href="assets/tailwind.css">
 </head>
 <body data-page="index">
@@ -36,27 +36,21 @@
     <div class="stats"><div><b>2</b><span data-i18n="stat_countries">Countries</span></div><div><b>6</b><span data-i18n="stat_services">Connected services</span></div><div><b>1</b><span data-i18n="stat_account">Point of accountability</span></div></div>
   </div>
 
-  <div class="rounded-3xl bg-white/95 p-6 text-ink shadow-2xl backdrop-blur">
-    <p class="text-[11px] font-bold uppercase tracking-[.14em] text-green" data-i18n="platform_tag">The SAPROLO platform</p>
-    <h3 class="mt-1 font-head text-xl font-extrabold text-navy" data-i18n="sq_h2">Choose the service you need</h3>
-    <div class="mt-4 grid gap-2">
-      <button type="button" data-open-service="freight" class="group flex w-full items-center gap-3 rounded-xl border border-line bg-white p-3 text-left transition hover:border-green">
-        <span class="grid h-9 w-9 place-items-center rounded-lg bg-green/10 text-green">▣</span>
-        <span><b class="block text-sm text-navy" data-i18n="platform_book">Book freight</b><small class="text-xs text-muted" data-i18n="platform_book_sub">Parcel, pallet or bulk · instant estimate</small></span>
-      </button>
-      <button type="button" data-open-service="sourcing" class="group flex w-full items-center gap-3 rounded-xl border border-line bg-white p-3 text-left transition hover:border-green">
-        <span class="grid h-9 w-9 place-items-center rounded-lg bg-brand/10 text-brand">◎</span>
-        <span><b class="block text-sm text-navy" data-i18n="f1_t">Procurement &amp; Sourcing</b><small class="text-xs text-muted" data-i18n="f1_d">We find suppliers, request quotes and buy on your behalf.</small></span>
-      </button>
-      <button type="button" data-open-service="shopping" class="group flex w-full items-center gap-3 rounded-xl border border-line bg-white p-3 text-left transition hover:border-green">
-        <span class="grid h-9 w-9 place-items-center rounded-lg bg-navy/10 text-navy">▤</span>
-        <span><b class="block text-sm text-navy" data-i18n="f2_t">Shopping Logistics</b><small class="text-xs text-muted" data-i18n="f2_d">We shop in South Africa, receive, store and deliver to Mozambique.</small></span>
-      </button>
-    </div>
-    <div class="mt-4 rounded-xl bg-soft p-3 text-xs text-muted">
-      <b class="text-navy" data-i18n="platform_route">Johannesburg warehouse → Maputo</b>
-      <div class="mt-1" data-i18n="platform_route_sub">Option A: you deliver to us · Option B: we collect from you</div>
-    </div>
+  <!-- HERO VIDEO PLACEHOLDER: set data-video-src to the institutional video (mp4 or YouTube/Vimeo URL) when ready -->
+  <div class="hero-video">
+    <button type="button" class="hero-video-frame" data-hero-video data-video-src="" aria-label="Play the SAPROLO institutional video">
+      <img src="assets/photos/hero-truck.jpg" alt="SAPROLO truck travelling between South Africa and Mozambique">
+      <span class="hero-video-shade" aria-hidden="true"></span>
+      <span class="hero-video-play" aria-hidden="true">
+        <span class="hero-video-ring"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l11-6.5Z" fill="currentColor"/></svg></span>
+      </span>
+      <span class="hero-video-caption">
+        <small data-i18n="hero_video_tag">SAPROLO Institutional Video</small>
+        <b data-i18n="hero_video_title">See SAPROLO in action</b>
+        <span data-i18n="hero_video_sub">How we source, move and deliver between South Africa and Mozambique.</span>
+      </span>
+      <span class="hero-video-soon" data-i18n="hero_video_soon">Video coming soon</span>
+    </button>
   </div>
 </div></section>
 
@@ -637,7 +631,7 @@
 </div></section>
 
 <div id="footer"></div>
-<script src="assets/main.js?v=20261222-inline"></script>
+<script src="assets/main.js?v=20261222-video"></script>
 <script src="assets/booking.js?v=20261222-hub"></script>
 <script src="assets/service-quote.js?v=20261222-inline"></script>
 </body></html>

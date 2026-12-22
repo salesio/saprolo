@@ -752,6 +752,26 @@ Object.assign(I18N.af, {
   f6a: "Doeane- en", f6b: "invoerhulp"
 });
 
+// Hero institutional video placeholder copy.
+Object.assign(I18N.en, {
+  hero_video_tag: "SAPROLO Institutional Video",
+  hero_video_title: "See SAPROLO in action",
+  hero_video_sub: "How we source, move and deliver between South Africa and Mozambique.",
+  hero_video_soon: "Video coming soon"
+});
+Object.assign(I18N.pt, {
+  hero_video_tag: "Vídeo Institucional SAPROLO",
+  hero_video_title: "Veja a SAPROLO em ação",
+  hero_video_sub: "Como obtemos, transportamos e entregamos entre África do Sul e Moçambique.",
+  hero_video_soon: "Vídeo brevemente"
+});
+Object.assign(I18N.af, {
+  hero_video_tag: "SAPROLO Institusionele Video",
+  hero_video_title: "Sien SAPROLO in aksie",
+  hero_video_sub: "Hoe ons verkry, vervoer en aflewer tussen Suid-Afrika en Mosambiek.",
+  hero_video_soon: "Video kom binnekort"
+});
+
 // Premium brand voice for shared marketing copy.
 Object.assign(I18N.en, {
   qt_tag: "Private freight service", qt_h1: "Plan your shipment with SAPROLO",
@@ -1499,3 +1519,23 @@ document.querySelectorAll(".lang-switch button").forEach(b => {
   b.addEventListener("click", () => applyLang(b.dataset.lang));
 });
 applyLang(lang);
+
+// Hero institutional video placeholder: plays data-video-src when set (mp4 file or YouTube/Vimeo embed URL).
+document.querySelectorAll("[data-hero-video]").forEach(frame => {
+  frame.addEventListener("click", () => {
+    const src = (frame.dataset.videoSrc || "").trim();
+    if (src) {
+      const isEmbed = /youtube\.com|youtu\.be|vimeo\.com/.test(src);
+      frame.innerHTML = isEmbed
+        ? `<iframe src="${src}" title="SAPROLO institutional video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`
+        : `<video src="${src}" controls autoplay playsinline preload="metadata"></video>`;
+      frame.classList.add("playing");
+      return;
+    }
+    const soon = frame.querySelector(".hero-video-soon");
+    if (soon) {
+      soon.classList.add("show");
+      setTimeout(() => soon.classList.remove("show"), 2600);
+    }
+  });
+});
